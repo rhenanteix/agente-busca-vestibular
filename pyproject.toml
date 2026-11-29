@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agenda-vale-ribeira"
-version = "2.2.0"
+version = "2.3.0"
 description = "Coleta, validação e publicação de oportunidades educacionais do Vale do Ribeira"
 requires-python = ">=3.10"
 dependencies = [

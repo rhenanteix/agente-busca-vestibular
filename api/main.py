@@ -9,7 +9,14 @@ from crawler.observability import configure_logging
 from .config import load_settings, validate_settings
 from .exceptions import install_exception_handlers
 from .middleware import RateLimitMiddleware, RequestContextMiddleware
-from .routers import admin_router, ai_router, education_router, health_router, public_router
+from .routers import (
+    admin_router,
+    ai_router,
+    education_router,
+    health_router,
+    public_router,
+    regional_router,
+)
 
 
 def create_app() -> FastAPI:
@@ -36,6 +43,7 @@ def create_app() -> FastAPI:
         )
     install_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(regional_router)
     app.include_router(public_router)
     app.include_router(education_router)
     app.include_router(ai_router)

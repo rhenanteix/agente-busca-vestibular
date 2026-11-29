@@ -1,7 +1,7 @@
 # Agenda Universitária - Vale do Ribeira
 
 [![CI](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml/badge.svg)](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.3.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](https://github.com/rhenanteix/agente-busca-vestibular/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-MVP%20funcional-brightgreen)](https://github.com/rhenanteix/agente-busca-vestibular)
@@ -12,7 +12,7 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 
 **Público-alvo:** estudantes, famílias, escolas, organizações de apoio e integradores que precisam acompanhar prazos educacionais.
 
-**Status:** MVP funcional. Fases 1–3 implementadas; Fase 4 API-first/open source em entrega, com SDKs Python/TypeScript, CLI, MCP, datasets e landing page.
+**Status:** MVP funcional. Fases 1–4 implementadas; Fase 5 de inteligência educacional regional em entrega, com escopo do Vale do Ribeira, taxonomia, deduplicação, Instagram autorizado, multimodal, feeds e calendário regional.
 
 ## Índice
 
@@ -52,6 +52,9 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 - Domínios educacionais ampliados: oportunidades, programas e notícias.
 - Adaptadores extensíveis, datasets versionados e feed incremental.
 - SDKs Python/TypeScript, CLI `rota`, MCP Server e landing page estática.
+- Inteligência regional do Vale do Ribeira: escopo por município, taxonomia educacional, deduplicação híbrida e agente regional.
+- Coleta autorizada de Instagram com checkpoint incremental, OCR/visão multimodal e perfis sociais.
+- Endpoints regionais, feeds RSS, calendário ICS e ferramentas MCP para eventos, oportunidades e instituições.
 
 ## Demonstração
 
@@ -184,6 +187,7 @@ Grupos de endpoints:
 | Grupo | Exemplos |
 |---|---|
 | Público | `/api/v1/instituicoes`, `/api/v1/cursos`, `/api/v1/eventos`, `/api/v1/editais`, `/api/v1/bolsas`, `/api/v1/prazos`, `/api/v1/busca`, `/api/v1/agenda` |
+| Regional | `/api/v1/eventos/gratuitos`, `/api/v1/eventos/comunidade`, `/api/v1/oportunidades/abertas`, `/api/v1/calendarios/regional.ics`, `/api/v1/intelligence/overview` |
 | Exports | `/api/v1/agenda/export/json`, `/api/v1/agenda/export/csv`, `/api/v1/agenda/export/ics` |
 | Administrativo | `/api/v1/admin/fontes`, `/api/v1/admin/execucoes`, `/api/v1/admin/crawl`, `/api/v1/admin/jobs/{job_id}`, `/api/v1/admin/revisoes` |
 | Revisão | `/api/v1/admin/eventos/{event_id}/confirmar`, `/cancelar`, `/publicar`, `/ocultar` |
@@ -199,6 +203,9 @@ curl -s "http://127.0.0.1:8000/api/v1/eventos?page=1&page_size=5"
 curl -s "http://127.0.0.1:8000/api/v1/cursos?modalidade=EAD&situacao=ativo"
 curl -s "http://127.0.0.1:8000/api/v1/prazos/proximos?dias=30"
 curl -s "http://127.0.0.1:8000/api/v1/busca?q=pedagogia&limit=20"
+curl -s "http://127.0.0.1:8000/api/v1/eventos/gratuitos?municipio=Registro"
+curl -s "http://127.0.0.1:8000/api/v1/oportunidades/abertas"
+curl -s "http://127.0.0.1:8000/api/v1/calendarios/regional.ics" -o regional.ics
 ```
 
 ### Export da agenda

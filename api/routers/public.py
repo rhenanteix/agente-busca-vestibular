@@ -155,8 +155,8 @@ def get_bolsa(bolsa_id: str, session: Session = Depends(get_session)):
 
 
 @router.get("/eventos", response_model=PageResponse)
-def list_eventos(session: Session = Depends(get_session), page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=200), sort: str | None = Query(None), order: str = Query("asc"), instituicao_id: str | None = None, categoria: str | None = None, tipo: str | None = None, status: str | None = None, confianca: str | None = None, inicio: str | None = None, fim: str | None = None, atualizado_desde: str | None = None):
-    return _page(EventoRepository(session), page, page_size, sort, order, instituicao_id=instituicao_id, categoria=categoria, tipo=tipo, status=status, confianca=confianca, inicio=inicio, fim=fim, atualizado_em=atualizado_desde)
+def list_eventos(session: Session = Depends(get_session), page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=200), sort: str | None = Query(None), order: str = Query("asc"), instituicao_id: str | None = None, categoria: str | None = None, tipo: str | None = None, status: str | None = None, confianca: str | None = None, inicio: str | None = None, fim: str | None = None, atualizado_desde: str | None = None, municipio: str | None = None, regional_scope: str | None = None, gratuito: bool | None = None, area: str | None = None, subcategoria: str | None = None):
+    return _page(EventoRepository(session), page, page_size, sort, order, instituicao_id=instituicao_id, categoria=categoria, tipo=tipo, status=status, confianca=confianca, inicio=inicio, fim=fim, atualizado_em=atualizado_desde, municipio=municipio, regional_scope=regional_scope, gratuito=gratuito, area=area, subcategoria=subcategoria)
 
 
 @router.get("/eventos/{evento_id}")

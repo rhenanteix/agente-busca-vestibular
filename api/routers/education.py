@@ -161,7 +161,7 @@ def metadata_sources(session: Session = Depends(get_session)):
 
 @router.get("/metadata/version")
 def metadata_version():
-    return {"api": "v1", "project": "Rota Education API", "phase": 4}
+    return {"api": "v1", "project": "Rota Education API", "phase": 5}
 
 
 @router.get("/datasets")

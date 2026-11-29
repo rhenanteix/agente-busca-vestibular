@@ -56,3 +56,19 @@
 - [ ] Publicação em registries e GHCR.
 - [ ] Integração externa com Ribeira Connect em produção.
 - [ ] Validação final em PostgreSQL/pgvector real.
+
+## Fase 5 - Inteligência educacional regional
+
+- [x] Escopo regional do Vale do Ribeira com 23 municípios.
+- [x] Classificação de escopo e instituições regionais conhecidas.
+- [x] Taxonomia educacional, deduplicação híbrida e agente regional.
+- [x] Coleta autorizada de Instagram com checkpoint incremental.
+- [x] OCR/visão multimodal e transcrição opcional.
+- [x] Endpoints regionais, feeds RSS e calendário ICS.
+- [x] Perfis e publicações sociais.
+- [x] SDKs Python/TypeScript e ferramentas MCP regionais.
+- [x] Migração `0004_phase5` e testes automatizados.
+- [x] Documentação regional e relatório da fase.
+- [ ] Validar códigos IBGE e novas inclusões com fontes oficiais.
+- [ ] Configurar provedores reais de Instagram, OCR e transcrição.
+- [ ] Validar comportamento regional em PostgreSQL/pgvector real.

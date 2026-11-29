@@ -24,6 +24,13 @@ TOOLS = [
     "compare_courses",
     "get_upcoming_deadlines",
     "get_data_sources",
+    "list_regional_events",
+    "list_free_events",
+    "list_community_opportunities",
+    "search_educational_events",
+    "search_regional_opportunities",
+    "get_institution_events",
+    "get_regional_calendar",
 ]
 
 
@@ -55,6 +62,20 @@ def _tool_result(name: str, arguments: dict[str, Any]) -> Any:
             return client.get("/api/v1/prazos/proximos", dias=arguments.get("dias", 15))
         if name == "get_data_sources":
             return client.get("/api/v1/metadata/sources")
+        if name == "list_regional_events":
+            return client.regional_events(**arguments)
+        if name == "list_free_events":
+            return client.free_events(**arguments)
+        if name == "list_community_opportunities":
+            return client.community_opportunities(**arguments)
+        if name == "search_educational_events":
+            return client.get("/api/v1/busca", q=arguments["query"])
+        if name == "search_regional_opportunities":
+            return client.opportunities(**arguments)
+        if name == "get_institution_events":
+            return client.get(f"/api/v1/instituicoes/{arguments['institution_id']}/eventos")
+        if name == "get_regional_calendar":
+            return client.regional_calendar(**arguments)
     raise ValueError(f"ferramenta não suportada: {name}")
 
 

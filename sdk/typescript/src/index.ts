@@ -51,4 +51,10 @@ export class RotaClient {
   events(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/eventos", params); }
   datasets() { return this.get("/api/v1/datasets"); }
   changes(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/changes", params); }
+  regionalEvents(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/eventos", { regional_scope: "regional", ...params }); }
+  freeEvents(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/eventos/gratuitos", params); }
+  openAdmissions(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/processos-seletivos/abertos", params); }
+  communityOpportunities(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/eventos/comunidade", params); }
+  regionalCalendar(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/calendario/regional", params); }
+  intelligence(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/intelligence/overview", params); }
 }

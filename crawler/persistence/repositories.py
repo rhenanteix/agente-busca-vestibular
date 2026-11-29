@@ -21,6 +21,8 @@ from .models import (
     Oportunidade,
     ProcessoSeletivo,
     Programa,
+    SocialPost,
+    SocialProfile,
 )
 
 
@@ -88,7 +90,10 @@ class Repository:
 
 class InstitutionRepository(Repository):
     model = Institution
-    allowed_sort = {"id", "nome_oficial", "cidade", "estado", "natureza", "situacao", "atualizado_em"}
+    allowed_sort = {
+        "id", "nome_oficial", "cidade", "estado", "natureza", "situacao", "atualizado_em",
+        "sigla", "categoria",
+    }
     default_sort = "nome_oficial"
 
 
@@ -111,7 +116,7 @@ class ProcessoRepository(Repository):
     model = ProcessoSeletivo
     allowed_sort = {
         "id", "instituicao_id", "campus_id", "nome", "ano", "semestre", "situacao",
-        "inscricoes_inicio", "inscricoes_fim",
+        "inscricoes_inicio", "inscricoes_fim", "municipio", "regional_scope",
     }
     default_sort = "nome"
 
@@ -119,7 +124,8 @@ class ProcessoRepository(Repository):
 class EventoRepository(Repository):
     model = Evento
     allowed_sort = {
-        "id", "instituicao_id", "categoria", "tipo", "titulo", "inicio", "fim",
+        "id", "instituicao_id", "categoria", "tipo", "subcategoria", "area", "modalidade",
+        "municipio", "regional_scope", "gratuito", "titulo", "inicio", "fim",
         "status", "confianca", "situacao_publicacao", "atualizado_em",
     }
     default_sort = "inicio"
@@ -167,11 +173,21 @@ class JobRepository(Repository):
 class OportunidadeRepository(Repository):
     model = Oportunidade
     allowed_sort = {
-        "id", "instituicao_id", "processo_seletivo_id", "tipo", "categoria", "titulo",
-        "area", "modalidade", "turno", "gratuito", "situacao", "inscricoes_inicio",
-        "inscricoes_fim", "atualizado_em",
+        "id", "instituicao_id", "processo_seletivo_id", "tipo", "categoria", "subcategoria",
+        "municipio", "regional_scope", "titulo", "area", "modalidade", "turno", "gratuito",
+        "situacao", "inscricoes_inicio", "inscricoes_fim", "atualizado_em",
     }
     default_sort = "inscricoes_fim"
+
+    def list_open(self, page: int = 1, page_size: int = 20, **filters: Any) -> Page:
+        from datetime import date
+
+        today = date.today().isoformat()
+        result = self.list(page=1, page_size=200, **filters)
+        rows = [row for row in result.data if (row.get("inscricoes_fim") or "") >= today]
+        total = len(rows)
+        start = (max(1, page) - 1) * page_size
+        return Page(rows[start : start + page_size], max(1, page), page_size, total, (total + page_size - 1) // page_size)
 
 
 class ProgramaRepository(Repository):
@@ -190,3 +206,21 @@ class NoticiaRepository(Repository):
         "situacao", "atualizado_em",
     }
     default_sort = "publicado_em"
+
+
+class SocialProfileRepository(Repository):
+    model = SocialProfile
+    allowed_sort = {
+        "id", "instituicao_id", "campus_id", "platform", "username", "status",
+        "verification_status", "last_success_at", "atualizado_em",
+    }
+    default_sort = "username"
+
+
+class SocialPostRepository(Repository):
+    model = SocialPost
+    allowed_sort = {
+        "id", "profile_id", "published_at", "media_type", "extraction_status",
+        "regional_scope", "atualizado_em",
+    }
+    default_sort = "published_at"

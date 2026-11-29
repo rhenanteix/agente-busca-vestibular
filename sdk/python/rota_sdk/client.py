@@ -64,3 +64,21 @@ class RotaClient:
 
     def changes(self, **params: Any) -> Any:
         return self.get("/api/v1/changes", **params)
+
+    def regional_events(self, **params: Any) -> Any:
+        return self.get("/api/v1/eventos", **{"regional_scope": "regional", **params})
+
+    def free_events(self, **params: Any) -> Any:
+        return self.get("/api/v1/eventos/gratuitos", **params)
+
+    def open_admissions(self, **params: Any) -> Any:
+        return self.get("/api/v1/processos-seletivos/abertos", **params)
+
+    def community_opportunities(self, **params: Any) -> Any:
+        return self.get("/api/v1/eventos/comunidade", **params)
+
+    def regional_calendar(self, **params: Any) -> Any:
+        return self.get("/api/v1/calendario/regional", **params)
+
+    def intelligence(self, **params: Any) -> Any:
+        return self.get("/api/v1/intelligence/overview", **params)

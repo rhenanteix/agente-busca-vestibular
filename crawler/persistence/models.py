@@ -43,6 +43,21 @@ class Institution(Base):
     cidade: Mapped[str | None] = mapped_column(String(120))
     estado: Mapped[str | None] = mapped_column(String(2))
     abrangencia: Mapped[str | None] = mapped_column(String(40))
+    sigla: Mapped[str | None] = mapped_column(String(40))
+    aliases: Mapped[list[str] | None] = mapped_column(JSON)
+    categoria: Mapped[str | None] = mapped_column(String(80))
+    site_oficial: Mapped[str | None] = mapped_column(String(500))
+    portal_noticias: Mapped[str | None] = mapped_column(String(500))
+    portal_editais: Mapped[str | None] = mapped_column(String(500))
+    portal_eventos: Mapped[str | None] = mapped_column(String(500))
+    calendario: Mapped[str | None] = mapped_column(String(500))
+    api: Mapped[str | None] = mapped_column(String(500))
+    rss: Mapped[str | None] = mapped_column(String(500))
+    instagram: Mapped[str | None] = mapped_column(String(200))
+    facebook: Mapped[str | None] = mapped_column(String(200))
+    youtube: Mapped[str | None] = mapped_column(String(200))
+    contatos: Mapped[dict | None] = mapped_column(JSON)
+    ultima_verificacao: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     situacao: Mapped[str] = mapped_column(String(40), default="ativa")
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -133,6 +148,8 @@ class ProcessoSeletivo(Base):
     numero_edital: Mapped[str | None] = mapped_column(String(120))
     tipo_ingresso: Mapped[str | None] = mapped_column(String(80))
     vagas: Mapped[str | None] = mapped_column(String(80))
+    municipio: Mapped[str | None] = mapped_column(String(120))
+    regional_scope: Mapped[str] = mapped_column(String(40), default="regional")
     inscricoes_inicio: Mapped[str | None] = mapped_column(String(40))
     inscricoes_fim: Mapped[str | None] = mapped_column(String(40))
     situacao: Mapped[str] = mapped_column(String(40), default="previsto")
@@ -164,6 +181,20 @@ class Evento(Base):
     fonte_id: Mapped[str | None] = mapped_column(ForeignKey("fontes.id", ondelete="SET NULL"))
     categoria: Mapped[str | None] = mapped_column(String(80))
     tipo: Mapped[str | None] = mapped_column(String(80))
+    subcategoria: Mapped[str | None] = mapped_column(String(80))
+    area: Mapped[str | None] = mapped_column(String(120))
+    modalidade: Mapped[str | None] = mapped_column(String(80))
+    municipio: Mapped[str | None] = mapped_column(String(120))
+    regional_scope: Mapped[str] = mapped_column(String(40), default="regional")
+    gratuito: Mapped[bool | None] = mapped_column(Boolean)
+    public_location: Mapped[str | None] = mapped_column(String(300))
+    online_url: Mapped[str | None] = mapped_column(String(1000))
+    registration_url: Mapped[str | None] = mapped_column(String(1000))
+    registration_start: Mapped[str | None] = mapped_column(String(40))
+    registration_end: Mapped[str | None] = mapped_column(String(40))
+    target_audience: Mapped[str | None] = mapped_column(String(300))
+    tags: Mapped[list[str] | None] = mapped_column(JSON)
+    source_references: Mapped[list[dict] | None] = mapped_column(JSON)
     titulo: Mapped[str] = mapped_column(String(500), nullable=False)
     descricao: Mapped[str | None] = mapped_column(Text)
     inicio: Mapped[str | None] = mapped_column(String(40))
@@ -584,6 +615,12 @@ class Oportunidade(Base):
     fonte_id: Mapped[str | None] = mapped_column(ForeignKey("fontes.id", ondelete="SET NULL"))
     tipo: Mapped[str] = mapped_column(String(80), nullable=False)
     categoria: Mapped[str | None] = mapped_column(String(80))
+    subcategoria: Mapped[str | None] = mapped_column(String(80))
+    municipio: Mapped[str | None] = mapped_column(String(120))
+    regional_scope: Mapped[str] = mapped_column(String(40), default="regional")
+    public_location: Mapped[str | None] = mapped_column(String(300))
+    online_url: Mapped[str | None] = mapped_column(String(1000))
+    source_references: Mapped[list[dict] | None] = mapped_column(JSON)
     titulo: Mapped[str] = mapped_column(String(500), nullable=False)
     descricao: Mapped[str | None] = mapped_column(Text)
     area: Mapped[str | None] = mapped_column(String(120))
@@ -662,4 +699,62 @@ class Noticia(Base):
         Index("ix_noticias_categoria", "categoria"),
         Index("ix_noticias_publicado", "publicado_em"),
         Index("ix_noticias_atualizado", "atualizado_em"),
+    )
+
+
+class SocialProfile(Base):
+    __tablename__ = "social_profiles"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    instituicao_id: Mapped[str | None] = mapped_column(
+        ForeignKey("instituicoes.id", ondelete="SET NULL")
+    )
+    campus_id: Mapped[str | None] = mapped_column(ForeignKey("campi.id", ondelete="SET NULL"))
+    platform: Mapped[str] = mapped_column(String(40), nullable=False)
+    username: Mapped[str] = mapped_column(String(120), nullable=False)
+    url: Mapped[str] = mapped_column(String(1000), nullable=False)
+    external_id: Mapped[str | None] = mapped_column(String(120))
+    account_type: Mapped[str | None] = mapped_column(String(80))
+    verification_status: Mapped[str] = mapped_column(String(40), default="pendente")
+    provider: Mapped[str] = mapped_column(String(80), default="manual")
+    permissions: Mapped[dict | None] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(40), default="ativo")
+    last_collected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        UniqueConstraint("platform", "username", name="uq_social_profiles_platform_username"),
+        Index("ix_social_profiles_instituicao", "instituicao_id"),
+        Index("ix_social_profiles_status", "status"),
+    )
+
+
+class SocialPost(Base):
+    __tablename__ = "social_posts"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    profile_id: Mapped[str] = mapped_column(
+        ForeignKey("social_profiles.id", ondelete="CASCADE"), nullable=False
+    )
+    external_id: Mapped[str | None] = mapped_column(String(120))
+    permalink: Mapped[str | None] = mapped_column(String(1000))
+    caption: Mapped[str | None] = mapped_column(Text)
+    published_at: Mapped[str | None] = mapped_column(String(40))
+    media_type: Mapped[str | None] = mapped_column(String(40))
+    media_metadata: Mapped[dict | None] = mapped_column(JSON)
+    image_urls: Mapped[list[str] | None] = mapped_column(JSON)
+    content_hash: Mapped[str | None] = mapped_column(String(64))
+    raw_excerpt: Mapped[str | None] = mapped_column(Text)
+    extraction_status: Mapped[str] = mapped_column(String(40), default="pendente")
+    regional_scope: Mapped[str] = mapped_column(String(40), default="unknown")
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        UniqueConstraint("profile_id", "external_id", name="uq_social_posts_profile_external"),
+        Index("ix_social_posts_profile", "profile_id"),
+        Index("ix_social_posts_published", "published_at"),
+        Index("ix_social_posts_scope", "regional_scope"),
     )

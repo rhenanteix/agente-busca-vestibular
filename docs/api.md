@@ -237,6 +237,40 @@ curl -s http://127.0.0.1:8000/api/v1/agenda/export/csv -o agenda.csv
 curl -s http://127.0.0.1:8000/api/v1/agenda/export/ics -o agenda.ics
 ```
 
+## Inteligência regional
+
+A Fase 5 adiciona endpoints de leitura para o Vale do Ribeira. O escopo é definido em `config/regions/vale-do-ribeira.json` e classificado como `regional`, `regional_online`, `regional_institution`, `external_relevant`, `out_of_scope` ou `unknown`.
+
+| Método | Caminho | Descrição |
+|---|---|---|
+| GET | `/api/v1/eventos/proximos` | Eventos regionais dos próximos dias. |
+| GET | `/api/v1/eventos/gratuitos` | Eventos regionais gratuitos. |
+| GET | `/api/v1/eventos/comunidade` | Eventos de educação comunitária. |
+| GET | `/api/v1/oportunidades/abertas` | Oportunidades regionais com inscrições abertas. |
+| GET | `/api/v1/oportunidades/recentes` | Oportunidades regionais recentes. |
+| GET | `/api/v1/processos-seletivos/abertos` | Processos seletivos regionais abertos. |
+| GET | `/api/v1/instituicoes/{id}/eventos` | Eventos por instituição regional. |
+| GET | `/api/v1/instituicoes/{id}/oportunidades` | Oportunidades por instituição regional. |
+| GET | `/api/v1/municipios/{municipio}/eventos` | Eventos por município. |
+| GET | `/api/v1/municipios/{municipio}/oportunidades` | Oportunidades por município. |
+| GET | `/api/v1/calendario/regional` | Calendário regional paginado. |
+| GET | `/api/v1/calendarios/regional.ics` | Calendário regional em ICS. |
+| GET | `/api/v1/feeds/eventos.xml` | Feed RSS de eventos regionais. |
+| GET | `/api/v1/feeds/vestibulares.xml` | Feed RSS de vestibulares regionais. |
+| GET | `/api/v1/feeds/bolsas.xml` | Feed RSS de bolsas regionais. |
+| GET | `/api/v1/social/profiles` | Perfis sociais autorizados. |
+| GET | `/api/v1/social/posts` | Publicações sociais coletadas. |
+| GET | `/api/v1/intelligence/overview` | Resumo de inteligência regional. |
+| GET | `/api/v1/intelligence/coverage` | Cobertura de fontes e municípios. |
+| GET | `/api/v1/intelligence/opportunities` | Distribuição de oportunidades por tipo. |
+| GET | `/api/v1/intelligence/educational-trends` | Distribuição de eventos por categoria. |
+
+```bash
+curl -s "http://127.0.0.1:8000/api/v1/eventos/gratuitos?municipio=Registro"
+curl -s "http://127.0.0.1:8000/api/v1/intelligence/overview"
+curl -s "http://127.0.0.1:8000/api/v1/calendarios/regional.ics" -o regional.ics
+```
+
 ## Rotas administrativas
 
 Todas exigem `X-API-Key`.

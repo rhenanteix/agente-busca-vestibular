@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0 - Fase 5
+
+- Escopo regional do Vale do Ribeira com 23 municípios e classificação de relevância.
+- Taxonomia educacional regional, deduplicação híbrida e agente de inteligência.
+- Coleta autorizada de Instagram com checkpoint incremental e provedores mock/manual/Meta.
+- Processamento multimodal com OCR, visão e transcrição opcional.
+- Endpoints regionais de eventos, oportunidades, processos seletivos, instituições e municípios.
+- Feeds RSS, calendário ICS regional, perfis e publicações sociais.
+- Ferramentas regionais no MCP e métodos regionais nos SDKs Python/TypeScript.
+- Migração `0004_phase5` com novos campos e tabelas sociais.
+
 ## 2.2.0 - Fase 4
 
 - Domínios educacionais `oportunidades`, `programas` e `noticias`.

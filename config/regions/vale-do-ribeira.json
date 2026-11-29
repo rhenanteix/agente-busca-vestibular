@@ -1,0 +1,46 @@
+{
+  "id": "vale-do-ribeira",
+  "nome": "Vale do Ribeira",
+  "estado": "SP",
+  "pais": "BR",
+  "municipios": [
+    "Apiaí",
+    "Barra do Chapéu",
+    "Barra do Turvo",
+    "Cajati",
+    "Cananéia",
+    "Eldorado",
+    "Iguape",
+    "Ilha Comprida",
+    "Iporanga",
+    "Itaóca",
+    "Itapirapuã Paulista",
+    "Itariri",
+    "Jacupiranga",
+    "Juquiá",
+    "Juquitiba",
+    "Miracatu",
+    "Pariquera-Açu",
+    "Pedro de Toledo",
+    "Registro",
+    "Ribeira",
+    "São Lourenço da Serra",
+    "Sete Barras",
+    "Tapiraí"
+  ],
+  "codigos_ibge": {},
+  "instituicoes_prioritarias": [
+    "UNESP Campus Registro",
+    "IFSP Campus Registro",
+    "Fatec Registro",
+    "UNIVESP",
+    "UNIVR/Unisepe",
+    "ETECs regionais",
+    "Centro Paula Souza"
+  ],
+  "referencias": [
+    "fontes.json do projeto",
+    "sites oficiais das instituições e prefeituras"
+  ],
+  "observacao": "Delimitação baseada no cadastro regional existente; códigos IBGE e novas inclusões exigem validação oficial antes de uso público."
+}
