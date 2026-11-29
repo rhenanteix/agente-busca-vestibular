@@ -33,7 +33,7 @@ class TestSecurityExports(unittest.TestCase):
         }
         salvar(self.con, [e], "2027-04-10T10:00:00+00:00")
         exportar(self.con, dt.date(2027, 4, 10), todos=True)
-        html = (self.tmp / "index.html").read_text(encoding="utf-8")
+        html = (self.tmp / "agenda" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("</script><script>alert(1)</script>", html)
 
     def tearDown(self):

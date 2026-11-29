@@ -62,18 +62,13 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 
 Deploy no GitHub Pages:
 
-- Painel: [https://rhenanteix.github.io/agente-busca-vestibular/](https://rhenanteix.github.io/agente-busca-vestibular/)
-- Swagger estático: [https://rhenanteix.github.io/agente-busca-vestibular/api.html](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
-- OpenAPI: [https://rhenanteix.github.io/agente-busca-vestibular/openapi.json](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
-
-Demonstração pública:
-
+- [Landing page oficial](https://rhenanteix.github.io/agente-busca-vestibular/)
+- [Painel legado de agenda](https://rhenanteix.github.io/agente-busca-vestibular/agenda/index.html)
 - [Data Transparency Center](https://rhenanteix.github.io/agente-busca-vestibular/transparency/index.html)
 - [Swagger estático](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
 - [OpenAPI](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
-- [Painel legado](https://rhenanteix.github.io/agente-busca-vestibular/)
 
-A demonstração usa snapshots estáticos reais dos artefatos publicáveis. A API FastAPI não está hospedada no GitHub Pages.
+A demonstração usa snapshots estáticos reais dos artefatos publicáveis. A API FastAPI não está hospedada no GitHub Pages. Consulte `docs/landing-page.md` para a estratégia de publicação.
 
 ## Stack
 

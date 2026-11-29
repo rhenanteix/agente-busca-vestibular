@@ -6,6 +6,8 @@ Escopo exclusivo: Vale do Ribeira. A qualidade dos dados é determinística e in
 
 ## Demonstração
 
+- [Official landing page](https://rhenanteix.github.io/agente-busca-vestibular/)
+- [Legacy agenda panel](https://rhenanteix.github.io/agente-busca-vestibular/agenda/index.html)
 - [Data Transparency Center](https://rhenanteix.github.io/agente-busca-vestibular/transparency/index.html)
 - [Swagger](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
 - [OpenAPI](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)

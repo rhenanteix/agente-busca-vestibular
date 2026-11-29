@@ -158,9 +158,8 @@ def main() -> None:
     transparency = DOCS / "transparency"
     transparency.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "website" / "transparency" / "index.html", transparency / "index.html")
-    landing = DOCS / "landing"
-    landing.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "website" / "index.html", landing / "index.html")
+    shutil.copyfile(ROOT / "website" / "index.html", DOCS / "index.html")
+    shutil.copytree(ROOT / "website" / "assets", DOCS / "assets", dirs_exist_ok=True)
     print(DATA)
 
 

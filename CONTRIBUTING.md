@@ -131,7 +131,7 @@ Antes de aprovar um PR, verifique:
 3. Rode os testes: `python -m unittest discover -s tests`.
 4. Valide a migração em cópia do banco.
 5. Rode `python crawler.py --check` e confira que não há regressão nas fontes.
-6. Se o PR alterar o painel, gere `docs/index.html` e abra localmente para verificar filtros, destaques e modo escuro.
+6. Se o PR alterar o painel, gere `docs/agenda/index.html` e abra localmente para verificar filtros, destaques e modo escuro.
 7. Se o PR alterar exports, confirme que campos antigos não desapareceram e que IDs são estáveis entre exportações repetidas.
 
 ## Segurança

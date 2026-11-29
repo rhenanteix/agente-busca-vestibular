@@ -196,7 +196,9 @@ def _exportar_ics(rows):
 def painel(rows, docs, hoje):
     tpl = (BASE / "painel_template.html").read_text(encoding="utf-8")
     dados = safe_json_embed({"hoje": hoje.isoformat(), "eventos": rows, "docs": docs})
-    (SAIDA / "index.html").write_text(tpl.replace("%%DADOS%%", dados), encoding="utf-8")
+    agenda = SAIDA / "agenda"
+    agenda.mkdir(parents=True, exist_ok=True)
+    (agenda / "index.html").write_text(tpl.replace("%%DADOS%%", dados), encoding="utf-8")
 
 
 def _validar_gerados():

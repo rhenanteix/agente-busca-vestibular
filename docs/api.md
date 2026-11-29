@@ -16,7 +16,8 @@ No GitHub Pages, use:
 
 - `https://rhenanteix.github.io/agente-busca-vestibular/api.html` — Swagger estático.
 - `https://rhenanteix.github.io/agente-busca-vestibular/openapi.json` — spec exportada.
-- `https://rhenanteix.github.io/agente-busca-vestibular/` — painel.
+- `https://rhenanteix.github.io/agente-busca-vestibular/` — landing page oficial.
+- `https://rhenanteix.github.io/agente-busca-vestibular/agenda/index.html` — painel legado.
 
 Base local: `http://127.0.0.1:8000/api/v1`.
 

@@ -5,6 +5,8 @@ on:
     branches: [main, master]
     paths:
       - "docs/**"
+      - "website/**"
+      - "scripts/export_transparency.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

@@ -3,72 +3,404 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rota Education API</title>
-  <style>
-    :root { color-scheme: light dark; --bg: #0b1220; --fg: #e6edf7; --muted: #9fb0c8; --accent: #4cc2ff; --card: #111c31; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
-    header, main, footer { max-width: 1080px; margin: 0 auto; padding: 24px; }
-    header { padding-top: 64px; }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 12px; }
-    h2 { margin-top: 40px; }
-    p, li { color: var(--muted); }
-    a { color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border-radius: 16px; padding: 18px; }
-    pre { background: #07101f; padding: 16px; border-radius: 12px; overflow: auto; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .badge { display: inline-block; border: 1px solid #2b3b57; border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; color: var(--muted); }
-  </style>
+  <title>Rota Education API — Inteligência educacional do Vale do Ribeira</title>
+  <meta name="description" content="Infraestrutura aberta de dados, APIs e inteligência artificial dedicada à educação no Vale do Ribeira. Dados educacionais estruturados, rastreáveis e acessíveis." />
+  <meta name="theme-color" content="#07111f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rota Education API" />
+  <meta property="og:description" content="Inteligência educacional que transforma uma região. Open source, open data e inteligência regional para o Vale do Ribeira." />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-<header>
-  <span class="badge">Open Source · API-first · Vale do Ribeira</span>
-  <h1>Rota Education API</h1>
-  <p>Infraestrutura aberta de dados educacionais para a Rota Universitária da Ribeira Connect e para qualquer desenvolvedor. O repositório não cria uma segunda plataforma educacional: ele fornece dados, API, IA, datasets e ferramentas.</p>
-  <p><a href="/docs">Documentação interativa</a> · <a href="/openapi.json">OpenAPI</a> · <a href="https://ribeiraconnect.com.br/rota-universitaria">Rota Universitária</a></p>
-</header>
-<main>
-  <section>
-    <h2>Quickstart</h2>
-    <pre><code>curl http://127.0.0.1:8000/api/v1/instituicoes?estado=SP</code></pre>
-    <div class="grid">
-      <div class="card"><h3>Python</h3><pre><code>from rota_sdk import RotaClient
-with RotaClient() as api:
-    print(api.institutions(estado="SP"))</code></pre></div>
-      <div class="card"><h3>TypeScript</h3><pre><code>import { RotaClient } from "rota-sdk";
-const api = new RotaClient();
-console.log(await api.institutions({ estado: "SP" }));</code></pre></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M5 19c0-4 3-5 7-5s7-1 7-5-3-4-7-4-5 1-5 3 2 3 5 3 5-1 5-3" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 18h2" /></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z" /><path d="M7 12v5c3 2 7 2 10 0v-5M21 9v6" /></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" /><path d="m8.5 13-2 8 5.5-3 5.5 3-2-8" /></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L14 8V3M7 15h10" /></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.6 1.4L7 16l-1.4.6L5 18l-.6-1.4L3 16l1.4-.6L5 14Z" /></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-5-2m10 5v-3.5c0-1 .1-1.5-.5-2 3-.3 6-1.5 6-6A4.7 4.7 0 0 0 18 7c.1-1 .1-2-.3-3 0 0-1.2-.4-3.7 1.4a12 12 0 0 0-6 0C5.5 3.6 4.3 4 4.3 4 3.9 5 3.9 6 4 7a4.7 4.7 0 0 0-1.5 3.3c0 4.5 3 5.7 6 6-.5.5-.5 1-.5 2V22" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4 8 8 0 1 0 20 15.5Z" /></symbol>
+  </svg>
+
+  <header class="site-header" id="topo">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo" aria-label="Rota Education API, início">
+        <span class="brand-mark"><svg class="icon"><use href="#i-route"></use></svg></span>
+        <span>Rota Education API</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#ecossistema">Ecossistema</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#documentacao">Documentação</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="nav-github" href="https://github.com/rhenanteix/agente-busca-vestibular" target="_blank" rel="noopener noreferrer">
+          <svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro">
+          <svg class="icon theme-icon-dark"><use href="#i-sun"></use></svg>
+          <svg class="icon theme-icon-light"><use href="#i-moon"></use></svg>
+        </button>
+      </nav>
     </div>
-  </section>
-  <section>
-    <h2>Cobertura</h2>
-    <p>Os números reais de cobertura, frescor e fontes são fornecidos pela própria API. Esta página não inventa dados.</p>
-    <ul>
-      <li><a href="/api/v1/metadata/coverage">Cobertura</a></li>
-      <li><a href="/api/v1/metadata/freshness">Frescor</a></li>
-      <li><a href="/api/v1/metadata/sources">Fontes</a></li>
-      <li><a href="/api/v1/datasets">Datasets</a></li>
-      <li><a href="/api/v1/changes">Feed incremental</a></li>
-    </ul>
-  </section>
-  <section>
-    <h2>Documentação</h2>
-    <div class="grid">
-      <div class="card"><a href="/docs">REST API</a></div>
-      <div class="card"><a href="/redoc">ReDoc</a></div>
-      <div class="card"><a href="/openapi.json">OpenAPI</a></div>
-      <div class="card"><a href="https://github.com/rhenanteix/agente-busca-vestibular/tree/main/sdk">SDKs</a></div>
-      <div class="card"><a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/docs/mcp.md">MCP Server</a></div>
-      <div class="card"><a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/docs/datasets.md">Datasets</a></div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Open Source · Open Data · Regional Intelligence</p>
+        <h1 id="hero-title">Inteligência educacional que transforma uma região.</h1>
+        <p class="lead">Uma infraestrutura aberta de dados, APIs e inteligência artificial dedicada à educação no Vale do Ribeira.</p>
+        <p class="hero-description">A Rota Education API conecta informações de instituições públicas e privadas de ensino, centralizando cursos, vestibulares, eventos, bolsas, pesquisas e oportunidades acadêmicas em uma base de conhecimento estruturada e acessível.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#documentacao">Explorar a documentação</a>
+          <a class="button secondary" href="https://github.com/rhenanteix/agente-busca-vestibular" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+        </div>
+        <p class="note">A API ainda não possui um endereço público fixo. Os exemplos requerem uma instância local ou configurada com <code>ROTA_API_URL</code>.</p>
+      </div>
+      <div class="terminal" aria-label="Exemplo de uso da API">
+        <div class="terminal-bar"><span></span><span></span><span></span><p>terminal</p></div>
+        <pre><code><span class="prompt">$</span> curl "$ROTA_API_URL/api/v1/eventos"</code></pre>
+        <div class="terminal-foot">
+          <span>OpenAPI validado</span>
+          <a href="openapi.json" target="_blank" rel="noopener noreferrer">ver contrato <svg class="icon"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="sobre" aria-labelledby="sobre-title">
+      <div class="section-head">
+        <p class="eyebrow">Sobre o projeto</p>
+        <h2 id="sobre-title">Informações dispersas. Conhecimento conectado.</h2>
+        <p>Informações educacionais normalmente estão distribuídas entre sites institucionais, editais, calendários acadêmicos, portais de vestibulares, documentos PDF, redes sociais institucionais e comunicados oficiais.</p>
+      </div>
+      <p class="section-copy">A Rota Education API busca centralizar essas informações, preservar suas fontes, estruturar os dados e facilitar sua utilização por outras aplicações. O projeto não cria uma segunda plataforma educacional: ele fornece a infraestrutura de dados.</p>
+      <div class="pillars">
+        <article class="pillar"><h3>Open Data</h3><p>Dados educacionais estruturados, rastreáveis e disponibilizados conforme as permissões das fontes.</p></article>
+        <article class="pillar"><h3>Open Source</h3><p>Código aberto, colaboração comunitária e desenvolvimento transparente.</p></article>
+        <article class="pillar"><h3>Regional Intelligence</h3><p>Inteligência artificial especializada na realidade educacional do Vale do Ribeira.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="ecossistema" aria-labelledby="ecossistema-title">
+      <div class="section-head">
+        <p class="eyebrow">Ecossistema</p>
+        <h2 id="ecossistema-title">Sete capacidades. Uma infraestrutura.</h2>
+        <p>Os módulos representam capacidades da mesma base de dados e API, não necessariamente aplicações independentes.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-calendar"></use></svg></div>
+          <div class="module-title"><h3>Rota Events</h3><span class="status available">Implementado</span></div>
+          <p>Agenda integrada de eventos educacionais das instituições do Vale do Ribeira.</p>
+          <ul><li>Palestras, oficinas e workshops</li><li>Congressos, seminários e feiras</li><li>Semanas acadêmicas e hackathons</li><li>Eventos gratuitos</li></ul>
+          <pre><code>GET /api/v1/eventos</code></pre>
+          <p class="module-foot">Cobertura regional parcial, dependente de fontes e adaptadores.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-cap"></use></svg></div>
+          <div class="module-title"><h3>Rota Admissions</h3><span class="status available">Implementado</span></div>
+          <p>Monitoramento de vestibulares, inscrições e processos seletivos.</p>
+          <ul><li>Vestibulares e vestibulinhos</li><li>Inscrições, isenções e provas</li><li>Resultados e matrículas</li><li>Retificações e vagas remanescentes</li></ul>
+          <pre><code>GET /api/v1/processos-seletivos/abertos</code></pre>
+          <p class="module-foot">Dados sujeitos à disponibilidade e à validação das fontes.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-award"></use></svg></div>
+          <div class="module-title"><h3>Rota Scholarships</h3><span class="status available">Implementado</span></div>
+          <p>Central de bolsas, auxílios e oportunidades educacionais.</p>
+          <ul><li>Bolsas de estudo</li><li>Auxílio permanência, transporte e alimentação</li><li>Monitoria</li><li>Iniciação científica</li></ul>
+          <pre><code>GET /api/v1/bolsas</code></pre>
+          <p class="module-foot">A cobertura efetiva depende das fontes regionais disponíveis.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-flask"></use></svg></div>
+          <div class="module-title"><h3>Rota Research</h3><span class="status evolving">Em evolução</span></div>
+          <p>Mapeamento de pesquisas, ciência e extensão universitária.</p>
+          <ul><li>Grupos de pesquisa e laboratórios</li><li>Projetos científicos</li><li>Iniciação científica</li><li>Projetos de extensão e ações comunitárias</li></ul>
+          <pre><code>GET /api/v1/oportunidades?tipo=iniciacao_cientifica</code></pre>
+          <p class="module-foot">Módulo em evolução; não há endpoint dedicado de grupos de pesquisa.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-spark"></use></svg></div>
+          <div class="module-title"><h3>Rota Intelligence</h3><span class="status available">Implementado</span></div>
+          <p>Inteligência artificial especializada na educação regional.</p>
+          <ul><li>Agentes de IA e busca semântica</li><li>RAG e interpretação de editais</li><li>Extração estruturada</li><li>Comparação de oportunidades e evidências</li></ul>
+          <pre><code>POST /api/v1/ai/chat</code></pre>
+          <p class="module-foot">Depende da configuração de provedores de IA, embeddings e banco vetorial.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-rss"></use></svg></div>
+          <div class="module-title"><h3>Rota Social Monitor</h3><span class="status planned">Integração real pendente</span></div>
+          <p>Monitoramento autorizado de publicações institucionais.</p>
+          <ul><li>Instagram, Facebook e YouTube</li><li>OCR de banners e cartazes</li><li>Carrosséis e inteligência multimodal</li></ul>
+          <pre><code>GET /api/v1/social/profiles</code></pre>
+          <p class="module-foot">Provedor padrão sintético. A coleta real depende de permissões oficiais das plataformas.</p>
+        </article>
+        <article class="module">
+          <div class="module-icon"><svg class="icon"><use href="#i-database"></use></svg></div>
+          <div class="module-title"><h3>Rota Open Data</h3><span class="status available">Implementado</span></div>
+          <p>Distribuição de dados educacionais para desenvolvedores e pesquisadores.</p>
+          <ul><li>JSON, CSV, JSONL e ICS</li><li>Datasets versionados</li><li>Webhooks e feed incremental</li><li>SDKs e integração com agentes</li></ul>
+          <pre><code>GET /api/v1/datasets</code></pre>
+          <p class="module-foot">Consulte os contratos e a licença de cada fonte antes de redistribuir.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="como-funciona" aria-labelledby="fluxo-title">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2 id="fluxo-title">Da fonte institucional à aplicação consumidora.</h2>
+        <p>Um fluxo rastreável, com extração, normalização, validação e evidências antes da publicação.</p>
+      </div>
+      <ol class="flow" aria-label="Fluxo de dados">
+        <li><span class="flow-index">01</span><strong>Fontes institucionais</strong><small>Sites, editais, calendários, PDFs e redes autorizadas.</small></li>
+        <li><span class="flow-index">02</span><strong>Coletores e agentes de IA</strong><small>Coleta respeitando robots.txt, limites e permissões.</small></li>
+        <li><span class="flow-index">03</span><strong>Extração e normalização</strong><small>Identidade, taxonomia, deduplicação e escopo regional.</small></li>
+        <li><span class="flow-index">04</span><strong>Validação e evidências</strong><small>Proveniência, frescor, conflitos e revisão humana.</small></li>
+        <li><span class="flow-index">05</span><strong>PostgreSQL e pgvector</strong><small>Dados estruturados, documentos e embeddings.</small></li>
+        <li><span class="flow-index">06</span><strong>Rota Education API</strong><small>Endpoints, datasets, feeds e ferramentas MCP.</small></li>
+        <li><span class="flow-index">07</span><strong>Aplicações consumidoras</strong><small>Rota Universitária, projetos acadêmicos e agentes.</small></li>
+      </ol>
+      <div class="consumer-row" aria-label="Aplicações consumidoras">
+        <span>Rota Universitária</span><span>Aplicações educacionais</span><span>Projetos acadêmicos</span><span>Pesquisadores</span><span>Desenvolvedores</span><span>Agentes de IA</span>
+      </div>
+    </section>
+
+    <section class="section container" id="cobertura" aria-labelledby="cobertura-title">
+      <div class="section-head">
+        <p class="eyebrow">Cobertura regional</p>
+        <h2 id="cobertura-title">Nascida no Vale do Ribeira. Desenvolvida para o Vale do Ribeira.</h2>
+        <p>O projeto prioriza instituições públicas e oportunidades gratuitas, contemplando também instituições privadas com atuação regional. A cobertura é parcial e depende de adaptadores oficiais.</p>
+      </div>
+      <div class="coverage-grid">
+        <article class="coverage-card">
+          <h3>Instituições prioritárias mapeadas</h3>
+          <ul class="check-list">
+            <li>UNESP Campus Registro</li>
+            <li>IFSP Campus Registro</li>
+            <li>Fatec Registro</li>
+            <li>UNIVESP e polos regionais</li>
+            <li>UNIVR/Unisepe</li>
+            <li>ETECs da região</li>
+          </ul>
+          <p class="fine">Mapeadas não significa monitoradas. A coleta efetiva depende de fonte oficial, adaptador e validação.</p>
+        </article>
+        <article class="coverage-card accent">
+          <h3>Escopo</h3>
+          <p class="coverage-number">23</p>
+          <p>municípios na configuração regional do Vale do Ribeira.</p>
+          <p class="fine">Códigos IBGE e novas inclusões permanecem pendentes de validação oficial.</p>
+          <a class="text-link" href="regional.md">Ver configuração e limitações <svg class="icon"><use href="#i-arrow"></use></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="desenvolvedores" aria-labelledby="dev-title">
+      <div class="section-head">
+        <p class="eyebrow">Para desenvolvedores</p>
+        <h2 id="dev-title">Comece a construir com a Rota Education API.</h2>
+        <p>Exemplos validados contra o OpenAPI existente. Configure <code>ROTA_API_URL</code> para uma instância local ou hospedada.</p>
+      </div>
+      <div class="code-tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Exemplos de código">
+          <button class="tab active" role="tab" aria-selected="true" aria-controls="code-curl" id="tab-curl" type="button">cURL</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="code-python" id="tab-python" type="button" tabindex="-1">Python</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="code-js" id="tab-js" type="button" tabindex="-1">JavaScript</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="code-ts" id="tab-ts" type="button" tabindex="-1">TypeScript</button>
+        </div>
+        <div class="code-panel active" role="tabpanel" id="code-curl" aria-labelledby="tab-curl" tabindex="0">
+          <div class="code-bar"><span>cURL</span><button class="copy-button" type="button" data-copy-target="snippet-curl"><svg class="icon"><use href="#i-copy"></use></svg>Copiar</button></div>
+          <pre><code id="snippet-curl">curl "$ROTA_API_URL/api/v1/eventos"</code></pre>
+        </div>
+        <div class="code-panel" role="tabpanel" id="code-python" aria-labelledby="tab-python" tabindex="0" hidden>
+          <div class="code-bar"><span>Python</span><button class="copy-button" type="button" data-copy-target="snippet-python"><svg class="icon"><use href="#i-copy"></use></svg>Copiar</button></div>
+          <pre><code id="snippet-python">import os
+import requests
+
+base_url = os.environ["ROTA_API_URL"]
+response = requests.get(f"{base_url}/api/v1/eventos", timeout=10)
+response.raise_for_status()
+print(response.json())</code></pre>
+        </div>
+        <div class="code-panel" role="tabpanel" id="code-js" aria-labelledby="tab-js" tabindex="0" hidden>
+          <div class="code-bar"><span>JavaScript</span><button class="copy-button" type="button" data-copy-target="snippet-js"><svg class="icon"><use href="#i-copy"></use></svg>Copiar</button></div>
+          <pre><code id="snippet-js">const baseUrl = process.env.ROTA_API_URL;
+const response = await fetch(`${baseUrl}/api/v1/eventos`);
+
+if (!response.ok) {
+  throw new Error("Falha ao consultar a API");
+}
+
+const data = await response.json();
+console.log(data);</code></pre>
+        </div>
+        <div class="code-panel" role="tabpanel" id="code-ts" aria-labelledby="tab-ts" tabindex="0" hidden>
+          <div class="code-bar"><span>TypeScript</span><button class="copy-button" type="button" data-copy-target="snippet-ts"><svg class="icon"><use href="#i-copy"></use></svg>Copiar</button></div>
+          <pre><code id="snippet-ts">import { RotaClient } from "./sdk/typescript/src/index.ts";
+
+const baseUrl = process.env.ROTA_API_URL ?? "http://127.0.0.1:8000";
+const api = new RotaClient({ baseUrl });
+const page = await api.events({ page: 1, page_size: 5 });
+console.log(page);</code></pre>
+          <p class="code-note">A SDK TypeScript está no repositório e não publicada no NPM. Não a trate como pacote disponível em registry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="transparencia" aria-labelledby="transparencia-title">
+      <div class="section-head">
+        <p class="eyebrow">Transparência e confiabilidade</p>
+        <h2 id="transparencia-title">Dados confiáveis começam com transparência.</h2>
+        <p>Indicadores carregados dinamicamente do snapshot público <a href="data/quality.json">data/quality.json</a>. Quando um indicador regional não estiver disponível, a página informa em vez de inventar um valor.</p>
+      </div>
+      <div class="metrics" aria-live="polite">
+        <article class="metric"><span class="metric-label">Instituições cadastradas</span><strong data-metric="institutions_total">—</strong><small>snapshot regional</small></article>
+        <article class="metric"><span class="metric-label">Fontes monitoradas</span><strong data-metric="fontes_monitoradas">—</strong><small>fontes com execução</small></article>
+        <article class="metric"><span class="metric-label">Eventos disponibilizados</span><strong data-metric="eventos">—</strong><small>eventos regionais</small></article>
+        <article class="metric"><span class="metric-label">Registros conferidos</span><strong data-metric="human_verified">—</strong><small>verificação humana</small></article>
+        <article class="metric"><span class="metric-label">Pendentes de validação</span><strong data-metric="registros_pendentes">—</strong><small>pending review</small></article>
+        <article class="metric"><span class="metric-label">Fontes indisponíveis</span><strong data-metric="fontes_indisponiveis">—</strong><small>timeout, HTTP ou SSL</small></article>
+      </div>
+      <div class="snapshot-meta">
+        <p><span>Referência dos dados</span><strong data-snapshot="data_reference_at">—</strong></p>
+        <p><span>Última coleta bem-sucedida</span><strong data-snapshot="ultima_coleta_bem_sucedida">—</strong></p>
+        <p><span>Snapshot gerado em</span><strong data-snapshot="generated_at">—</strong></p>
+      </div>
+      <p class="snapshot-status" id="snapshot-status">Carregando indicadores públicos…</p>
+      <div class="disclaimer">
+        <p><strong>Diferença importante:</strong> sucesso do pipeline não implica sucesso de todas as fontes. Disponibilidade da fonte e confiabilidade do registro são estados distintos.</p>
+        <p class="fine">O snapshot estático vem de artefatos legados e não substitui uma consulta ao PostgreSQL. Métricas sem fonte disponível permanecem nulas.</p>
+      </div>
+      <div class="link-row">
+        <a class="text-link" href="source-health.md">Fontes de dados</a>
+        <a class="text-link" href="transparency/index.html">Metodologia</a>
+        <a class="text-link" href="data/updates.json">Histórico de atualizações</a>
+        <a class="text-link" href="https://github.com/rhenanteix/agente-busca-vestibular/actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
+        <a class="text-link" href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">Licença</a>
+      </div>
+      <p class="fine">A metodologia completa está disponível em <a href="transparency/index.html">Data Transparency Center</a> e no endpoint <code>/api/v1/transparency/methodology</code>.</p>
+    </section>
+
+    <section class="section container" id="tecnologias" aria-labelledby="tech-title">
+      <div class="section-head compact">
+        <p class="eyebrow">Tecnologias</p>
+        <h2 id="tech-title">Uma base técnica enxuta e verificável.</h2>
+      </div>
+      <ul class="tech-list" aria-label="Tecnologias utilizadas">
+        <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>SQLAlchemy</li><li>Pydantic</li><li>Docker</li><li>GitHub Actions</li><li>RAG</li><li>Inteligência artificial</li><li>OpenAPI</li><li>MCP</li><li>SDKs</li>
+      </ul>
+    </section>
+
+    <section class="section container" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <p class="eyebrow">Roadmap</p>
+        <h2 id="roadmap-title">Evolução incremental, sem promessas de lançamento.</h2>
+        <p>Estados baseados no <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md</a> e nos relatórios das fases.</p>
+      </div>
+      <ol class="timeline">
+        <li><span class="timeline-state validation">Em validação</span><h3>Estabilização e confiabilidade</h3><p>Transporte seguro, identidade, deduplicação, revisão humana e exportações.</p></li>
+        <li><span class="timeline-state available">Disponível</span><h3>Infraestrutura e API</h3><p>PostgreSQL, FastAPI, jobs, cache, observabilidade e contratos OpenAPI.</p></li>
+        <li><span class="timeline-state validation">Em validação</span><h3>Inteligência artificial e RAG</h3><p>Extração de documentos, embeddings, busca híbrida e agentes com evidências.</p></li>
+        <li><span class="timeline-state available">Disponível</span><h3>Open Source e Developer Experience</h3><p>Datasets, SDKs, CLI, MCP Server, landing page e governança.</p></li>
+        <li><span class="timeline-state validation">Em validação</span><h3>Inteligência educacional regional</h3><p>Escopo do Vale do Ribeira, taxonomia, deduplicação e coleta social autorizada.</p></li>
+        <li><span class="timeline-state available">Disponível</span><h3>Credibilidade e qualidade dos dados</h3><p>Qualidade determinística, proveniência, snapshots e transparência pública.</p></li>
+      </ol>
+      <div class="future">
+        <h3>Próximas funcionalidades possíveis</h3>
+        <p>Não implementadas nesta entrega. São possibilidades de evolução, não compromissos de data.</p>
+        <ul>
+          <li>Ampliação da coleta de eventos regionais</li>
+          <li>Integração autorizada com Instagram</li>
+          <li>OCR de cartazes e banners</li>
+          <li>Mapeamento de grupos de pesquisa</li>
+          <li>Catálogo de projetos de extensão</li>
+          <li>Calendário acadêmico regional</li>
+          <li>Datasets históricos</li>
+          <li>SDKs em novas linguagens</li>
+          <li>Grafo de conhecimento educacional</li>
+          <li>Indicadores educacionais regionais</li>
+          <li>Integrações institucionais</li>
+          <li>Aprimoramento da confiabilidade dos dados</li>
+        </ul>
+        <a class="text-link" href="https://github.com/rhenanteix/agente-busca-vestibular/issues" target="_blank" rel="noopener noreferrer">Explorar backlog e issues <svg class="icon"><use href="#i-arrow"></use></svg></a>
+      </div>
+    </section>
+
+    <section class="section container" id="documentacao" aria-labelledby="docs-title">
+      <div class="section-head">
+        <p class="eyebrow">Documentação</p>
+        <h2 id="docs-title">Tudo o que você precisa para integrar.</h2>
+        <p>A documentação estática fica no GitHub Pages. Swagger e OpenAPI são artefatos publicados; a API em execução depende de uma instância configurada.</p>
+      </div>
+      <div class="docs-grid">
+        <a class="doc-card" href="api.html"><h3>Swagger estático</h3><p>Interface visual do contrato OpenAPI publicado.</p></a>
+        <a class="doc-card" href="openapi.json"><h3>OpenAPI</h3><p>Especificação JSON completa dos endpoints.</p></a>
+        <a class="doc-card" href="api.md"><h3>Documentação da API</h3><p>Autenticação, paginação, erros e convenções.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/tree/main/sdk/python" target="_blank" rel="noopener noreferrer"><h3>SDK Python</h3><p>Cliente Python no repositório, não publicado no PyPI.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/tree/main/sdk/typescript" target="_blank" rel="noopener noreferrer"><h3>SDK TypeScript</h3><p>Cliente TypeScript no repositório, não publicado no NPM.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/tree/main/cli" target="_blank" rel="noopener noreferrer"><h3>CLI</h3><p>Comando <code>rota</code> para integração local.</p></a>
+        <a class="doc-card" href="mcp.md"><h3>MCP Server</h3><p>Ferramentas de leitura via JSON-RPC.</p></a>
+        <a class="doc-card" href="datasets.md"><h3>Datasets</h3><p>JSON, CSV, JSONL, manifesto e checksum.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><h3>Guia de contribuição</h3><p>Como propor mudanças e validar PRs.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><h3>Changelog</h3><p>Histórico de versões e mudanças.</p></a>
+        <a class="doc-card" href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer"><h3>Roadmap</h3><p>Fases, critérios e pendências.</p></a>
+        <a class="doc-card" href="agenda/index.html"><h3>Painel legado</h3><p>Agenda regional preservada em endereço próprio.</p></a>
+      </div>
+    </section>
+
+    <section class="section container community" id="comunidade" aria-labelledby="community-title">
+      <div class="community-inner">
+        <p class="eyebrow">Comunidade open source</p>
+        <h2 id="community-title">Vamos construir juntos o futuro da educação regional.</h2>
+        <p>Desenvolvedores, estudantes universitários, professores e pesquisadores podem contribuir com novos coletores, adaptadores institucionais, correções de dados, documentação, testes, SDKs, inteligência artificial, projetos acadêmicos e sugestões de funcionalidades.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/rhenanteix/agente-busca-vestibular" target="_blank" rel="noopener noreferrer">Contribuir no GitHub</a>
+          <a class="button secondary" href="https://github.com/rhenanteix/agente-busca-vestibular/issues" target="_blank" rel="noopener noreferrer">Reportar um problema</a>
+          <a class="button ghost" href="#roadmap">Explorar o roadmap</a>
+        </div>
+        <p class="license-note">Código sob licença MIT. Dados externos podem possuir condições específicas de utilização. Consulte <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">DATA_LICENSE.md</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Rota Education API</p>
+        <p>Open Source Educational Intelligence — Vale do Ribeira, Brasil.</p>
+        <p>Uma iniciativa da Ribeira Connect.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="https://github.com/rhenanteix/agente-busca-vestibular" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ribeiraconnect.com.br/rota-universitaria" target="_blank" rel="noopener noreferrer">Rota Universitária</a>
+        <a href="#documentacao">Documentação</a>
+        <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença</a>
+        <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribuição</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">Política de dados</a>
+      </nav>
     </div>
-  </section>
-  <section>
-    <h2>Comunidade e transparência</h2>
-    <p><a href="https://github.com/rhenanteix/agente-busca-vestibular">GitHub</a> · <a href="https://github.com/rhenanteix/agente-busca-vestibular/issues">Issues</a> · <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/ROADMAP.md">Roadmap</a> · <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/LICENSE">Licença MIT</a></p>
-    <p>Proveniência, limitações e política de uso estão documentadas em <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/docs/privacy.md">privacidade</a> e <a href="https://github.com/rhenanteix/agente-busca-vestibular/blob/main/docs/adapters.md">adaptadores</a>.</p>
-  </section>
-</main>
-<footer><p>Rota Education API · infraestrutura de dados educacionais open source.</p></footer>
+    <div class="container footer-bottom"><span id="ano">2026</span> Rota Education API · Ribeira Connect</div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
