@@ -5,7 +5,7 @@ X-WR-CALNAME:Faculdades Registro/SP
 X-WR-TIMEZONE:America/Sao_Paulo
 BEGIN:VEVENT
 UID:2d1eff78b81282b5@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261120
 SUMMARY:[Fatec Registro] evento: Alunos da FATEC Registro apresentam projeto Calm Wave na 1ª Mostra de 
@@ -13,7 +13,7 @@ DESCRIPTION:Alunos da FATEC Registro apresentam projeto Calm Wave na 1ª Mostra 
 END:VEVENT
 BEGIN:VEVENT
 UID:9607a5e18f897dfd@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:[Fatec Registro] evento: Do artigo à carreira internacional: professores da Fatec Registro publ
@@ -21,7 +21,7 @@ DESCRIPTION:Do artigo à carreira internacional: professores da Fatec Registro p
 END:VEVENT
 BEGIN:VEVENT
 UID:75027f4c0a78c61f@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:[Fatec Registro] evento: Empreendedorismo e pesquisa na prática: obra sobre negócios emergentes
@@ -29,7 +29,7 @@ DESCRIPTION:Empreendedorismo e pesquisa na prática: obra sobre negócios emerge
 END:VEVENT
 BEGIN:VEVENT
 UID:9e65ff157f9002a1@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:[Fatec Registro] evento: O futuro da carreira em debate: pesquisa da Fatec Registro integra pub
@@ -37,7 +37,7 @@ DESCRIPTION:O futuro da carreira em debate: pesquisa da Fatec Registro integra p
 END:VEVENT
 BEGIN:VEVENT
 UID:e5b2cf757917ad77@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:[Fatec Registro] evento: HubTec 2026: Fatec Registro realiza edição histórica e reúne tecnologi
@@ -45,7 +45,7 @@ DESCRIPTION:HubTec 2026: Fatec Registro realiza edição histórica e reúne tec
 END:VEVENT
 BEGIN:VEVENT
 UID:bd717cc686dcb8da@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:[Fatec Registro] evento: ParaElas 2026: Promove a maior edição do projeto e fortalece o protago
@@ -53,7 +53,7 @@ DESCRIPTION:ParaElas 2026: Promove a maior edição do projeto e fortalece o pro
 END:VEVENT
 BEGIN:VEVENT
 UID:e15ede647e873eb1@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261008
 SUMMARY:[Fatec Registro] evento: Alunos da FATEC Registro realizam visita técnica à Scala Data Centers
@@ -61,7 +61,7 @@ DESCRIPTION:Alunos da FATEC Registro realizam visita técnica à Scala Data Cent
 END:VEVENT
 BEGIN:VEVENT
 UID:a9dd0e2aa98d3bc3@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20260925
 DTEND;VALUE=DATE:20260926
 SUMMARY:[Fatec Registro] evento: Alunos da FATEC Registro participam do Google Capacita+ em São Paulo
@@ -69,7 +69,7 @@ DESCRIPTION:Alunos da FATEC Registro participam do Google Capacita+ em São Paul
 END:VEVENT
 BEGIN:VEVENT
 UID:02ed4fdac682ba5d@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 SUMMARY:[Fatec Registro] evento: Fatec Registro recebe apresentação da 72ª edição do Tooro Nagashi
@@ -77,7 +77,7 @@ DESCRIPTION:Fatec Registro recebe apresentação da 72ª edição do Tooro Nagas
 END:VEVENT
 BEGIN:VEVENT
 UID:8bb2a3d0a69f2667@faculdades-registro
-DTSTAMP:20261129T171909Z
+DTSTAMP:20261129T192346Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20261023
 SUMMARY:[Fatec Registro] evento: Fatec Registro participa do lançamento do livro “Inovação com Propósit
