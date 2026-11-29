@@ -1,5 +1,5 @@
 from .common import *
-# ----------------------------------------------------------------- classificação
+
 RX = {
     "isencao": r"\b(isenc|isent|reducao d[ae] taxa|gratuidade)",
     "inscricao": r"\b(inscric|inscrev|inscreva|pagamento|cadastr)",
@@ -12,7 +12,10 @@ RX = {
 }
 RX = {k: re.compile(v) for k, v in RX.items()}
 ORDEM = ["isencao", "inscricao", "matricula", "resultado", "prova", "edital", "academico", "evento"]
-DOC_RX = re.compile(r"(edital|editais|calendario|processo seletivo|vestibular|isenc|inscric|manual do candidato|guia de provas|resultado|convocac|chamada|matricula|cronograma)")
+DOC_RX = re.compile(
+    r"(edital|editais|calendario|processo seletivo|vestibular|isenc|inscric|manual do candidato|"
+    r"guia de provas|resultado|convocac|chamada|matricula|cronograma)"
+)
 SOCIAL = re.compile(r"(facebook|instagram|twitter|x\.com|youtube|whatsapp|linkedin|tiktok|mailto:|javascript:|tel:)")
 
 
@@ -28,17 +31,22 @@ def classificar(texto, categoria):
     return None
 
 
-# ----------------------------------------------------------------- datas
 _M = r"[a-zA-Zçã]{3,9}"
 RE_RANGE_TXT = re.compile(
     rf"(?P<d1>\d{{1,2}})\s*º?(?:\s+de\s+(?P<m1>{_M}))?(?:\s+de\s+(?P<y1>\d{{4}}))?"
-    rf"\s*(?:a|à|até|ate|e|-|–|—)\s*(?P<d2>\d{{1,2}})\s*º?\s+de\s+(?P<m2>{_M})(?:\s+de\s+(?P<y2>\d{{4}}))?", re.I)
+    rf"\s*(?:a|à|até|ate|e|-|–|—)\s*(?P<d2>\d{{1,2}})\s*º?\s+de\s+(?P<m2>{_M})(?:\s+de\s+(?P<y2>\d{{4}}))?",
+    re.I,
+)
 RE_RANGE_NUM = re.compile(
     r"(?P<d1>\d{1,2})/(?P<m1>\d{1,2})(?:/(?P<y1>\d{2,4}))?\s*(?:a|à|até|ate|-|–|—)\s*"
-    r"(?P<d2>\d{1,2})/(?P<m2>\d{1,2})(?:/(?P<y2>\d{2,4}))?")
-RE_SINGLE_TXT = re.compile(rf"(?P<d>\d{{1,2}})\s*º?\s+de\s+(?P<m>{_M})(?:\s+de\s+(?P<y>\d{{4}}))?", re.I)
+    r"(?P<d2>\d{1,2})/(?P<m2>\d{1,2})(?:/(?P<y2>\d{2,4}))?"
+)
+RE_SINGLE_TXT = re.compile(
+    rf"(?P<d>\d{{1,2}})\s*º?\s+de\s+(?P<m>{_M})(?:\s+de\s+(?P<y>\d{{4}}))?", re.I
+)
 RE_SINGLE_NUM = re.compile(r"(?<![\d/])(?P<d>\d{1,2})/(?P<m>\d{1,2})/(?P<y>\d{2,4})(?![\d/])")
 RE_YEAR = re.compile(r"\b(20[2-3]\d)\b")
+RE_PUB = re.compile(r"\b(publicad[oa]|divulgad[oa]|lançad[oa]|publicacao|divulgacao)\b", re.I)
 
 
 def _mes(t):
@@ -59,16 +67,32 @@ def _mk(y, m, d):
         return None
 
 
+def _contexto_tipo(texto, ini, fim):
+    """Retorna (tipo, confianca) sem atribuir o mesmo tipo a um bloco inteiro."""
+    pos = max(0, ini.span()[0] - 100)
+    janela = texto[pos : min(len(texto), ini.span()[1] + 140)]
+    tipo = classificar(janela, "faculdade")
+    confianca = "automatico"
+    if RE_PUB.search(janela) and tipo in ("edital", "resultado"):
+        confianca = "previsao"
+    return tipo, confianca
+
+
 def extract_dates(text, ref_year):
+    return [(ini, fim) for ini, fim, _tipo, _confianca in extract_dates_detalhadas(text, ref_year)]
+
+
+def extract_dates_detalhadas(text, ref_year):
     anos = [int(a) for a in RE_YEAR.findall(text)]
     ano_ctx = anos[0] if anos else ref_year
     achados, usados = [], []
     livre = lambda sp: all(sp[1] <= a or sp[0] >= b for a, b in usados)
 
     def add(sp, ini, fim):
-        usados.append(sp)  # Intervalos inválidos não viram datas isoladas.
+        usados.append(sp)
         if ini and fim and fim >= ini:
-            achados.append((ini, fim))
+            tipo, confianca = _contexto_tipo(text, type("M", (), {"span": lambda self, s=sp: s})(), fim)
+            achados.append((ini, fim, tipo, confianca))
 
     for m in RE_RANGE_NUM.finditer(text):
         y2 = _ano(m["y2"], None)
@@ -98,5 +122,3 @@ def extract_dates(text, ref_year):
             d = _mk(_ano(m["y"], ano_ctx), int(m["m"]), int(m["d"]))
             add(m.span(), d, d)
     return achados
-
-

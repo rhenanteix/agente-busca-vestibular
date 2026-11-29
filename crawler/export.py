@@ -1,13 +1,29 @@
 from .common import *
 from .database import *
 from .webhook import enviar_webhook_snapshot, enviar_webhook_lista_antiga
-# ----------------------------------------------------------------- exportação
+
+
 def prazos_proximos(con, hoje, dias):
     lim = (hoje + dt.timedelta(days=dias)).isoformat()
     q = """SELECT instituicao,tipo,titulo,inicio,fim,url FROM eventos
-           WHERE tipo IN ('inscricao','isencao','matricula') AND fim>=? AND fim<=? AND verificado=1
+           WHERE tipo IN ('inscricao','isencao','matricula') AND fim>=? AND fim<=?
+           AND verificado=1 AND ativo=1 AND status!='cancelado'
            ORDER BY fim"""
     return con.execute(q, (hoje.isoformat(), lim)).fetchall()
+
+
+def _status_publicacao(r):
+    if r.get("status") == "cancelado":
+        return "cancelado"
+    return "oculto" if not r.get("ativo", 1) else "publicado"
+
+
+def _situacao_temporal(r, hoje):
+    if r.get("situacao_temporal") in ("futuro", "em_andamento", "encerrado", "sem_data"):
+        return r["situacao_temporal"]
+    if not r.get("inicio"):
+        return "sem_data"
+    return "encerrado" if r["fim"] < hoje.isoformat() else "futuro"
 
 
 def exportar(con, hoje, todos=False, dias_alerta=7):
@@ -15,52 +31,56 @@ def exportar(con, hoje, todos=False, dias_alerta=7):
     q = ("SELECT id,escopo,instituicao,tipo,titulo,inicio,fim,url,verificado,obs,"
          "status,confianca,fonte_url,fonte_titulo,trecho,primeira_verificacao,"
          "ultima_verificacao,data_alterada_em,observacao,revisado_em,ativo,"
-         "primeira_vez,ultima_vez FROM eventos")
+         "primeira_vez,ultima_vez,publicado,situacao_temporal,evidencia,id_oficial,"
+         "edicao,fase,curso,campus FROM eventos")
     if not todos:
         q += f" WHERE fim >= '{hoje.isoformat()}'"
     q += " ORDER BY inicio, instituicao"
     cols = ["id","escopo","instituicao","tipo","titulo","inicio","fim","url",
             "verificado","obs","status","confianca","fonte_url","fonte_titulo",
             "trecho","primeira_verificacao","ultima_verificacao","data_alterada_em",
-            "observacao","revisado_em","ativo","primeira_vez","ultima_vez"]
+            "observacao","revisado_em","ativo","primeira_vez","ultima_vez",
+            "publicado","situacao_temporal","evidencia","id_oficial","edicao",
+            "fase","curso","campus"]
     rows = [dict(zip(cols, r)) for r in con.execute(q)]
     for r in rows:
         r["cidade"] = cidade_de(r)
-        r["cancelado"] = bool(r["status"] == "cancelado" or not r["ativo"])
+        r["cancelado"] = bool(r["status"] == "cancelado")
+        r["situacao_publicacao"] = _status_publicacao(r)
+        r["situacao_temporal"] = _situacao_temporal(r, hoje)
         r["atualizado_em"] = r["ultima_verificacao"] or r["ultima_vez"] or ""
-    cols = cols + ["cidade","cancelado","atualizado_em"]
+        if isinstance(r.get("evidencia"), str):
+            try:
+                r["evidencia"] = json.loads(r["evidencia"])
+            except Exception:
+                r["evidencia"] = {}
+    cols = cols + ["cidade","cancelado","situacao_publicacao","atualizado_em"]
     dcols = ["instituicao","tipo","titulo","url","pub","primeira_vez"]
     docs = [dict(zip(dcols, r)) for r in con.execute(
         "SELECT instituicao,tipo,titulo,url,pub,primeira_vez FROM documentos ORDER BY primeira_vez DESC, tipo LIMIT 1500")]
-    (SAIDA / "eventos.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    (SAIDA / "documentos.json").write_text(json.dumps(docs, ensure_ascii=False, indent=2), encoding="utf-8")
+    _escrever_json("eventos.json", rows)
+    _escrever_json("documentos.json", docs)
     for nome, dados, campos in (("eventos.csv", rows, cols), ("documentos.csv", docs, dcols)):
         with (SAIDA / nome).open("w", newline="", encoding="utf-8-sig") as fh:
             w = csv.DictWriter(fh, fieldnames=campos)
             w.writeheader()
-            w.writerows(dados)
-    ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Agenda Vale do Ribeira//PT",
-           "X-WR-CALNAME:Agenda Vale do Ribeira", "X-WR-TIMEZONE:America/Sao_Paulo"]
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    esc = lambda s: s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", " ")
-    for r in rows:
-        ini = dt.date.fromisoformat(r["inicio"])
-        fim = dt.date.fromisoformat(r["fim"]) + dt.timedelta(days=1)
-        uid = hashlib.sha1(f"{r['instituicao']}{r['tipo']}{r['inicio']}{r['fim']}{r['titulo'][:30]}".encode()).hexdigest()[:20]
-        resumo = f"[{r['instituicao']}] {r['tipo'].capitalize()}: {r['titulo'][:70]}"
-        desc = r["titulo"] + (" | " + r["obs"] if r["obs"] else "") + " | " + (r["url"] or "")
-        ics += ["BEGIN:VEVENT", f"UID:{uid}@agenda-vale", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{ini:%Y%m%d}",
-                f"DTEND;VALUE=DATE:{fim:%Y%m%d}", f"SUMMARY:{esc(resumo)}", f"DESCRIPTION:{esc(desc)}", "END:VEVENT"]
-    ics.append("END:VCALENDAR")
-    (SAIDA / "eventos.ics").write_text("\r\n".join(ics), encoding="utf-8")
+            for linha in dados:
+                w.writerow({k: csv_seguro(v) for k, v in linha.items()})
+    _exportar_ics(rows)
     pp = prazos_proximos(con, hoje, dias_alerta)
     linhas = [f"⏰ Prazos que fecham nos próximos {dias_alerta} dias ({hoje:%d/%m/%Y}):"] + [
         f"• até {dt.date.fromisoformat(f):%d/%m} [{i}] {t}: {ti[:80]}" for i, t, ti, _, f, _ in pp]
-    (SAIDA / "prazos_proximos.txt").write_text("\n".join(linhas) if pp else "Nenhum prazo verificado fechando em breve.",
-                                               encoding="utf-8")
-    agenda = exportar_agenda(rows)
+    (SAIDA / "prazos_proximos.txt").write_text(
+        "\n".join(linhas) if pp else "Nenhum prazo verificado fechando em breve.", encoding="utf-8"
+    )
+    agenda = exportar_agenda(rows, con=con)
     painel(rows, docs, hoje)
+    _validar_gerados()
     return rows, docs, pp
+
+
+def _escrever_json(nome, dados):
+    (SAIDA / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def cidade_de(r):
@@ -73,23 +93,26 @@ def cidade_de(r):
     return "Todo o Brasil" if r["escopo"] == "nacional" else "Vale do Ribeira"
 
 
-def exportar_agenda(rows):
-    """Arquivo pronto para alimentar a agenda (JSON + CSV com os mesmos campos)."""
-    agora = dt.datetime.now().isoformat(timespec="minutes")
+def exportar_agenda(rows, con=None):
+    """Exporta a agenda preservando status/confiabilidade e IDs persistentes."""
+    agora = utc_now()
     out = []
     for r in rows:
-        prev = (r["obs"] or "").startswith("PREVISÃO")
-        status = "previsao" if prev else "conferido" if r["verificado"] else "automatico"
+        status = r.get("status") or "automatico"
         out.append({
-            "id": r.get("id") or hashlib.sha1(f"{r['instituicao']}|{r['tipo']}|{r['inicio']}|{r['fim']}|{r['titulo'][:40]}".encode()).hexdigest()[:12],
-            "titulo": r["titulo"] if r["verificado"] else (r["titulo"][:120] if r["instituicao"].startswith("Notícias")
-                      else f"{TIPO_PT.get(r['tipo'], r['tipo'])} - {r['instituicao']}"),
+            "id": r.get("id") or "",
+            "titulo": r["titulo"] if r["verificado"] else (
+                r["titulo"][:120]
+                if r["instituicao"].startswith("Notícias")
+                else f"{TIPO_PT.get(r['tipo'], r['tipo'])} - {r['instituicao']}"
+            ),
             "descricao": (r["obs"] if r["verificado"] else r["titulo"]) or "",
             "categoria": TIPO_PT.get(r["tipo"], r["tipo"]),
             "data_inicio": r["inicio"], "data_fim": r["fim"],
             "instituicao": r["instituicao"], "cidade": r["cidade"], "abrangencia": r["escopo"],
-            "link": r["url"] or "", "status": status, "atualizado_em": agora,
-            "confianca": r.get("confianca", status),
+            "link": r["url"] or "", "status": status,
+            "atualizado_em": r.get("atualizado_em") or agora,
+            "confianca": r.get("confianca") or status,
             "fonte_url": r.get("fonte_url", r.get("url", "")),
             "fonte_titulo": r.get("fonte_titulo", r.get("titulo", "")),
             "trecho": r.get("trecho", r.get("titulo", "")),
@@ -99,28 +122,81 @@ def exportar_agenda(rows):
             "observacao": r.get("observacao", r.get("obs", "")),
             "revisado_em": r.get("revisado_em", ""),
             "ativo": int(r.get("ativo", 1)),
-            "cancelado": int(bool(r.get("status") == "cancelado" or not r.get("ativo", 1))),
+            "cancelado": int(bool(r.get("status") == "cancelado")),
+            "situacao_publicacao": r.get("situacao_publicacao", "publicado"),
+            "situacao_temporal": r.get("situacao_temporal", "futuro"),
+            "evidencia": r.get("evidencia", {}),
         })
-    (SAIDA / "agenda_rota_universitaria.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    _escrever_json("agenda_rota_universitaria.json", out)
+    campos = list(out[0].keys()) if out else ["id"]
     with (SAIDA / "agenda_rota_universitaria.csv").open("w", newline="", encoding="utf-8-sig") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(out[0].keys()) if out else ["id"])
+        w = csv.DictWriter(fh, fieldnames=campos)
         w.writeheader()
-        w.writerows(out)
-    url = os.getenv("WEBHOOK_URL")  # opcional: envia o JSON para o seu sistema
-    if url and out:
+        for linha in out:
+            w.writerow({k: csv_seguro(v) for k, v in linha.items()})
+    url = os.getenv("WEBHOOK_URL")
+    if url:
         token = os.getenv("WEBHOOK_TOKEN")
         if os.getenv("WEBHOOK_STRUCTURED", "0") == "1":
-            # Payload estruturado versionado v1 (snapshot), preservando a lista antiga em items.
-            enviar_webhook_snapshot(url, token, out)
+            enviar_webhook_snapshot(url, token, out, con=con)
         else:
-            # Formato antigo: lista direta (compatibilidade com integrações existentes).
-            enviar_webhook_lista_antiga(url, token, out)
+            enviar_webhook_lista_antiga(url, token, out, con=con)
     return out
+
+
+def _ics_escape(s):
+    return (
+        str(s or "")
+        .replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\n", " ")
+    )
+
+
+def _exportar_ics(rows):
+    ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Agenda Vale do Ribeira//PT",
+        "X-WR-CALNAME:Agenda Vale do Ribeira", "X-WR-TIMEZONE:America/Sao_Paulo",
+    ]
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for r in rows:
+        if r.get("situacao_publicacao") == "oculto":
+            continue
+        ini = dt.date.fromisoformat(r["inicio"])
+        fim = dt.date.fromisoformat(r["fim"]) + dt.timedelta(days=1)
+        uid = f"{r['id']}@agenda-vale"
+        resumo = f"[{r['instituicao']}] {r['tipo'].capitalize()}: {r['titulo'][:70]}"
+        desc = r["titulo"] + (" | " + r["obs"] if r["obs"] else "") + " | " + (r["url"] or "")
+        ics += [
+            "BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{ini:%Y%m%d}", f"DTEND;VALUE=DATE:{fim:%Y%m%d}",
+            f"SUMMARY:{_ics_escape(resumo)}", f"DESCRIPTION:{_ics_escape(desc)}",
+            f"STATUS:{'CANCELLED' if r.get('cancelado') else 'CONFIRMED'}",
+            "END:VEVENT",
+        ]
+    ics.append("END:VCALENDAR")
+    (SAIDA / "eventos.ics").write_text("\r\n".join(ics), encoding="utf-8")
 
 
 def painel(rows, docs, hoje):
     tpl = (BASE / "painel_template.html").read_text(encoding="utf-8")
-    dados = json.dumps({"hoje": hoje.isoformat(), "eventos": rows, "docs": docs}, ensure_ascii=False)
+    dados = safe_json_embed({"hoje": hoje.isoformat(), "eventos": rows, "docs": docs})
     (SAIDA / "index.html").write_text(tpl.replace("%%DADOS%%", dados), encoding="utf-8")
 
 
+def _validar_gerados():
+    obrigatorios = ("eventos.json", "documentos.json", "agenda_rota_universitaria.json")
+    for nome in obrigatorios:
+        json.loads((SAIDA / nome).read_text(encoding="utf-8"))
+    for nome in ("eventos.csv", "documentos.csv", "agenda_rota_universitaria.csv"):
+        with (SAIDA / nome).open(encoding="utf-8-sig") as fh:
+            if not next(csv.reader(fh), None):
+                raise ValueError(f"CSV vazio: {nome}")
+    ics = (SAIDA / "eventos.ics").read_text(encoding="utf-8")
+    if "BEGIN:VCALENDAR" not in ics or "END:VCALENDAR" not in ics:
+        raise ValueError("ICS inválido")
+
+if __name__ == "__main__":
+    _validar_gerados()
+    print("Artefatos validados.")

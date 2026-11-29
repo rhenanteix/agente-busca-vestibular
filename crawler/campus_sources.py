@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 
 from .common import *
-from .sources import baixar, pode_acessar
+from .sources import baixar, pode_acessar, HttpPolicyError
 from .campus_models import CampusData, Curso, Edital, CalendarioAcademico, EventoCampus, BolsaAuxilio, Vestibular
 
 
@@ -22,9 +22,16 @@ class CampusSource(ABC):
         self.delay = config.get("delay", DELAY)
         self.timeout = config.get("timeout", DEFAULT_TIMEOUT)
 
-    def _baixar(self, url: str) -> requests.Response:
-        time.sleep(self.delay)
-        return baixar(url, self.verify_ssl, user_agent=self.user_agent)
+    def _baixar(self, url: str, tentativas: int = 3) -> requests.Response:
+        return baixar(
+            url,
+            self.verify_ssl,
+            tentativas=tentativas,
+            user_agent=self.user_agent,
+            fonte=self.config,
+            max_bytes=MAX_PDF_MB * 1_000_000,
+            timeout=int(self.timeout),
+        )
 
     def _pode_acessar(self, url: str) -> bool:
         return pode_acessar(url, self.config)
@@ -51,6 +58,8 @@ class UnespRegistroSource(CampusSource):
 
     def _xajax_call(self, fragment: str) -> Optional[str]:
         try:
+            if not self._pode_acessar(self.base_url):
+                raise RuntimeError("BLOQUEADO POR ROBOTS")
             payload = {
                 "xajax": "exibeCorpo",
                 "xajaxargs[]": [fragment],
@@ -65,13 +74,13 @@ class UnespRegistroSource(CampusSource):
                 self.base_url,
                 data=payload,
                 headers=headers,
-                timeout=self.timeout,
+                timeout=(10, self.timeout),
                 verify=self.verify_ssl,
             )
             if r.status_code == 200:
                 return r.text
         except Exception:
-            pass
+            return None
         return None
 
     def _get_rendered_html(self, page_key: str) -> Optional[str]:
@@ -324,3 +333,9 @@ def get_source(config: Dict[str, Any]) -> CampusSource:
     elif "ifsp" in nome:
         return IfspRegistroSource(config)
     raise ValueError(f"Fonte desconhecida: {config.get('nome')}")
+
+
+def get_source_for_config(config: Dict[str, Any]) -> Optional[CampusSource]:
+    if not config.get("campus"):
+        return None
+    return get_source(config)

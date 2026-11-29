@@ -86,11 +86,11 @@ class TestMonitor(unittest.TestCase):
         self.assertIsNotNone(estado[1])
 
     def test_error_status_mapeia_erros(self):
-        self.assertEqual(error_status(__import__("requests").exceptions.SSLError("x")), "SSL")
+        self.assertEqual(error_status(__import__("requests").exceptions.SSLError("x")), "SSL_ERROR")
         self.assertEqual(error_status(__import__("requests").exceptions.Timeout("x")), "TIMEOUT")
-        self.assertEqual(error_status(RuntimeError("BLOQUEADO POR ROBOTS")), "BLOQUEADO POR ROBOTS")
-        self.assertEqual(error_status(RuntimeError("HTML NÃO RECONHECIDO")), "HTML NÃO RECONHECIDO")
-        self.assertEqual(error_status(RuntimeError("PDF SEM TEXTO")), "PDF SEM TEXTO")
+        self.assertEqual(error_status(RuntimeError("BLOQUEADO_POR_ROBOTS")), "BLOQUEADO_POR_ROBOTS")
+        self.assertEqual(error_status(RuntimeError("PARSE_ERROR")), "PARSE_ERROR")
+        self.assertEqual(error_status(RuntimeError("PDF_SEM_TEXTO")), "PDF_SEM_TEXTO")
         self.assertEqual(error_status(RuntimeError("outro erro qualquer")), "ERRO")
 
     def test_finish_finaliza_execucao_e_gera_arquivos(self):

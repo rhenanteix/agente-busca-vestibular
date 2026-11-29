@@ -39,7 +39,7 @@ class TestSources(unittest.TestCase):
         r = baixar("https://exemplo.com/", verify=True, tentativas=2)
         self.assertEqual(r.status_code, 200)
         _, kwargs = mock_get.call_args
-        self.assertEqual(kwargs["timeout"], 25)
+        self.assertEqual(kwargs["timeout"], (10, 25))
         self.assertIn("User-Agent", kwargs["headers"])
 
     def test_host_remove_www(self):

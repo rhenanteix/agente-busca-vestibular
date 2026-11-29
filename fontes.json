@@ -374,7 +374,8 @@
       "intervalo_coleta_horas": 12,
       "prioridade": 10,
       "confianca_padrao": "automatico",
-      "_nota": "Site usa XAJAX (hash fragments #!/). Requer headless browser ou engenharia reversa XAJAX. Hash fragments: #!/cursos, #!/vestibular, #!/noticias, #!/editais, #!/calendario, #!/eventos"
+      "_nota": "Site usa XAJAX (hash fragments #!/). Requer headless browser ou engenharia reversa XAJAX. Hash fragments: #!/cursos, #!/vestibular, #!/noticias, #!/editais, #!/calendario, #!/eventos",
+      "campus": true
     },
     {
       "nome": "Fatec Registro",
@@ -387,7 +388,8 @@
       "intervalo_coleta_horas": 6,
       "prioridade": 10,
       "confianca_padrao": "automatico",
-      "_nota": "WordPress com WP REST API em /wp-json/wp/v2/. Pages: cursos(4446), vestibular(3465). Categories: destaque(4), eventos(6), fatec(10), manchete(5), noticias(7)"
+      "_nota": "WordPress com WP REST API em /wp-json/wp/v2/. Pages: cursos(4446), vestibular(3465). Categories: destaque(4), eventos(6), fatec(10), manchete(5), noticias(7)",
+      "campus": true
     },
     {
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
@@ -404,7 +406,8 @@
         "portal.unisepe.com.br",
         "unisepe.com.br"
       ],
-      "_nota": "WordPress Multisite em /univr/. WP REST API em /univr/wp-json/wp/v2/. Pages: calendario(1147), editais(788), fies(664), estagios(5084), cpa_noticias(768). Link Eventos aponta para domínio externo /unisepe/fvr/cpex/ (não seguir)"
+      "_nota": "WordPress Multisite em /univr/. WP REST API em /univr/wp-json/wp/v2/. Pages: calendario(1147), editais(788), fies(664), estagios(5084), cpa_noticias(768). Link Eventos aponta para domínio externo /unisepe/fvr/cpex/ (não seguir)",
+      "campus": true
     },
     {
       "nome": "IFSP Campus Registro",
@@ -417,7 +420,8 @@
       "intervalo_coleta_horas": 6,
       "prioridade": 10,
       "confianca_padrao": "automatico",
-      "_nota": "Joomla com RSS em /ultimas-noticias?format=feed&type=rss. Pages: cursos(/grp-cursos), calendario(/calendario-academico), processos-seletivos(/processos-seletivos), portarias(/dados-abertos/397-portarias), assistencia(/assistência-estudantil). Robots.txt 404 = permitido. Categorias RSS: Comunicados, Avisos, Portarias, Publicações, Destacado"
+      "_nota": "Joomla com RSS em /ultimas-noticias?format=feed&type=rss. Pages: cursos(/grp-cursos), calendario(/calendario-academico), processos-seletivos(/processos-seletivos), portarias(/dados-abertos/397-portarias), assistencia(/assistência-estudantil). Robots.txt 404 = permitido. Categorias RSS: Comunicados, Avisos, Portarias, Publicações, Destacado",
+      "campus": true
     }
   ]
 }

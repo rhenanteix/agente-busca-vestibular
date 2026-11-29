@@ -1,16 +1,20 @@
 from .common import *
 from .dates import *
+from .dates import extract_dates_detalhadas
 from .sources import *
-# ----------------------------------------------------------------- extração
+
+MAX_DOWNLOAD_BYTES = MAX_PDF_MB * 1_000_000
+
+
 def blocos_html(html):
     soup = BeautifulSoup(html, "lxml")
-    links_soup = BeautifulSoup(html, "lxml")  # cópia intacta para os links
+    links_soup = BeautifulSoup(html, "lxml")
     for t in soup(["script", "style", "noscript", "nav", "footer", "header", "form"]):
         t.decompose()
     vistos, saida = set(), []
     for el in soup.find_all(["li", "p", "tr", "h1", "h2", "h3", "h4", "dd", "dt", "time", "article", "span", "div"]):
         if el.name in ("span", "div") and (el.find(True) or len(el.get_text(strip=True)) < 15):
-            continue  # só folhas de texto
+            continue
         if el.name in ("li", "p", "article") and el.find(["li", "p", "tr"]):
             continue
         txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
@@ -21,8 +25,8 @@ def blocos_html(html):
 
 
 def blocos_pdf(conteudo):
-    """Cada linha vira um bloco; se a linha é só um rótulo (sem data) e a seguinte tem data, junta as duas."""
     from pypdf import PdfReader
+
     reader = PdfReader(io.BytesIO(conteudo))
     texto = "\n".join((p.extract_text() or "") for p in reader.pages[:40])
     if not texto.strip():
@@ -51,8 +55,10 @@ def itens_rss(xml):
         link = it.find("link")
         href = (link.get("href") or link.get_text(strip=True)) if link else ""
         pub = it.find(["pubDate", "published", "updated"])
-        out.append({"texto": f"{titulo}. {corpo}"[:700], "titulo": titulo, "url": href,
-                    "pub": pub.get_text(strip=True) if pub else ""})
+        out.append({
+            "texto": f"{titulo}. {corpo}"[:700], "titulo": titulo, "url": href,
+            "pub": pub.get_text(strip=True) if pub else "",
+        })
     return out
 
 
@@ -66,8 +72,10 @@ def links_relevantes(soup, base_url):
         if DOC_RX.search(norm(txt + " " + unquote(h))):
             vistos.add(h)
             pdf = ".pdf" in h.lower()
-            docs.append({"titulo": (txt or unquote(h.rsplit("/", 1)[-1]))[:200], "url": h,
-                         "tipo": "edital" if pdf or "edital" in norm(txt) else "link", "pub": ""})
+            docs.append({
+                "titulo": (txt or unquote(h.rsplit("/", 1)[-1]))[:200], "url": h,
+                "tipo": "edital" if pdf or "edital" in norm(txt) else "link", "pub": "",
+            })
     return docs[:300]
 
 
@@ -81,30 +89,56 @@ def eventos_de_blocos(blocos, fonte, url, hoje):
             continue
         if exigir and not exigir.search(norm(texto)):
             continue
-        institution = fonte.get('instituicao') or fonte['nome']
-        if fonte.get('tipo') == 'rss' and not fonte.get('instituicao'):
-            match = re.search(r'\b(IFSP|UNESP|UNIVR|UNIVESP|ETEC|FATEC|INEP|MEC|ENEM|SISU|PROUNI|FIES|ENCCEJA|UF[A-Z]{1,5}|UE[A-Z]{1,5})\b', texto, re.I)
+        institution = fonte.get("instituicao") or fonte["nome"]
+        if fonte.get("tipo") == "rss" and not fonte.get("instituicao"):
+            match = re.search(
+                r"\b(IFSP|UNESP|UNIVR|UNIVESP|ETEC|FATEC|INEP|MEC|ENEM|SISU|PROUNI|FIES|ENCCEJA|UF[A-Z]{1,5}|UE[A-Z]{1,5})\b",
+                texto,
+                re.I,
+            )
             if not match:
                 continue
             institution = match.group().upper()
         tipo = classificar(texto, fonte["categoria"])
         if not tipo:
             continue
-        for ini, fim in extract_dates(texto, hoje.year):
-            if any(abs((d - hoje).days) > 800 for d in (ini,fim)):
+        for ini, fim, tipo, confianca in extract_dates_detalhadas(texto, hoje.year):
+            if any(abs((d - hoje).days) > 800 for d in (ini, fim)):
                 continue
-            eventos.append({"escopo": fonte["escopo"], "instituicao": institution, "tipo": tipo,
-                            "titulo": texto[:220], "inicio": ini.isoformat(), "fim": fim.isoformat(),
-                            "url": link or url, "verificado": 0, "trecho": texto, "fonte_titulo": fonte["nome"],
-                            "status": fonte.get("confianca_padrao", "automatico")})
+            eventos.append({
+                "escopo": fonte["escopo"], "instituicao": institution, "tipo": tipo or "evento",
+                "titulo": texto[:220], "inicio": ini.isoformat(), "fim": fim.isoformat(),
+                "url": link or url, "verificado": 0, "trecho": texto,
+                "fonte_titulo": fonte["nome"],
+                "status": confianca or fonte.get("confianca_padrao", "automatico"),
+                "evidencia": {
+                    "fonte_id": fonte.get("fonte_id"),
+                    "fonte_url": link or url,
+                    "fonte_titulo": fonte["nome"],
+                    "trecho": texto,
+                    "estrategia": "html" if fonte.get("tipo") != "rss" else "rss",
+                },
+            })
     return eventos
+
+
+def _baixar_seguro(fonte, url, tentativas=3):
+    return baixar(
+        url,
+        fonte.get("verify_ssl", True),
+        tentativas=tentativas,
+        user_agent=fonte.get("user_agent", UA),
+        fonte=fonte,
+        max_bytes=MAX_DOWNLOAD_BYTES,
+        timeout=int(fonte.get("timeout", DEFAULT_TIMEOUT)),
+    )
 
 
 def processar_fonte(fonte, hoje, log=print):
     url, verify = fonte["url"], fonte.get("verify_ssl", True)
     if not (fonte.get("ignora_robots") or fonte.get("ignorar_robots")) and not pode_acessar(url, fonte):
         raise RuntimeError("BLOQUEADO POR ROBOTS")
-    r = baixar(url, verify, user_agent=fonte.get("user_agent", UA))
+    r = _baixar_seguro(fonte, url)
     ctype = r.headers.get("content-type", "").lower()
     if "html" in ctype and len(r.content) > MAX_HTML_BYTES:
         raise ValueError("HTML EXCEDE LIMITE")
@@ -117,7 +151,9 @@ def processar_fonte(fonte, hoje, log=print):
         for it in itens:
             t = norm(it["texto"])
             ok_exigir = not fonte.get("exigir") or re.search(fonte["exigir"], t)
-            if ok_exigir and (not filtro or filtro.search(t)) and (DOC_RX.search(t) or classificar(it["texto"], fonte["categoria"])):
+            if ok_exigir and (not filtro or filtro.search(t)) and (
+                DOC_RX.search(t) or classificar(it["texto"], fonte["categoria"])
+            ):
                 docs.append({"titulo": it["titulo"][:200], "url": it["url"], "tipo": "noticia", "pub": it["pub"]})
     elif url.lower().endswith(".pdf") or "pdf" in ctype:
         eventos += eventos_de_blocos(blocos_pdf(r.content), fonte, url, hoje)
@@ -143,7 +179,7 @@ def processar_fonte(fonte, hoje, log=print):
             try:
                 if not (fonte.get("ignora_robots") or fonte.get("ignorar_robots")) and not pode_acessar(d["url"], fonte):
                     raise RuntimeError("BLOQUEADO POR ROBOTS")
-                rr = baixar(d["url"], verify, tentativas=2, user_agent=fonte.get("user_agent", UA))
+                rr = _baixar_seguro(fonte, d["url"], tentativas=2)
                 if len(rr.content) > MAX_PDF_MB * 1e6:
                     continue
                 ctype_r = rr.headers.get("content-type", "").lower()
@@ -154,11 +190,9 @@ def processar_fonte(fonte, hoje, log=print):
                 else:
                     bl, _ = blocos_html(rr.content)
                 eventos += eventos_de_blocos(bl, fonte, d["url"], hoje)
-            except Exception as e:  # noqa
+            except Exception as e:
                 fonte.setdefault("_errors", []).append(e)
                 log(f"    ! não consegui seguir {d['url'][:80]}: {type(e).__name__}")
     for d in docs:
         d["instituicao"] = fonte["nome"]
     return eventos, docs
-
-

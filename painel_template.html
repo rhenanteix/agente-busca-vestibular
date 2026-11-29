@@ -56,7 +56,7 @@ const NOME={isencao:"Isenção",inscricao:"Inscrição",prova:"Prova",resultado:
 const STATUS_LABEL={conferido:"Conferido",previsao:"Previsão",automatico:"Automático",desatualizado:"Desatualizado",alterado:"Alterado",cancelado:"Cancelado"};
 function escTxt(t){const e=document.createElement("span");e.textContent=t==null?"":t;return e.innerHTML;}
 function escHtml(t){const e=document.createElement("textarea");e.textContent=t==null?"":t;return e.value;}
-function link(txt,u){if(!u||!/^https?:\/\//.test(String(u)))return el("span",txt||"-");const a=el("a",txt||"-");a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
+function link(txt,u){if(!u||!/^https?:\/\//i.test(String(u)))return el("span",txt||"-");const a=el("a",txt||"-");try{const p=new URL(u);if(!["http:","https:"].includes(p.protocol))return el("span",txt||"-");a.href=p.href;}catch(_){return el("span",txt||"-")}a.target="_blank";a.rel="noopener noreferrer";return a}
 function el(t,txt,cls){const e=document.createElement(t);if(txt!=null){if(typeof txt==="string")e.textContent=txt;else e.appendChild(txt)}if(cls)e.className=cls;return e}
 function copiar(txt){if(!txt)return;navigator.clipboard&&navigator.clipboard.writeText(txt)}
 function icsOne(e){
@@ -110,9 +110,13 @@ function render(){
 }
 function preencherFiltros(){
   const ev=D.eventos||[];
-  $("#esc").innerHTML='<option value="">Todos os níveis</option>'+opcoes(ev.map(e=>e.escopo)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
-  $("#inst").innerHTML='<option value="">Todas as instituições</option>'+opcoes(ev.map(e=>e.instituicao)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
-  $("#cidd").innerHTML='<option value="">Todas as cidades</option>'+opcoes(ev.map(e=>e.cidade)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
+  function preencher(seletor, vazio, vals){
+    const s=$(seletor);s.replaceChildren(new Option(vazio,""));
+    opcoes(vals).forEach(v=>s.add(new Option(v,v)));
+  }
+  preencher("#esc","Todos os níveis",ev.map(e=>e.escopo));
+  preencher("#inst","Todas as instituições",ev.map(e=>e.instituicao));
+  preencher("#cidd","Todas as cidades",ev.map(e=>e.cidade));
 }
 function aba_(n){aba=n;$("#t1").classList.toggle("on",n===1);$("#t2").classList.toggle("on",n===2);$("#f1").hidden=n!==1;$("#f2").hidden=n!==2;render()}
 $("#t1").onclick=()=>aba_(1);$("#t2").onclick=()=>aba_(2);

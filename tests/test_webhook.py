@@ -55,7 +55,7 @@ class TestEnviarWebhook(unittest.TestCase):
         self.assertTrue(resultado)
         mock_post.assert_called_once()
         args, kwargs = mock_post.call_args
-        self.assertEqual(kwargs["timeout"], WEBHOOK_TIMEOUT)
+        self.assertEqual(kwargs["timeout"], (10, WEBHOOK_TIMEOUT))
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer " + self.TOKEN)
         self.assertEqual(kwargs["headers"]["Content-Type"], "application/json")
         body = json.loads(kwargs["data"])
