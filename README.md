@@ -1,99 +1,107 @@
 # Agenda Universitária - Vale do Ribeira
 
-Coleta, valida e publica **vestibulares, inscrições, isenção de taxa, matrículas, editais, bolsas, calendários e eventos acadêmicos** das instituições do Vale do Ribeira e dos programas nacionais (ENEM, Encceja, Sisu, ProUni, Fies).
+[![CI](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml/badge.svg)](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-pending-lightgrey)](https://github.com/rhenanteix/agente-busca-vestibular)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![Status](https://img.shields.io/badge/status-MVP%20funcional-brightgreen)](https://github.com/rhenanteix/agente-busca-vestibular)
 
-O projeto tem duas camadas que coexistem:
+Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de programas nacionais. O projeto mantém um crawler legado em SQLite e uma API moderna em PostgreSQL, com documentação interativa, jobs, cache e observabilidade.
 
-- **Fase 1 — legado estável:** crawler Python, SQLite `agenda.db`, exports JSON/CSV/ICS/HTML, painel e webhooks.
-- **Fase 2 — escala e API:** PostgreSQL, FastAPI, jobs/workers, cache condicional, observabilidade e migração idempotente do legado.
+**Problema que resolve:** vestibulares, inscrições, editais, bolsas e calendários acadêmicos estão dispersos em sites de instituições, prefeituras e programas nacionais. O projeto centraliza essas informações em uma agenda pesquisável e exportável.
 
-Nada do legado foi removido. O `agenda.db` continua sendo o banco do crawler; o PostgreSQL é o banco de leitura da API e destino da migração da Fase 2.
+**Público-alvo:** estudantes, famílias, escolas, organizações de apoio e integradores que precisam acompanhar prazos educacionais.
+
+**Status:** MVP funcional. Fase 1 estável; Fase 2 implementada com PostgreSQL, FastAPI, jobs e migração do legado.
+
+## Índice
+
+- [Funcionalidades](#funcionalidades)
+- [Demonstração](#demonstração)
+- [Stack](#stack)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação](#instalação)
+- [Como rodar](#como-rodar)
+- [API e Swagger](#api-e-swagger)
+- [Uso e exemplos](#uso-e-exemplos)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Testes](#testes)
+- [Roadmap](#roadmap)
+- [Contribuição](#contribuição)
+- [Licença](#licença)
+- [Contato](#contato)
+
+## Funcionalidades
+
+- Coleta de fontes institucionais, prefeituras, notícias e programas nacionais.
+- Validação de `fontes.json` antes da execução.
+- Transporte HTTP com robots.txt, bloqueio de SSRF, redirects validados, retry e limite de tamanho.
+- Extração de HTML, RSS e PDF.
+- Identidade canônica, deduplicação e histórico de alterações.
+- Revisão humana com auditoria.
+- Exports JSON, CSV, ICS e painel HTML.
+- Webhooks com retry, idempotência e payload versionado.
+- API pública `/api/v1` com paginação, filtros e busca.
+- API administrativa protegida por `X-API-Key`.
+- Fila persistente de jobs com lease e recuperação.
+- Cache HTTP condicional por ETag, Last-Modified e hash.
+- Migração idempotente de SQLite para PostgreSQL.
+- Logging JSON e métricas Prometheus opcionais.
+- Docker Compose com PostgreSQL, migração, API e worker.
+
+## Demonstração
+
+Deploy no GitHub Pages:
+
+- Painel: [https://rhenanteix.github.io/agente-busca-vestibular/](https://rhenanteix.github.io/agente-busca-vestibular/)
+- Swagger estático: [https://rhenanteix.github.io/agente-busca-vestibular/api.html](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
+- OpenAPI: [https://rhenanteix.github.io/agente-busca-vestibular/openapi.json](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
+
+Capturas:
+
+![PRINT DO PAINEL]([PRINT_DO_PAINEL])
+
+![GIF DE DEMONSTRAÇÃO]([GIF_DE_DEMONSTRAÇÃO])
 
 ## Stack
 
 | Camada | Tecnologia |
 |---|---|
-| Crawler | Python 3.12, Requests, BeautifulSoup, lxml, pypdf |
-| Fase 1 | SQLite, JSON/CSV/ICS, painel HTML |
-| Fase 2 | PostgreSQL, SQLAlchemy 2.x, Alembic, FastAPI, Pydantic |
-| Jobs | Fila persistente com lease/claim atômico |
-| Observabilidade | Logging JSON, Prometheus opcional |
-| Infra | Docker Compose, GitHub Actions |
+| Linguagem | Python 3.12 |
+| Crawler | Requests, BeautifulSoup, lxml, pypdf |
+| Fase 1 | SQLite, JSON, CSV, ICS, HTML |
+| Fase 2 | PostgreSQL, SQLAlchemy 2.x, Alembic |
+| API | FastAPI, Pydantic, Uvicorn |
+| Jobs | Fila persistente com PostgreSQL |
+| Observabilidade | Logging JSON, Prometheus |
+| Infra | Docker, Docker Compose, GitHub Actions |
 | Qualidade | Ruff, Bandit, pytest, unittest, pip-audit |
 
-## Arquitetura
+## Pré-requisitos
 
-```text
-fontes.json
-    │
-    ▼
-crawler/config.py  ── validação/expansão
-    │
-    ▼
-crawler/sources.py ── HTTP seguro, robots, SSRF, retry
-    │
-    ▼
-crawler/extraction.py ── HTML/RSS/PDF → blocos → datas
-    │
-    ▼
-crawler/database.py ── SQLite agenda.db (legado)
-    │
-    ├── crawler/export.py ── JSON/CSV/ICS/HTML/webhook
-    │
-    └── workers/runner.py ── job → crawler → migrate_sqlite
-                                │
-                                ▼
-                         PostgreSQL (Fase 2)
-                                │
-                                ▼
-                         FastAPI /api/v1
-                                │
-                                ├── API pública
-                                ├── API administrativa
-                                └── /docs (Swagger)
-```
-
-### Diretórios principais
-
-| Caminho | Função |
-|---|---|
-| `crawler/` | Crawler, configuração, extração, datas, banco legado, exports, monitor, revisão. |
-| `crawler/persistence/` | Modelos SQLAlchemy, engine, sessões e repositórios. |
-| `crawler/services/` | Revisão humana com auditoria no PostgreSQL. |
-| `crawler/jobs.py` | Fila persistente de jobs. |
-| `crawler/cache.py` | Cache HTTP condicional. |
-| `crawler/migrate_sqlite.py` | Migração SQLite→PostgreSQL. |
-| `api/` | FastAPI, schemas, segurança, middlewares e routers. |
-| `workers/` | Worker de jobs. |
-| `migrations/` | Migrações Alembic. |
-| `tests/` | Testes da Fase 1 e Fase 2. |
-| `docs/` | Contratos, arquitetura, saúde, troubleshooting e API. |
-| `docker/` | Dockerfiles da API e do worker. |
-
-## Como rodar
-
-### Requisitos
-
-- Python 3.12 recomendado. O projeto usa dependências que não compilam no Python 3.14 local.
+- Python 3.12.
 - Docker e Docker Compose para a stack completa.
 - PostgreSQL 16 para a Fase 2.
+- Git.
 
-### Opção A — Docker Compose
+## Instalação
 
 ```bash
+git clone https://github.com/rhenanteix/agente-busca-vestibular.git
+cd agente-busca-vestibular
+
+python3.12 -m venv .venv312
+.venv312/bin/python -m pip install -e ".[dev]"
+
 cp .env.example .env
 ```
 
-Edite o `.env`:
+Edite o `.env` com os valores do seu ambiente. Nunca versione segredos reais.
 
-```env
-POSTGRES_PASSWORD=uma-senha-forte
-ADMIN_API_KEY=uma-chave-administrativa
-INTEGRATION_API_KEY=uma-chave-de-integracao
-CORS_ALLOWED_ORIGINS=http://localhost:3000
-```
+## Como rodar
 
-Subir a stack:
+### Docker Compose
 
 ```bash
 docker compose up --build -d
@@ -105,10 +113,10 @@ Serviços:
 
 | Serviço | Função |
 |---|---|
-| `postgres` | Banco PostgreSQL 16. |
-| `migrate` | Aplica `alembic upgrade head` e termina. |
+| `postgres` | Banco PostgreSQL. |
+| `migrate` | Aplica `alembic upgrade head`. |
 | `api` | FastAPI na porta 8000. |
-| `worker` | Consome jobs, executa crawler e migra para PostgreSQL. |
+| `worker` | Consome jobs e executa o crawler. |
 
 Logs:
 
@@ -122,183 +130,86 @@ Encerrar:
 docker compose down
 ```
 
-### Opção B — Local
-
-```bash
-python3.12 -m venv .venv312
-.venv312/bin/python -m pip install -e ".[dev]"
-```
-
-Configure o banco:
+### Local
 
 ```bash
 export DATABASE_URL=postgresql+psycopg://rota:rota@localhost:5432/rota
-export ADMIN_API_KEY=uma-chave-administrativa
-```
+export ADMIN_API_KEY=[ADMIN_API_KEY]
 
-Aplique o schema e migre os dados históricos:
-
-```bash
 .venv312/bin/alembic upgrade head
-.venv312/bin/python -m crawler.migrate_sqlite --source agenda.db --dry-run
-.venv312/bin/python -m crawler.migrate_sqlite --source agenda.db --verify
-```
-
-Suba API e worker:
-
-```bash
-.venv312/bin/uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+.venv312/bin/uvicorn api.main:app --reload
 .venv312/bin/python -m workers.runner
 ```
 
-Para testar sem PostgreSQL:
+### Crawler legado
 
 ```bash
-export DATABASE_URL=sqlite:///./phase2.db
-.venv312/bin/alembic upgrade head
-.venv312/bin/python -m crawler.migrate_sqlite --source agenda.db --verify
+.venv312/bin/python crawler.py --validate-config
+.venv312/bin/python crawler.py --check
+.venv312/bin/python crawler.py --sem-noticias
+.venv312/bin/python crawler.py
 ```
 
-### Comandos Makefile
+Não use `--reset` em dados reais. Ele apaga `agenda.db`.
+
+### Build
+
+Não há build de aplicação. Os artefatos estáticos do painel ficam em `docs/`. Para build de imagem:
 
 ```bash
-make install
-make lint
-make test
-make migrate
-make api
-make worker
-make docker-up
-make docker-down
+docker compose build
 ```
 
 ## API e Swagger
 
-A Fase 2 já inclui documentação interativa automática do FastAPI.
+A API é FastAPI e gera documentação automaticamente.
 
 | URL | Descrição |
 |---|---|
-| `http://127.0.0.1:8000/docs` | Swagger UI. |
-| `http://127.0.0.1:8000/redoc` | ReDoc. |
-| `http://127.0.0.1:8000/openapi.json` | Spec OpenAPI 3.1. |
-| `http://127.0.0.1:8000/health` | Health curto. |
-| `http://127.0.0.1:8000/health/live` | Liveness. |
-| `http://127.0.0.1:8000/health/ready` | Readiness com checagem do banco. |
-| `http://127.0.0.1:8000/metrics` | Métricas Prometheus, se a dependência estiver disponível. |
+| `/docs` | Swagger UI da API em execução. |
+| `/redoc` | ReDoc. |
+| `/openapi.json` | OpenAPI 3.1. |
+| `/health` | Health curto. |
+| `/health/live` | Liveness. |
+| `/health/ready` | Readiness com banco. |
+| `/metrics` | Métricas Prometheus opcionais. |
 
-A spec é gerada a partir dos schemas Pydantic e dos routers. Não é preciso escrever Swagger manualmente.
+Referência completa: [docs/api.md](docs/api.md).
 
-Exportar a spec:
+Grupos de endpoints:
 
-```bash
-curl -s http://127.0.0.1:8000/openapi.json -o docs/openapi.json
-```
-
-### Base da API
-
-- URL base: `http://127.0.0.1:8000/api/v1`
-- Content-Type: `application/json`
-- Paginação: `page`, `page_size` (máximo 200), `sort`, `order`
-- Resposta paginada:
-
-```json
-{
-  "data": [],
-  "pagination": {
-    "page": 1,
-    "page_size": 20,
-    "total": 0,
-    "total_pages": 0
-  }
-}
-```
-
-- Erros seguem RFC 9457 (`application/problem+json`) e incluem `request_id`.
-- Rate limit padrão: 120 requisições por 60 segundos por IP.
-- Rotas públicas não exigem chave.
-- Rotas administrativas exigem `X-API-Key`.
-
-### Endpoints públicos
-
-| Método | Caminho | Descrição |
-|---|---|---|
-| GET | `/api/v1/instituicoes` | Lista instituições. |
-| GET | `/api/v1/instituicoes/{instituicao_id}` | Detalha instituição. |
-| GET | `/api/v1/instituicoes/{instituicao_id}/campi` | Campi da instituição. |
-| GET | `/api/v1/instituicoes/{instituicao_id}/cursos` | Cursos da instituição. |
-| GET | `/api/v1/instituicoes/{instituicao_id}/vestibulares` | Vestibulares da instituição. |
-| GET | `/api/v1/instituicoes/{instituicao_id}/editais` | Editais da instituição. |
-| GET | `/api/v1/instituicoes/{instituicao_id}/bolsas` | Bolsas da instituição. |
-| GET | `/api/v1/campi` | Lista campi. |
-| GET | `/api/v1/campi/{campus_id}` | Detalha campus. |
-| GET | `/api/v1/cursos` | Lista cursos. |
-| GET | `/api/v1/cursos/{curso_id}` | Detalha curso. |
-| GET | `/api/v1/vestibulares` | Lista processos seletivos. |
-| GET | `/api/v1/vestibulares/{processo_id}` | Detalha processo seletivo. |
-| GET | `/api/v1/editais` | Lista documentos/editais. |
-| GET | `/api/v1/editais/{documento_id}` | Detalha documento. |
-| GET | `/api/v1/bolsas` | Lista bolsas. |
-| GET | `/api/v1/bolsas/{bolsa_id}` | Detalha bolsa. |
-| GET | `/api/v1/eventos` | Lista eventos. |
-| GET | `/api/v1/eventos/{evento_id}` | Detalha evento. |
-| GET | `/api/v1/calendarios` | Lista calendários acadêmicos. |
-| GET | `/api/v1/calendarios/{calendario_id}` | Detalha calendário. |
-| GET | `/api/v1/prazos` | Lista prazos/eventos. |
-| GET | `/api/v1/prazos/proximos` | Prazos próximos; `dias` padrão 15. |
-| GET | `/api/v1/prazos/inscricoes-abertas` | Processos com inscrições abertas. |
-| GET | `/api/v1/busca` | Busca textual; `q` obrigatório, `limit` padrão 50. |
-| GET | `/api/v1/agenda` | Agenda no contrato legado. |
-| GET | `/api/v1/agenda/export/json` | Export JSON da agenda. |
-| GET | `/api/v1/agenda/export/csv` | Export CSV da agenda. |
-| GET | `/api/v1/agenda/export/ics` | Export ICS da agenda. |
-
-Filtros comuns por recurso:
-
-| Recurso | Filtros |
+| Grupo | Exemplos |
 |---|---|
-| Instituições | `cidade`, `estado`, `natureza`, `situacao` |
-| Campi | `instituicao_id`, `cidade`, `estado` |
-| Cursos | `instituicao_id`, `campus_id`, `modalidade`, `turno`, `grau`, `situacao` |
-| Vestibulares | `instituicao_id`, `ano`, `semestre`, `situacao` |
-| Editais | `instituicao_id`, `tipo`, `situacao` |
-| Bolsas | `instituicao_id`, `categoria`, `situacao` |
-| Eventos | `instituicao_id`, `categoria`, `tipo`, `status`, `confianca`, `inicio`, `fim`, `atualizado_desde` |
-| Calendários | `instituicao_id`, `ano`, `semestre` |
-| Prazos | `instituicao_id`, `categoria`, `status` |
+| Público | `/api/v1/instituicoes`, `/api/v1/cursos`, `/api/v1/eventos`, `/api/v1/editais`, `/api/v1/bolsas`, `/api/v1/prazos`, `/api/v1/busca`, `/api/v1/agenda` |
+| Exports | `/api/v1/agenda/export/json`, `/api/v1/agenda/export/csv`, `/api/v1/agenda/export/ics` |
+| Administrativo | `/api/v1/admin/fontes`, `/api/v1/admin/execucoes`, `/api/v1/admin/crawl`, `/api/v1/admin/jobs/{job_id}`, `/api/v1/admin/revisoes` |
+| Revisão | `/api/v1/admin/eventos/{event_id}/confirmar`, `/cancelar`, `/publicar`, `/ocultar` |
 
-Exemplos:
+Rotas administrativas exigem `X-API-Key`.
+
+## Uso e exemplos
+
+### Consulta pública
 
 ```bash
 curl -s "http://127.0.0.1:8000/api/v1/eventos?page=1&page_size=5"
 curl -s "http://127.0.0.1:8000/api/v1/cursos?modalidade=EAD&situacao=ativo"
 curl -s "http://127.0.0.1:8000/api/v1/prazos/proximos?dias=30"
 curl -s "http://127.0.0.1:8000/api/v1/busca?q=pedagogia&limit=20"
-curl -s "http://127.0.0.1:8000/api/v1/agenda/export/ics"
 ```
 
-### Endpoints administrativos
-
-Requerem `X-API-Key` com o valor de `ADMIN_API_KEY`.
-
-| Método | Caminho | Descrição |
-|---|---|---|
-| GET | `/api/v1/admin/fontes` | Lista fontes e saúde. |
-| GET | `/api/v1/admin/fontes/health` | Resumo de saúde das fontes. |
-| GET | `/api/v1/admin/fontes/{fonte_id}` | Detalha fonte. |
-| GET | `/api/v1/admin/execucoes` | Lista execuções. |
-| GET | `/api/v1/admin/execucoes/{execucao_id}` | Detalha execução. |
-| POST | `/api/v1/admin/crawl` | Cria job de coleta; `fonte` opcional. |
-| GET | `/api/v1/admin/jobs/{job_id}` | Consulta job. |
-| GET | `/api/v1/admin/revisoes` | Lista revisões; `status` opcional. |
-| POST | `/api/v1/admin/eventos/{event_id}/confirmar` | Confirma evento; exige `observacao`. |
-| POST | `/api/v1/admin/eventos/{event_id}/cancelar` | Cancela evento; exige `observacao`. |
-| POST | `/api/v1/admin/eventos/{event_id}/publicar` | Publica evento; exige `observacao`. |
-| POST | `/api/v1/admin/eventos/{event_id}/ocultar` | Oculta evento. |
-
-Exemplos:
+### Export da agenda
 
 ```bash
-export ADMIN_API_KEY=uma-chave-administrativa
+curl -s "http://127.0.0.1:8000/api/v1/agenda/export/json"
+curl -s "http://127.0.0.1:8000/api/v1/agenda/export/csv" -o agenda.csv
+curl -s "http://127.0.0.1:8000/api/v1/agenda/export/ics" -o agenda.ics
+```
+
+### Administração
+
+```bash
+export ADMIN_API_KEY=[ADMIN_API_KEY]
 
 curl -s -H "X-API-Key: $ADMIN_API_KEY" \
   "http://127.0.0.1:8000/api/v1/admin/fontes"
@@ -310,229 +221,114 @@ curl -s -X POST -H "X-API-Key: $ADMIN_API_KEY" \
   "http://127.0.0.1:8000/api/v1/admin/eventos/e1/confirmar?observacao=edital%20oficial"
 ```
 
-A documentação completa e navegável está em `docs/api.md` e em `/docs`.
+### Python
 
-## Crawler legado
+```python
+import requests
 
-```bash
-# Validar fontes.json
-python crawler.py --validate-config
-
-# Modo check: valida acesso e extração sem gravar
-python crawler.py --check
-
-# Coleta rápida, sem Google News
-python crawler.py --sem-noticias
-
-# Coleta completa
-python crawler.py
-
-# Somente uma fonte
-python crawler.py --only IFSP
-
-# Somente campus
-python crawler.py --campus
-
-# Saúde das fontes
-python crawler.py --health
-
-# Dry-run: não grava banco, exports ou notificações
-python crawler.py --dry-run
+response = requests.get(
+    "http://127.0.0.1:8000/api/v1/eventos",
+    params={"page": 1, "page_size": 5, "situacao_publicacao": "publicado"},
+    timeout=10,
+)
+response.raise_for_status()
+print(response.json())
 ```
 
-**Atenção:** não use `--reset` em dados reais. Ele apaga `agenda.db`. Nunca apague `agenda.db` manualmente.
-
-## Revisão humana
-
-CLI legada:
+### Migração do legado
 
 ```bash
-python -m crawler.review listar --db agenda.db
-python -m crawler.review historico <id> --db agenda.db
-python -m crawler.review confirmar <id> --observacao "edital oficial" --db agenda.db
-python -m crawler.review alterar <id> --inicio 2027-06-01 --fim 2027-06-08 --observacao "mudança por edital" --db agenda.db
-python -m crawler.review cancelar <id> --observacao "edital revogado" --db agenda.db
-python -m crawler.review ocultar <id> --observacao "não publicar" --db agenda.db
+.venv312/bin/python -m crawler.migrate_sqlite --source agenda.db --dry-run
+.venv312/bin/python -m crawler.migrate_sqlite --source agenda.db --verify
 ```
 
-Pela API, use os endpoints administrativos de revisão. Toda ação grava `historico` com antes/depois, autor e timestamp.
+A migração não apaga `agenda.db`.
 
-Regras:
+## Estrutura de pastas
 
-- Confirmar, cancelar e publicar exigem evidência oficial em `observacao`.
-- A revisão nunca altera o `id` do evento.
-- Datas em ISO `YYYY-MM-DD`; fim não pode ser anterior ao início.
-- Fonte de revisão deve ser HTTPS.
-
-## Migração SQLite → PostgreSQL
-
-A migração é idempotente e lê o SQLite em modo somente leitura.
-
-```bash
-# Diagnóstico sem escrever
-python -m crawler.migrate_sqlite --source agenda.db --dry-run
-
-# Migração com contagem de origem/destino
-python -m crawler.migrate_sqlite --source agenda.db --batch-size 500 --verify
+```text
+agente-busca-vestibular/
+├── api/                 # FastAPI, schemas, segurança e routers
+├── crawler/             # Crawler, extração, banco legado e exports
+│   ├── persistence/     # SQLAlchemy, repositórios e sessões
+│   └── services/        # Revisão humana
+├── docker/              # Dockerfiles
+├── docs/                # Painel, contratos e documentação
+├── migrations/          # Alembic
+├── tests/               # Testes unitários e de integração
+├── workers/             # Worker de jobs
+├── docker-compose.yml
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 ```
 
-Tabelas copiadas: instituições derivadas, eventos, documentos, cursos, bolsas, calendários, vestibulares, fontes, execuções, fontes/execuções, histórico, revisões, webhooks e aliases.
+## Variáveis de ambiente
 
-O worker executa essa migração automaticamente após cada coleta bem-sucedida. Para dados históricos, rode a migração local antes de iniciar a API.
-
-## Jobs e worker
-
-O worker:
-
-1. Recupera jobs abandonados.
-2. Reivindica um job com `FOR UPDATE SKIP LOCKED` no PostgreSQL.
-3. Executa o crawler legado.
-4. Migra o SQLite resultante para o PostgreSQL.
-5. Finaliza o job ou agenda nova tentativa.
-
-Variáveis:
-
-| Variável | Padrão | Descrição |
+| Variável | Obrigatória | Descrição |
 |---|---|---|
-| `WORKER_ONCE` | `0` | Se `1`, executa um job e encerra. |
-| `SQLITE_SOURCE` | `agenda.db` | Banco legado lido após a coleta. |
-| `DATABASE_URL` | — | Destino PostgreSQL. |
+| `DATABASE_URL` | Fase 2 | Conexão PostgreSQL. |
+| `ADMIN_API_KEY` | Produção | Chave das rotas administrativas. |
+| `INTEGRATION_API_KEY` | Produção | Chave de integração reservada. |
+| `POSTGRES_PASSWORD` | Docker | Senha do PostgreSQL. |
+| `CORS_ALLOWED_ORIGINS` | Não | Origens separadas por vírgula. |
+| `RATE_LIMIT_ENABLED` | Não | Ativa o rate limit. |
+| `RATE_LIMIT_REQUESTS` | Não | Requisições por janela. |
+| `RATE_LIMIT_WINDOW_SECONDS` | Não | Duração da janela. |
+| `LOG_LEVEL` | Não | Nível de log. |
+| `LOG_FORMAT` | Não | Formato de log. |
+| `WORKER_ONCE` | Não | Executa um job e encerra. |
+| `SQLITE_SOURCE` | Não | Caminho do SQLite legado. |
+| `WEBHOOK_URL` | Não | Webhook opcional. |
+| `WEBHOOK_TOKEN` | Não | Token do webhook. |
+| `WEBHOOK_STRUCTURED` | Não | Payload v1. |
+| `ALLOW_HTTP_WEBHOOK` | Não | Permite webhook HTTP local. |
+| `TELEGRAM_BOT_TOKEN` | Não | Telegram opcional. |
+| `TELEGRAM_CHAT_ID` | Não | Telegram opcional. |
+| `DELAY` | Não | Delay entre requisições. |
+| `CONTATO` | Não | Contato no User-Agent. |
 
-## Observabilidade
-
-- Logs JSON com `timestamp`, `level`, `service`, `environment`, `request_id`, `job_id` e `message`.
-- `X-Request-ID` em todas as respostas.
-- Métricas Prometheus opcionais em `/metrics`:
-  - `rota_http_requests_total`
-  - `rota_http_latency_seconds`
-  - `rota_collections_total`
-  - `rota_jobs_total`
-  - `rota_cache_total`
-
-## Configuração
-
-| Variável | Padrão | Descrição |
-|---|---|---|
-| `DATABASE_URL` | — | PostgreSQL da Fase 2. |
-| `DATABASE_POOL_SIZE` | `5` | Pool de conexões. |
-| `DATABASE_MAX_OVERFLOW` | `10` | Overflow do pool. |
-| `APP_NAME` | `Rota AI` | Nome exibido no Swagger. |
-| `APP_ENV` | `development` | Ambiente. |
-| `DEBUG` | `0` | Debug; proibido em produção. |
-| `CORS_ALLOWED_ORIGINS` | vazio | Origens separadas por vírgula. |
-| `ADMIN_API_KEY` | — | Chave das rotas administrativas. |
-| `INTEGRATION_API_KEY` | — | Chave de integração reservada. |
-| `RATE_LIMIT_ENABLED` | `1` | Ativa rate limit. |
-| `RATE_LIMIT_REQUESTS` | `120` | Requisições por janela. |
-| `RATE_LIMIT_WINDOW_SECONDS` | `60` | Janela do rate limit. |
-| `LOG_LEVEL` | `INFO` | Nível de log. |
-| `LOG_FORMAT` | `json` | Formato de log. |
-| `CRAWLER_CONCURRENCY` | `3` | Concorrência do crawler. |
-| `CRAWLER_TIMEOUT` | `30` | Timeout HTTP. |
-| `CRAWLER_MAX_RETRIES` | `3` | Retentativas. |
-| `WEBHOOK_URL` | — | Webhook opcional. |
-| `WEBHOOK_TOKEN` | — | Token Bearer do webhook. |
-| `WEBHOOK_STRUCTURED` | `0` | `1` envia payload v1. |
-| `ALLOW_HTTP_WEBHOOK` | `0` | Permite HTTP local. |
-| `TELEGRAM_BOT_TOKEN` | — | Telegram opcional. |
-| `TELEGRAM_CHAT_ID` | — | Telegram opcional. |
-| `DELAY` | `1.0` | Delay entre requisições. |
-| `CONTATO` | `uso educacional` | Contato no User-Agent. |
-
-## Contratos de dados
-
-- `docs/eventos.json` / `docs/eventos.csv`: eventos completos.
-- `docs/agenda_rota_universitaria.json` / `.csv`: contrato de integração.
-- `docs/faculdades/*.json`: cursos, editais, calendários, eventos, bolsas e vestibulares.
-- `docs/events.schema.json`: schema base.
-- `situacao_publicacao`: `publicado|oculto|cancelado`.
-- `situacao_temporal`: `futuro|em_andamento|encerrado|sem_data`.
-
-Mudanças incompatíveis exigem versão nova do contrato e migração explícita.
-
-## Testes e qualidade
+## Testes
 
 ```bash
-python -m unittest discover -s tests
-pytest --cov=crawler --cov=api --cov=workers --cov-report=term-missing
-ruff check crawler api workers migrations tests
-bandit -q -r crawler api workers -x tests
-DATABASE_URL=sqlite:///./ci.db alembic upgrade head
+.venv312/bin/python -m unittest discover -s tests
+.venv312/bin/pytest -q
+.venv312/bin/ruff check crawler api workers migrations tests
+/tmp/bandit313/bin/bandit -q -r crawler api workers -x tests
+.venv312/bin/pip-audit -r requirements.txt
+DATABASE_URL=sqlite:///./ci.db .venv312/bin/alembic upgrade head
+rm -f ci.db
 ```
 
 A suíte atual cobre 152 testes, incluindo API, jobs, cache, revisão e migração.
-
-## CI
-
-- `.github/workflows/ci.yml`: Ruff, testes, migração, Bandit e pip-audit.
-- `.github/workflows/crawler.yml`: coleta agendada, validação de artefatos e publicação.
-
-## Segurança
-
-- Não versionar `agenda.db` com dados de produção, tokens ou credenciais.
-- Segredos somente via ambiente ou GitHub Secrets.
-- Webhooks de produção exigem HTTPS; HTTP local requer `ALLOW_HTTP_WEBHOOK=1`.
-- Downloads respeitam robots.txt, limites de tamanho, redirects validados e bloqueio SSRF.
-- CSV usa prefixo seguro contra formula injection.
-- API administrativa exige `X-API-Key`.
-- PostgreSQL deve usar usuário dedicado e senha via ambiente/secret.
-- Em produção, `ADMIN_API_KEY` e `INTEGRATION_API_KEY` são obrigatórias.
-
-## Backup e restauração
-
-```bash
-cp agenda.db agenda.db.bak.$(date +%Y%m%d)
-cp -r docs docs.bak.$(date +%Y%m%d)
-```
-
-Restauração:
-
-```bash
-cp agenda.db.bak.<data> agenda.db
-python crawler.py
-```
-
-Não use `--reset` para restaurar.
-
-## Troubleshooting
-
-| Problema | Ação |
-|---|---|
-| `Configuração inválida` | `python crawler.py --validate-config`. |
-| `BLOQUEADO_POR_ROBOTS` | Não contornar; procurar fonte oficial alternativa. |
-| `Download excede limite` | Reduzir `max_follow` ou usar fonte menor. |
-| `Webhook HTTP bloqueado` | Usar HTTPS ou `ALLOW_HTTP_WEBHOOK=1` apenas local. |
-| API não sobe | Verificar `DATABASE_URL`, `ADMIN_API_KEY` e `alembic upgrade head`. |
-| `503 ADMIN_API_KEY não configurada` | Definir `ADMIN_API_KEY`. |
-| `429` | Reduzir `RATE_LIMIT_REQUESTS` ou aguardar a janela. |
-| Migração | Rodar `--dry-run` antes de `--verify`. |
-| Docker | `docker compose logs api worker` e `docker compose ps`. |
-| Export inválido | `python -m crawler.export`. |
-
-## Limites conhecidos
-
-- O crawler não foi testado em todos os sites reais; rode `--check` e ajuste `fontes.json`.
-- Datas lidas de texto podem errar contexto; confirme `automatico` no edital oficial.
-- Sites só com imagem/JavaScript pesado não são lidos.
-- A API não lê `agenda.db`; ela lê PostgreSQL.
-- O worker faz a ponte legado→PostgreSQL; a coleta futura deve persistir diretamente no PostgreSQL.
-- LLM/RAG e recuperação assistida de fontes estão fora desta fase.
 
 ## Roadmap
 
 | Fase | Status |
 |---|---|
-| Fase 1 — estabilização e confiabilidade | Concluída. |
-| Fase 2 — PostgreSQL, API, jobs, cache, observabilidade | Implementada. |
-| Fase 3 — coleta nativa em PostgreSQL, LLM/RAG e recuperação assistida | Pendente. |
+| Fase 1 - estabilização e confiabilidade | Concluída. |
+| Fase 2 - PostgreSQL, API, jobs, cache e observabilidade | Implementada. |
+| Fase 3 - coleta nativa em PostgreSQL | Pendente. |
+| Fase 3 - LLM/RAG e recuperação assistida de fontes | Pendente. |
+| Fase 3 - painel público com busca avançada | Pendente. |
 
-## Documentação relacionada
+## Contribuição
 
-- `docs/api.md` — referência completa da API.
-- `docs/architecture.md` — arquitetura.
-- `docs/data-contracts.md` — contratos.
-- `docs/source-health.md` — saúde das fontes.
-- `docs/testing.md` — testes.
-- `docs/troubleshooting.md` — troubleshooting.
-- `RELATORIO_FASE_2.md` — relatório da Fase 2.
-- `CHANGELOG.md` — histórico.
+1. Faça um fork.
+2. Crie uma branch para sua alteração.
+3. Rode `ruff`, testes e `pip-audit`.
+4. Abra um pull request descrevendo o problema e a solução.
+5. Use `[REGRA DE COMMIT]`.
+
+Issues são bem-vindas para bugs, novas fontes e melhorias de documentação.
+
+## Licença
+
+[LICENÇA]
+
+## Contato
+
+- Autor: [NOME DO AUTOR]
+- GitHub: [GITHUB DO AUTOR]
+- LinkedIn: [LINKEDIN DO AUTOR]
+- E-mail: [E-MAIL DE CONTATO]

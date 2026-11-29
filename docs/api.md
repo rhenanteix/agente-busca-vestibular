@@ -4,13 +4,19 @@ A API da Fase 2 é FastAPI e já publica documentação interativa:
 
 | URL | Conteúdo |
 |---|---|
-| `/docs` | Swagger UI |
-| `/redoc` | ReDoc |
-| `/openapi.json` | OpenAPI 3.1 |
-| `/health` | Health curto |
-| `/health/live` | Liveness |
-| `/health/ready` | Readiness com banco |
-| `/metrics` | Métricas Prometheus opcionais |
+| `/docs` | Swagger UI da API em execução. |
+| `/redoc` | ReDoc da API em execução. |
+| `/openapi.json` | OpenAPI 3.1 da API em execução. |
+| `/health` | Health curto. |
+| `/health/live` | Liveness. |
+| `/health/ready` | Readiness com banco. |
+| `/metrics` | Métricas Prometheus opcionais. |
+
+No GitHub Pages, use:
+
+- `https://rhenanteix.github.io/agente-busca-vestibular/api.html` — Swagger estático.
+- `https://rhenanteix.github.io/agente-busca-vestibular/openapi.json` — spec exportada.
+- `https://rhenanteix.github.io/agente-busca-vestibular/` — painel.
 
 Base local: `http://127.0.0.1:8000/api/v1`.
 
