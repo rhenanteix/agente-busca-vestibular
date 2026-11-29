@@ -8,3 +8,5 @@ PDF_SEM_TEXTO, COLETA_PARCIAL, FONTE_DESATUALIZADA, ERRO.
 
 Ausência de novidade não é falha. HTTP 200 não implica conteúdo válido.
 Bloqueios de robots não são contornados.
+
+A Fase 2 expõe a mesma saúde em `GET /api/v1/admin/fontes/health` e `GET /health/ready`.

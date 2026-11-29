@@ -1,0 +1,14 @@
+.git
+.venv
+.venv312
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+agenda.db
+agenda.db.bak.*
+docs
+*.log
+.env
+.DS_Store

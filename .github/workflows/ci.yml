@@ -28,9 +28,13 @@ jobs:
       - name: Install
         run: python -m pip install -e ".[dev]"
       - name: Ruff
-        run: ruff check crawler tests
+        run: ruff check crawler api workers migrations tests
       - name: Tests
-        run: pytest --cov=crawler --cov-report=term-missing --cov-report=xml
+        run: pytest --cov=crawler --cov=api --cov=workers --cov-report=term-missing --cov-report=xml
+      - name: Migrations
+        run: |
+          DATABASE_URL=sqlite:///./ci.db alembic upgrade head
+          rm -f ci.db
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:

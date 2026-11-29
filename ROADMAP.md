@@ -14,4 +14,12 @@
 
 ## Fase 2 - Escala e qualidade
 
-- PostgreSQL, FastAPI, observabilidade avançada, LLM/RAG e recuperação assistida de fontes.
+- [x] PostgreSQL/SQLAlchemy/Alembic.
+- [x] FastAPI `/api/v1`, healthchecks, rate limit e API keys.
+- [x] Fila persistente de jobs e worker.
+- [x] Cache HTTP condicional e coletas incrementais.
+- [x] Observabilidade JSON/Prometheus.
+- [x] Migração SQLite→PostgreSQL sem apagar `agenda.db`.
+- [x] Docker Compose, CI e testes da Fase 2.
+- [ ] Integração completa do crawler legado com persistência PostgreSQL.
+- [ ] LLM/RAG e recuperação assistida de fontes.

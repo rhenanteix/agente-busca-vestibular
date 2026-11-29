@@ -8,3 +8,7 @@
 - CSV usa prefixo seguro para evitar formula injection.
 - Em caso de credencial exposta, rotacionar imediatamente e reescrever o histórico não é necessário; invalidar o segredo é obrigatório.
 - Reportar vulnerabilidades privadamente ao mantenedor antes de divulgação pública.
+- API administrativa exige `X-API-Key`; segredos nunca em `fontes.json`, logs ou exports.
+- PostgreSQL deve usar usuário dedicado e senha via ambiente/secret.
+- `ADMIN_API_KEY` e `INTEGRATION_API_KEY` são obrigatórias em produção.
+- Migração SQLite→PostgreSQL é idempotente e não apaga `agenda.db`.

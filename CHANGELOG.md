@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 - Fase 2
+
+- PostgreSQL/SQLAlchemy/Alembic com migração idempotente do SQLite legado.
+- FastAPI `/api/v1`, healthchecks, rate limit, API keys e exports JSON/CSV/ICS.
+- Fila persistente de jobs com lease/claim atômico e worker.
+- Cache HTTP condicional por ETag/Last-Modified/hash.
+- Observabilidade JSON e métricas Prometheus opcionais.
+- Docker Compose, CI ampliado e testes de API/jobs/cache/revisão/migração.
+
 ## 2.0.0 - Fase 1
 
 - Validação obrigatória de `fontes.json` antes da coleta e novos modos `--validate-config`, `--dry-run`, `--campus`, `--health`.
