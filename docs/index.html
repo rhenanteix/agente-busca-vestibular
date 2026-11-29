@@ -94,9 +94,9 @@ function render(){
       sttd.appendChild(sb);
       if(e.status==="alterado"&&e.data_alterada_em){sttd.appendChild(el("span"," alterado em "+hm(e.data_alterada_em),"mut"))}
       if(e.revisado_em){sttd.appendChild(el("span"," · revisado humano em "+hm(e.revisado_em),"mut"))}
-      if(d>=0&&d<=7&&["inscricao","isencao","matricula"].includes(e.tipo)){sttd.appendChild(el(" "));sttd.appendChild(el("span",d===0?"fecha hoje":"fecha em "+d+"d","b prox"))}
+      if(d>=0&&d<=7&&["inscricao","isencao","matricula"].includes(e.tipo)){sttd.appendChild(el("span"," "));sttd.appendChild(el("span",d===0?"fecha hoje":"fecha em "+d+"d","b prox"))}
       const ds=el("td");ds.appendChild(link(e.titulo,e.url));if(e.obs){ds.appendChild(el("div",e.obs,"mut"));if(e.trecho&&e.trecho!==e.titulo){ds.appendChild(el("div","Trecho: "+escTxt(e.trecho.slice(0,160)),"mut"))}}
-      const ac=el("td");ac.appendChild(btnIcs(e));ac.appendChild(el(" "));ac.appendChild(btnCopiar(e));
+      const ac=el("td");ac.appendChild(btnIcs(e));ac.appendChild(el("span"," "));ac.appendChild(btnCopiar(e));
       tr.append(dd,el("td",e.instituicao),el("td",e.cidade),el("td",NOME[e.tipo]||e.tipo),ds,link("Fonte",e.fonte_url||e.url),sttd,el("td",hm(e.atualizado_em),"dt"),ac);tb.append(tr);
     });
   }else{
