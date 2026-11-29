@@ -758,3 +758,28 @@ class SocialPost(Base):
         Index("ix_social_posts_published", "published_at"),
         Index("ix_social_posts_scope", "regional_scope"),
     )
+
+
+class QualitySnapshot(Base):
+    __tablename__ = "quality_snapshots"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    run_id: Mapped[str | None] = mapped_column(String(80))
+    schema_version: Mapped[str] = mapped_column(String(20), default="1.0")
+    commit_sha: Mapped[str | None] = mapped_column(String(64))
+    generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    data_reference_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sources_evaluated: Mapped[int] = mapped_column(Integer, default=0)
+    sources_succeeded: Mapped[int] = mapped_column(Integer, default=0)
+    sources_failed: Mapped[int] = mapped_column(Integer, default=0)
+    records_new: Mapped[int] = mapped_column(Integer, default=0)
+    records_changed: Mapped[int] = mapped_column(Integer, default=0)
+    records_cancelled: Mapped[int] = mapped_column(Integer, default=0)
+    records_reviewed: Mapped[int] = mapped_column(Integer, default=0)
+    metrics: Mapped[dict | None] = mapped_column(JSON)
+    checksum: Mapped[str] = mapped_column(String(64))
+
+    __table_args__ = (
+        Index("ix_quality_snapshots_generated", "generated_at"),
+        Index("ix_quality_snapshots_run", "run_id"),
+    )

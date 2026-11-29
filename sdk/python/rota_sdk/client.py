@@ -82,3 +82,33 @@ class RotaClient:
 
     def intelligence(self, **params: Any) -> Any:
         return self.get("/api/v1/intelligence/overview", **params)
+
+    def transparency_summary(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/summary", **params)
+
+    def transparency_quality(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/quality", **params)
+
+    def transparency_coverage(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/coverage", **params)
+
+    def transparency_freshness(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/freshness", **params)
+
+    def transparency_sources(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/sources", **params)
+
+    def transparency_history(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/history", **params)
+
+    def transparency_updates(self, **params: Any) -> Any:
+        return self.get("/api/v1/transparency/updates", **params)
+
+    def transparency_methodology(self) -> Any:
+        return self.get("/api/v1/transparency/methodology")
+
+    def event_evidences(self, evento_id: str) -> Any:
+        return self.get(f"/api/v1/eventos/{evento_id}/evidencias")
+
+    def event_history(self, evento_id: str) -> Any:
+        return self.get(f"/api/v1/eventos/{evento_id}/historico")

@@ -1,7 +1,7 @@
 """Endpoints de inteligência educacional regional."""
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query, Response
@@ -69,11 +69,14 @@ def _rss(title: str, link: str, items: list[dict[str, Any]]) -> Response:
 
 @router.get("/eventos/proximos", response_model=PageResponse)
 def eventos_proximos(session: Session = Depends(get_session), dias: int = Query(30, ge=1, le=365), page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=200), municipio: str | None = None, gratuito: bool | None = None):
-    today = date.today().isoformat()
-    limit = date.fromisoformat(today).fromordinal(date.today().toordinal() + dias).isoformat()
-    result = EventoRepository(session).list(page=1, page_size=200, sort="inicio", order="asc", municipio=municipio, gratuito=gratuito, regional_scope="regional")
-    rows = [r for r in result.data if (r.get("inicio") or "") >= today and (r.get("fim") or r.get("inicio") or "") <= limit]
-    return _filtered_page(rows, page, page_size)
+    result = EventoRepository(session).list_upcoming(
+        days=dias,
+        page=page,
+        page_size=page_size,
+        municipio=municipio,
+        gratuito=gratuito,
+    )
+    return _page(result)
 
 
 @router.get("/eventos/gratuitos", response_model=PageResponse)
@@ -150,11 +153,17 @@ def intelligence_overview(session: Session = Depends(get_session)):
 
 @router.get("/intelligence/coverage")
 def intelligence_coverage(session: Session = Depends(get_session)):
+    from crawler.quality.states import normalize_source_status
+
     rows = session.scalars(select(Fonte)).all()
+    statuses = [normalize_source_status(row.status) for row in rows]
     return {
         "fontes_cadastradas": len(rows),
-        "fontes_ativas": len([r for r in rows if r.status == "OK"]),
-        "fontes_indisponiveis": len([r for r in rows if r.status != "OK"]),
+        "fontes_ativas": sum(1 for status in statuses if status in {"healthy", "no_news"}),
+        "fontes_saudaveis": statuses.count("healthy"),
+        "fontes_sem_novidades": statuses.count("no_news"),
+        "fontes_bloqueadas": statuses.count("blocked"),
+        "fontes_indisponiveis": sum(1 for status in statuses if status in {"unavailable", "error"}),
         "municipios": load_region().municipios,
     }
 

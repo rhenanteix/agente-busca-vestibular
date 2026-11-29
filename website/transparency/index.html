@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Transparency Center — Rota Education API</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0b1220; --fg: #e6edf7; --muted: #9fb0c8; --accent: #4cc2ff; --card: #111c31; --ok: #5ee0a0; --warn: #ffcc66; --bad: #ff7a90; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
+    header, main, footer { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    header { padding-top: 56px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 12px; }
+    h2 { margin-top: 36px; }
+    p, li { color: var(--muted); }
+    a { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border-radius: 16px; padding: 18px; }
+    .metric { font-size: 1.8rem; font-weight: 700; }
+    .badge { display: inline-block; border: 1px solid #2b3b57; border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; color: var(--muted); }
+    .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { text-align: left; border-bottom: 1px solid #22314b; padding: 8px 10px; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    select, button { background: #07101f; color: var(--fg); border: 1px solid #2b3b57; border-radius: 10px; padding: 8px 10px; }
+    .note { border-left: 3px solid var(--accent); padding: 10px 14px; background: #07101f; border-radius: 8px; }
+    footer { padding-bottom: 64px; }
+  </style>
+</head>
+<body>
+<header>
+  <span class="badge">Snapshot estático · Vale do Ribeira</span>
+  <h1>Data Transparency Center</h1>
+  <p>Dados reais publicáveis, provenientes de <code>docs/fontes.json</code> e <code>docs/eventos.json</code>. Esta página não consulta o backend FastAPI e não inventa métricas.</p>
+  <p id="status" role="status">Carregando snapshot…</p>
+  <p><a href="../index.html">Painel legado</a> · <a href="../api.html">Swagger</a> · <a href="../openapi.json">OpenAPI</a> · <a href="../data/quality.json">Baixar quality.json</a></p>
+</header>
+<main>
+  <section>
+    <h2>Indicadores</h2>
+    <div id="metrics" class="grid"></div>
+  </section>
+  <section>
+    <h2>Cobertura institucional</h2>
+    <div class="filters">
+      <label>Município <select id="city"><option value="">Todos</option></select></label>
+      <label>Categoria <select id="category"><option value="">Todas</option></select></label>
+    </div>
+    <div id="coverage"></div>
+  </section>
+  <section>
+    <h2>Fontes</h2>
+    <div id="sources"></div>
+  </section>
+  <section>
+    <h2>Metodologia e limitações</h2>
+    <div class="note">
+      <p>Ausência de novidade não é falha. Confiança de LLM não é probabilidade de acerto. URL ou título não promovem registro legado a verificado. Dados antigos permanecem no histórico.</p>
+      <p id="limitations"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Downloads</h2>
+    <ul>
+      <li><a href="../data/quality.json">quality.json</a></li>
+      <li><a href="../data/coverage.json">coverage.json</a></li>
+      <li><a href="../data/freshness.json">freshness.json</a></li>
+      <li><a href="../data/sources.json">sources.json</a></li>
+      <li><a href="../data/updates.json">updates.json</a></li>
+    </ul>
+  </section>
+</main>
+<footer><p>Rota Education API · transparência de dados educacionais do Vale do Ribeira.</p></footer>
+<script>
+const state = { quality: null, coverage: null, sources: null };
+const $ = (id) => document.getElementById(id);
+const text = (value) => value === null || value === undefined || value === "" ? "—" : String(value);
+const number = (value) => value === null || value === undefined ? "null" : String(value);
+const statusClass = (value) => value === "healthy" || value === "no_news" ? "ok" : value === "blocked" ? "warn" : "bad";
+
+async function load(name) {
+  const response = await fetch(new URL("../data/" + name, window.location.href));
+  if (!response.ok) throw new Error("Falha ao carregar " + name + ": " + response.status);
+  return response.json();
+}
+
+function renderMetrics(quality) {
+  const metrics = quality.metrics;
+  const items = [
+    ["Instituições regionais", metrics.institutions_total],
+    ["Municípios", metrics.municipios],
+    ["Eventos regionais", metrics.eventos],
+    ["Fontes cadastradas", metrics.fontes_cadastradas],
+    ["Fontes saudáveis", metrics.fontes_saudaveis],
+    ["Fontes sem novidades", metrics.fontes_sem_novidades],
+    ["Fontes bloqueadas", metrics.fontes_bloqueadas],
+    ["Registros com evidência", metrics.registros_com_evidencias],
+    ["Registros pendentes", metrics.registros_pendentes],
+    ["Registros desatualizados", metrics.registros_desatualizados],
+  ];
+  $("metrics").replaceChildren(...items.map(([label, value]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const title = document.createElement("p");
+    title.textContent = label;
+    const metric = document.createElement("div");
+    metric.className = "metric";
+    metric.textContent = number(value);
+    card.append(title, metric);
+    return card;
+  }));
+}
+
+function renderCoverage() {
+  const rows = state.coverage.institutions;
+  const cities = [...new Set(rows.map((row) => row.city).filter(Boolean))].sort();
+  const categories = Object.keys(rows[0]?.categories || {});
+  $("city").replaceChildren(new Option("Todos", ""));
+  $("category").replaceChildren(new Option("Todas", ""));
+  cities.forEach((city) => $("city").add(new Option(city, city)));
+  categories.forEach((category) => $("category").add(new Option(category, category)));
+  const draw = () => {
+    const city = $("city").value;
+    const category = $("category").value;
+    const filtered = rows.filter((row) => (!city || row.city === city) && (!category || row.categories[category] !== null));
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    ["Instituição", "Município", "Total", "Eventos"].forEach((label) => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headRow.append(th);
+    });
+    thead.append(headRow);
+    const tbody = document.createElement("tbody");
+    filtered.forEach((row) => {
+      const tr = document.createElement("tr");
+      [row.institution, row.city, row.total, row.categories.eventos].forEach((value) => {
+        const td = document.createElement("td");
+        td.textContent = text(value);
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    $("coverage").replaceChildren(table);
+  };
+  $("city").onchange = draw;
+  $("category").onchange = draw;
+  draw();
+}
+
+function renderSources() {
+  const rows = state.sources.data;
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Fonte", "Status bruto", "Status normalizado", "Último sucesso"].forEach((label) => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    headRow.append(th);
+  });
+  thead.append(headRow);
+  const tbody = document.createElement("tbody");
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    const link = document.createElement("a");
+    link.href = row.url;
+    link.rel = "noreferrer noopener";
+    link.target = "_blank";
+    link.textContent = row.nome;
+    name.append(link);
+    const raw = document.createElement("td");
+    raw.textContent = text(row.raw_status);
+    const normalized = document.createElement("td");
+    normalized.className = statusClass(row.source_status);
+    normalized.textContent = row.source_status;
+    const last = document.createElement("td");
+    last.textContent = text(row.ultimo_sucesso);
+    tr.append(name, raw, normalized, last);
+    tbody.append(tr);
+  });
+  table.append(thead, tbody);
+  $("sources").replaceChildren(table);
+}
+
+(async () => {
+  try {
+    const [quality, coverage, sources] = await Promise.all([load("quality.json"), load("coverage.json"), load("sources.json")]);
+    state.quality = quality;
+    state.coverage = coverage;
+    state.sources = sources;
+    $("status").textContent = "Snapshot estático gerado em " + quality.generated_at + ". Referência dos dados: " + text(quality.data_reference_at) + ".";
+    $("limitations").textContent = (quality.limitations || []).join(" ");
+    renderMetrics(quality);
+    renderCoverage();
+    renderSources();
+  } catch (error) {
+    $("status").textContent = "Snapshot indisponível: " + error.message;
+    $("status").className = "bad";
+  }
+})();
+</script>
+</body>
+</html>

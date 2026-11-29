@@ -16,6 +16,7 @@ from .routers import (
     health_router,
     public_router,
     regional_router,
+    transparency_router,
 )
 
 
@@ -25,7 +26,7 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level)
     app = FastAPI(
         title=settings.app_name,
-        version="2.0.0",
+        version="2.4.0",
         description="API pública e administrativa da Rota Universitária",
         docs_url="/docs",
         redoc_url="/redoc",
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
         )
     install_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(transparency_router)
     app.include_router(regional_router)
     app.include_router(public_router)
     app.include_router(education_router)

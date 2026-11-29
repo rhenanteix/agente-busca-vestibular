@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se você usar este software ou seus dados, cite-o."
+title: "Rota Education API"
+abstract: "Infraestrutura aberta de dados educacionais, qualidade e transparência para o Vale do Ribeira."
+authors:
+  - family-names: "Silverio Teixeira"
+    given-names: "Rhenan"
+    email: "rhenancontato@gmail.com"
+    website: "https://github.com/rhenanteix"
+version: "2.4.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/rhenanteix/agente-busca-vestibular"
+url: "https://rhenanteix.github.io/agente-busca-vestibular/"
+keywords:
+  - "educação"
+  - "dados abertos"
+  - "Vale do Ribeira"
+  - "qualidade de dados"
+  - "transparência"
+preferred-citation:
+  type: software
+  title: "Rota Education API"
+  authors:
+    - family-names: "Silverio Teixeira"
+      given-names: "Rhenan"
+  version: "2.4.0"
+  year: 2026
+  url: "https://github.com/rhenanteix/agente-busca-vestibular"

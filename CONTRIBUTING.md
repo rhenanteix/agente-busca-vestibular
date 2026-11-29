@@ -140,3 +140,12 @@ Antes de aprovar um PR, verifique:
 - URLs com credenciais embutidas não são suportadas e não aparecem em logs.
 - O crawler não executa JavaScript e não interpreta HTML externo como código.
 - `robots.txt` é respeitado: indisponibilidade não autoriza bypass; 401/403 bloqueiam; `ignorar_robots` exige `justificativa_robots`.
+
+## Qualidade e transparência
+
+- Mudanças em `crawler/quality/` exigem testes determinísticos.
+- Novos estados devem ser documentados em `DATA_QUALITY.md`.
+- Evidência não pode ser inferida apenas por URL ou título.
+- Snapshots não devem ser gerados artificialmente para simular histórico.
+- Mocks devem ser identificados como sintéticos.
+- Consulte `DATA_LICENSE.md` e `DATA_SOURCES.md` antes de adicionar fontes ou redistribuir dados.

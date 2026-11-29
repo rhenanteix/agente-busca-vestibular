@@ -1,0 +1,56 @@
+{
+  "scope": "regional",
+  "institutions": [
+    {
+      "institution": "IFSP Campus Registro",
+      "city": "Registro",
+      "categories": {
+        "cursos": null,
+        "vestibulares": null,
+        "editais": null,
+        "eventos": 5,
+        "bolsas": null,
+        "pesquisa": null,
+        "extensao": null,
+        "noticias": null,
+        "calendarios": null,
+        "instagram": null
+      },
+      "total": 5
+    },
+    {
+      "institution": "Notícias (Google News)",
+      "city": "Vale do Ribeira",
+      "categories": {
+        "cursos": null,
+        "vestibulares": null,
+        "editais": null,
+        "eventos": 12,
+        "bolsas": null,
+        "pesquisa": null,
+        "extensao": null,
+        "noticias": null,
+        "calendarios": null,
+        "instagram": null
+      },
+      "total": 12
+    },
+    {
+      "institution": "Unesp / Vunesp",
+      "city": "Registro",
+      "categories": {
+        "cursos": null,
+        "vestibulares": null,
+        "editais": null,
+        "eventos": 2,
+        "bolsas": null,
+        "pesquisa": null,
+        "extensao": null,
+        "noticias": null,
+        "calendarios": null,
+        "instagram": null
+      },
+      "total": 2
+    }
+  ]
+}

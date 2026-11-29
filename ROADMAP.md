@@ -72,3 +72,22 @@
 - [ ] Validar códigos IBGE e novas inclusões com fontes oficiais.
 - [ ] Configurar provedores reais de Instagram, OCR e transcrição.
 - [ ] Validar comportamento regional em PostgreSQL/pgvector real.
+
+## Fase 6 - Credibilidade, Transparência e Qualidade dos Dados
+
+- [x] Licenciamento e governança de dados documentados.
+- [x] CITATION.cff e autoria verificável.
+- [x] Data Quality Engine determinística.
+- [x] Estados de verificação, ciclo de vida, publicação, frescor e fonte.
+- [x] Proveniência e evidências por evento.
+- [x] Indicadores reais com denominadores e limitações.
+- [x] Snapshots de qualidade e histórico.
+- [x] API de transparência.
+- [x] Data Transparency Center estático.
+- [x] Paginação regional corrigida antes da limitação.
+- [x] `SEM_NOVIDADES` tratado como saudável.
+- [x] CI com PostgreSQL/pgvector e migração real.
+- [x] Workflow manual de release.
+- [ ] Validar Instagram, OCR e transcrição com provedores reais.
+- [ ] Validar pgvector e concorrência em produção.
+- [ ] Capturar screenshots reais com Playwright quando disponível.

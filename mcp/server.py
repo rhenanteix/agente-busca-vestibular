@@ -31,6 +31,16 @@ TOOLS = [
     "search_regional_opportunities",
     "get_institution_events",
     "get_regional_calendar",
+    "get_transparency_summary",
+    "get_transparency_quality",
+    "get_transparency_coverage",
+    "get_transparency_freshness",
+    "get_transparency_sources",
+    "get_transparency_history",
+    "get_transparency_updates",
+    "get_transparency_methodology",
+    "get_event_evidences",
+    "get_event_history",
 ]
 
 
@@ -76,6 +86,26 @@ def _tool_result(name: str, arguments: dict[str, Any]) -> Any:
             return client.get(f"/api/v1/instituicoes/{arguments['institution_id']}/eventos")
         if name == "get_regional_calendar":
             return client.regional_calendar(**arguments)
+        if name == "get_transparency_summary":
+            return client.transparency_summary(**arguments)
+        if name == "get_transparency_quality":
+            return client.transparency_quality(**arguments)
+        if name == "get_transparency_coverage":
+            return client.transparency_coverage(**arguments)
+        if name == "get_transparency_freshness":
+            return client.transparency_freshness(**arguments)
+        if name == "get_transparency_sources":
+            return client.transparency_sources(**arguments)
+        if name == "get_transparency_history":
+            return client.transparency_history(**arguments)
+        if name == "get_transparency_updates":
+            return client.transparency_updates(**arguments)
+        if name == "get_transparency_methodology":
+            return client.transparency_methodology()
+        if name == "get_event_evidences":
+            return client.event_evidences(arguments["evento_id"])
+        if name == "get_event_history":
+            return client.event_history(arguments["evento_id"])
     raise ValueError(f"ferramenta não suportada: {name}")
 
 

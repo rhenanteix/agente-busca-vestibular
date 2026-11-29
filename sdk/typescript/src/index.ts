@@ -57,4 +57,14 @@ export class RotaClient {
   communityOpportunities(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/eventos/comunidade", params); }
   regionalCalendar(params: Record<string, string | number | boolean | undefined> = {}) { return this.get<PageResponse>("/api/v1/calendario/regional", params); }
   intelligence(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/intelligence/overview", params); }
+  transparencySummary(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/summary", params); }
+  transparencyQuality(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/quality", params); }
+  transparencyCoverage(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/coverage", params); }
+  transparencyFreshness(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/freshness", params); }
+  transparencySources(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/sources", params); }
+  transparencyHistory(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/history", params); }
+  transparencyUpdates(params: Record<string, string | number | boolean | undefined> = {}) { return this.get("/api/v1/transparency/updates", params); }
+  transparencyMethodology() { return this.get("/api/v1/transparency/methodology"); }
+  eventEvidences(eventoId: string) { return this.get(`/api/v1/eventos/${eventoId}/evidencias`); }
+  eventHistory(eventoId: string) { return this.get(`/api/v1/eventos/${eventoId}/historico`); }
 }

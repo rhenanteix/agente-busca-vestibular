@@ -1,0 +1,785 @@
+{
+  "data": [
+    {
+      "id": "FIES",
+      "nome": "FIES",
+      "url": "https://acessounico.mec.gov.br/fies",
+      "raw_status": "PARSE_ERROR",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "ValueError: HTML NÃO RECONHECIDO"
+    },
+    {
+      "id": "Fatec Registro",
+      "nome": "Fatec Registro",
+      "url": "https://fatecregistro.cps.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T17:19:01+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "IFSP",
+      "nome": "IFSP",
+      "url": "https://www.ifsp.edu.br/",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "IFSP Campus Registro",
+      "nome": "IFSP Campus Registro",
+      "url": "https://rgt.ifsp.edu.br/",
+      "raw_status": "HTML NÃO RECONHECIDO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:42+00:00",
+      "erro": "ValueError: HTML NÃO RECONHECIDO"
+    },
+    {
+      "id": "IFSP Campus Registro",
+      "nome": "IFSP Campus Registro",
+      "url": "https://rgt.ifsp.edu.br/portal/",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": "2026-11-29T06:07:05+00:00",
+      "ultima_falha": "2026-11-29T17:19:08+00:00",
+      "erro": "TypeError: CalendarioAcademico.__init__() got an unexpected keyword argument 'url_pce'"
+    },
+    {
+      "id": "INEP - ENEM",
+      "nome": "INEP - ENEM",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem",
+      "raw_status": "TIMEOUT",
+      "source_status": "unavailable",
+      "ultimo_sucesso": "2026-11-29T17:17:55+00:00",
+      "ultima_falha": "2026-11-29T19:22:16+00:00",
+      "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)"
+    },
+    {
+      "id": "INEP - Encceja",
+      "nome": "INEP - Encceja",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja",
+      "raw_status": "TIMEOUT",
+      "source_status": "unavailable",
+      "ultimo_sucesso": "2026-11-29T17:18:02+00:00",
+      "ultima_falha": "2026-11-29T19:22:26+00:00",
+      "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)"
+    },
+    {
+      "id": "INEP - Notícias",
+      "nome": "INEP - Notícias",
+      "url": "https://www.gov.br/inep/pt-br/assuntos/noticias",
+      "raw_status": "TIMEOUT",
+      "source_status": "unavailable",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:37+00:00",
+      "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)"
+    },
+    {
+      "id": "MEC - Notícias",
+      "nome": "MEC - Notícias",
+      "url": "https://www.gov.br/mec/pt-br/assuntos/noticias",
+      "raw_status": "TIMEOUT",
+      "source_status": "unavailable",
+      "ultimo_sucesso": "2026-11-29T17:18:10+00:00",
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=%22Vale+do+Ribeira%22+vestibular+OR+faculdade+OR+universidade+OR+inscri%C3%A7%C3%B5es+OR+edital+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=%22transporte+universit%C3%A1rio%22+Registro+OR+Iguape+OR+Cajati+OR+Pariquera-A%C3%A7u+OR+Jacupiranga+OR+Eldorado+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Apia%C3%AD+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Barra+do+Chap%C3%A9u+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Barra+do+Turvo+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Cajati+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Canan%C3%A9ia+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Eldorado+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Encceja+2026+OR+2027+inscri%C3%A7%C3%B5es+OR+datas+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Enem+2027+inscri%C3%A7%C3%B5es+OR+isen%C3%A7%C3%A3o+OR+edital+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Etec+OR+Fatec+Registro+OR+Iguape+OR+Cajati+OR+Jacupiranga+OR+Pariquera+vestibulinho+OR+vestibular+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=IFSP+Registro+processo+seletivo+OR+edital+OR+inscri%C3%A7%C3%B5es+OR+evento+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Iguape+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Ilha+Comprida+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Iporanga+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Ita%C3%B3ca+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Itapirapu%C3%A3+Paulista+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Itariri+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Jacupiranga+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Juqui%C3%A1+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Juquitiba+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Miracatu+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Pariquera-A%C3%A7u+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Pedro+de+Toledo+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Registro+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Ribeira+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=S%C3%A3o+Louren%C3%A7o+da+Serra+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Sete+Barras+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Sisu+2027+OR+ProUni+2027+OR+Fies+2027+cronograma+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Tapira%C3%AD+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=UNIVR+Registro+vestibular+OR+inscri%C3%A7%C3%B5es+OR+evento+OR+processo+seletivo+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Unesp+Registro+vestibular+OR+evento+OR+aula+inaugural+OR+semana+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=Univesp+polo+Registro+OR+Iguape+OR+Cajati+OR+Pariquera+vestibular+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Notícias (Google News)",
+      "nome": "Notícias (Google News)",
+      "url": "https://news.google.com/rss/search?q=bolsa+universit%C3%A1ria+OR+%22rota+universit%C3%A1ria%22+%22Vale+do+Ribeira%22+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:46+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Portal Único (Sisu/ProUni/Fies)",
+      "nome": "Portal Único (Sisu/ProUni/Fies)",
+      "url": "https://acessounico.mec.gov.br/",
+      "raw_status": "PARSE_ERROR",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "ValueError: HTML NÃO RECONHECIDO"
+    },
+    {
+      "id": "Prefeitura de Cajati",
+      "nome": "Prefeitura de Cajati",
+      "url": "https://www.cajati.sp.gov.br/",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:24+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Prefeitura de Cananéia",
+      "nome": "Prefeitura de Cananéia",
+      "url": "https://www.cananeia.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:08+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Eldorado",
+      "nome": "Prefeitura de Eldorado",
+      "url": "https://www.eldorado.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:15+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Iguape",
+      "nome": "Prefeitura de Iguape",
+      "url": "https://www.iguape.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:22:59+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Ilha Comprida",
+      "nome": "Prefeitura de Ilha Comprida",
+      "url": "https://www.ilhacomprida.sp.gov.br/",
+      "raw_status": "HTTP_ERROR",
+      "source_status": "unavailable",
+      "ultimo_sucesso": "2026-11-29T06:06:21+00:00",
+      "ultima_falha": "2026-11-29T19:23:23+00:00",
+      "erro": "HttpPolicyError: HTTP 403"
+    },
+    {
+      "id": "Prefeitura de Jacupiranga",
+      "nome": "Prefeitura de Jacupiranga",
+      "url": "https://www.jacupiranga.sp.gov.br/",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:09+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Prefeitura de Juquiá",
+      "nome": "Prefeitura de Juquiá",
+      "url": "https://www.juquia.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:38+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Miracatu",
+      "nome": "Prefeitura de Miracatu",
+      "url": "https://www.miracatu.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:17+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Pariquera-Açu",
+      "nome": "Prefeitura de Pariquera-Açu",
+      "url": "https://www.pariqueraacu.sp.gov.br/",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:23:26+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Prefeitura de Pedro de Toledo",
+      "nome": "Prefeitura de Pedro de Toledo",
+      "url": "https://www.pedrodetoledo.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:39+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Registro",
+      "nome": "Prefeitura de Registro",
+      "url": "https://www.registro.sp.gov.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:22:54+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Prefeitura de Sete Barras",
+      "nome": "Prefeitura de Sete Barras",
+      "url": "https://www.setebarras.sp.gov.br/",
+      "raw_status": "HTTP_ERROR",
+      "source_status": "unavailable",
+      "ultimo_sucesso": "2026-11-29T06:06:19+00:00",
+      "ultima_falha": "2026-11-29T19:23:20+00:00",
+      "erro": "HttpPolicyError: HTTP 403"
+    },
+    {
+      "id": "ProUni",
+      "nome": "ProUni",
+      "url": "https://acessounico.mec.gov.br/prouni",
+      "raw_status": "PARSE_ERROR",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "ValueError: HTML NÃO RECONHECIDO"
+    },
+    {
+      "id": "SISU",
+      "nome": "SISU",
+      "url": "https://acessounico.mec.gov.br/sisu",
+      "raw_status": "PARSE_ERROR",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:47+00:00",
+      "erro": "ValueError: HTML NÃO RECONHECIDO"
+    },
+    {
+      "id": "UNESP Campus Registro",
+      "nome": "UNESP Campus Registro",
+      "url": "https://www.registro.unesp.br/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T19:23:46+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20261.pdf",
+      "raw_status": "SEM NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T03:43:51+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20262.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:55+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20271.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:57+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20272.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:44:01+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0002_20261.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:53+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0002_20262.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:56+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0002_20271.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:58+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0002_20272.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:44:01+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0003_20261.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:53+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0003_20262.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:56+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0003_20271.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:59+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0003_20272.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:44:02+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0004_20261.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:54+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0004_20262.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:57+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0004_20271.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:44:00+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0004_20272.pdf",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:44:03+00:00",
+      "erro": "RuntimeError: fonte opcional ausente"
+    },
+    {
+      "id": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "url": "https://portal.unisepe.com.br/univr/",
+      "raw_status": "SEM_NOVIDADES",
+      "source_status": "no_news",
+      "ultimo_sucesso": "2026-11-29T17:19:06+00:00",
+      "ultima_falha": null,
+      "erro": ""
+    },
+    {
+      "id": "Unesp / Vunesp",
+      "nome": "Unesp / Vunesp",
+      "url": "https://www.vunesp.com.br/",
+      "raw_status": "BLOQUEADO_POR_ROBOTS",
+      "source_status": "blocked",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T19:22:48+00:00",
+      "erro": "RuntimeError: BLOQUEADO POR ROBOTS"
+    },
+    {
+      "id": "Unesp Campus Registro",
+      "nome": "Unesp Campus Registro",
+      "url": "https://registro.unesp.br/",
+      "raw_status": "ERRO",
+      "source_status": "error",
+      "ultimo_sucesso": null,
+      "ultima_falha": "2026-11-29T03:43:45+00:00",
+      "erro": "ConnectionError: HTTPSConnectionPool(host='registro.unesp.br', port=443): Max retries exceeded with url: /robots.txt (Caused by NameResolutionError(\"HTTPSConnection(host='registro.unesp.br', port=443): Failed to resolve 'registro.unesp.br' ([Errno -5"
+    }
+  ],
+  "total": 78
+}

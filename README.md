@@ -55,6 +55,8 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 - Inteligência regional do Vale do Ribeira: escopo por município, taxonomia educacional, deduplicação híbrida e agente regional.
 - Coleta autorizada de Instagram com checkpoint incremental, OCR/visão multimodal e perfis sociais.
 - Endpoints regionais, feeds RSS, calendário ICS e ferramentas MCP para eventos, oportunidades e instituições.
+- Data Quality Engine determinística, proveniência por informação, snapshots e API de transparência.
+- Data Transparency Center estático com dados reais publicáveis e limitações explícitas.
 
 ## Demonstração
 
@@ -64,11 +66,14 @@ Deploy no GitHub Pages:
 - Swagger estático: [https://rhenanteix.github.io/agente-busca-vestibular/api.html](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
 - OpenAPI: [https://rhenanteix.github.io/agente-busca-vestibular/openapi.json](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
 
-Capturas:
+Demonstração pública:
 
-![PRINT DO PAINEL]([PRINT_DO_PAINEL])
+- [Data Transparency Center](https://rhenanteix.github.io/agente-busca-vestibular/transparency/index.html)
+- [Swagger estático](https://rhenanteix.github.io/agente-busca-vestibular/api.html)
+- [OpenAPI](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
+- [Painel legado](https://rhenanteix.github.io/agente-busca-vestibular/)
 
-![GIF DE DEMONSTRAÇÃO]([GIF_DE_DEMONSTRAÇÃO])
+A demonstração usa snapshots estáticos reais dos artefatos publicáveis. A API FastAPI não está hospedada no GitHub Pages.
 
 ## Stack
 
@@ -310,17 +315,18 @@ DATABASE_URL=sqlite:///./ci.db .venv312/bin/alembic upgrade head
 rm -f ci.db
 ```
 
-A suíte atual cobre 152 testes, incluindo API, jobs, cache, revisão e migração.
+A suíte atual cobre os testes das Fases 1–6, incluindo API, jobs, cache, revisão, migração, qualidade, proveniência, snapshots e paginação regional. O número exato é exibido pelo `pytest`.
 
 ## Roadmap
 
 | Fase | Status |
 |---|---|
-| Fase 1 - estabilização e confiabilidade | Concluída. |
+| Fase 1 - estabilização e confiabilidade | Implementada. |
 | Fase 2 - PostgreSQL, API, jobs, cache e observabilidade | Implementada. |
-| Fase 3 - coleta nativa em PostgreSQL | Pendente. |
-| Fase 3 - LLM/RAG e recuperação assistida de fontes | Pendente. |
-| Fase 3 - painel público com busca avançada | Pendente. |
+| Fase 3 - IA/RAG e recuperação assistida | Implementada; validação real pendente. |
+| Fase 4 - open source, SDKs, CLI, MCP e datasets | Implementada. |
+| Fase 5 - inteligência educacional regional | Implementada; provedores reais pendentes. |
+| Fase 6 - credibilidade, qualidade e transparência | Implementada; PostgreSQL/pgvector real pendente. |
 
 ## Contribuição
 
@@ -332,9 +338,23 @@ A suíte atual cobre 152 testes, incluindo API, jobs, cache, revisão e migraç�
 
 Issues são bem-vindas para bugs, novas fontes e melhorias de documentação.
 
+## Citação acadêmica
+
+Consulte `CITATION.cff`. Exemplo:
+
+```bibtex
+@software{rota_education_api_2026,
+  author = {Rhenan Silverio Teixeira},
+  title = {Rota Education API},
+  year = {2026},
+  version = {2.4.0},
+  url = {https://github.com/rhenanteix/agente-busca-vestibular}
+}
+```
+
 ## Licença
 
-MIT. Consulte [LICENSE](LICENSE).
+MIT. Consulte [LICENSE](LICENSE). Dados externos seguem `DATA_LICENSE.md` e `DATA_SOURCES.md`.
 
 ## Contato
 

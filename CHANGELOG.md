@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.4.0 - Fase 6
+
+- Data Quality Engine determinística com estados de verificação, ciclo de vida, publicação, frescor e fonte.
+- Proveniência por informação, evidências por evento, histórico e validação de conflitos.
+- Indicadores reais com denominadores, limitações e `null` quando não há dados suficientes.
+- Snapshots de qualidade, migração `0005_phase6` e histórico persistido.
+- API de transparência e Data Transparency Center estático.
+- Correção de paginação regional antes da limitação e tratamento de `SEM_NOVIDADES` como saudável.
+- CI com PostgreSQL/pgvector, migração real e workflow manual de release.
+- Governança, licenciamento de dados, fontes, qualidade, citação e segurança atualizados.
+- Autoria e contato verificáveis no README, `CITATION.cff`, `MAINTAINERS.md` e `SECURITY.md`.
+
 ## 2.3.0 - Fase 5
 
 - Escopo regional do Vale do Ribeira com 23 municípios e classificação de relevância.

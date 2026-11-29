@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session
 
 from .models import (
@@ -130,6 +131,37 @@ class EventoRepository(Repository):
     }
     default_sort = "inicio"
 
+    def list_upcoming(
+        self,
+        *,
+        days: int = 30,
+        page: int = 1,
+        page_size: int = 20,
+        **filters: Any,
+    ) -> Page:
+        page = max(1, int(page))
+        page_size = max(1, min(int(page_size), 200))
+        today = date.today()
+        limit = date.fromordinal(today.toordinal() + days)
+        stmt = select(self.model).where(
+            self.model.regional_scope == "regional",
+            self.model.inicio.is_not(None),
+            self.model.inicio >= today.isoformat(),
+            or_(self.model.fim.is_(None), self.model.fim <= limit.isoformat()),
+        )
+        stmt = self._apply_filters(stmt, filters)
+        total = int(self.session.scalar(select(func.count()).select_from(stmt.subquery())) or 0)
+        stmt = stmt.order_by(self.model.inicio.asc(), self.model.titulo.asc())
+        stmt = stmt.offset((page - 1) * page_size).limit(page_size)
+        rows = self.session.scalars(stmt).all()
+        return Page(
+            data=[self.to_dict(row) for row in rows],
+            page=page,
+            page_size=page_size,
+            total=total,
+            total_pages=(total + page_size - 1) // page_size,
+        )
+
 
 class DocumentoRepository(Repository):
     model = Documento
@@ -180,14 +212,26 @@ class OportunidadeRepository(Repository):
     default_sort = "inscricoes_fim"
 
     def list_open(self, page: int = 1, page_size: int = 20, **filters: Any) -> Page:
-        from datetime import date
-
+        page = max(1, int(page))
+        page_size = max(1, min(int(page_size), 200))
         today = date.today().isoformat()
-        result = self.list(page=1, page_size=200, **filters)
-        rows = [row for row in result.data if (row.get("inscricoes_fim") or "") >= today]
-        total = len(rows)
-        start = (max(1, page) - 1) * page_size
-        return Page(rows[start : start + page_size], max(1, page), page_size, total, (total + page_size - 1) // page_size)
+        stmt = select(self.model).where(
+            self.model.inscricoes_fim.is_not(None),
+            self.model.inscricoes_fim >= today,
+            self.model.situacao.in_(("publicado", "ativo", "aberto")),
+        )
+        stmt = self._apply_filters(stmt, filters)
+        total = int(self.session.scalar(select(func.count()).select_from(stmt.subquery())) or 0)
+        stmt = stmt.order_by(self.model.inscricoes_fim.asc(), self.model.titulo.asc())
+        stmt = stmt.offset((page - 1) * page_size).limit(page_size)
+        rows = self.session.scalars(stmt).all()
+        return Page(
+            data=[self.to_dict(row) for row in rows],
+            page=page,
+            page_size=page_size,
+            total=total,
+            total_pages=(total + page_size - 1) // page_size,
+        )
 
 
 class ProgramaRepository(Repository):
