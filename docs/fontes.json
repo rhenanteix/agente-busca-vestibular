@@ -1,15 +1,15 @@
 {
-  "atualizado_em": "2026-11-29T03:45:31+00:00",
+  "atualizado_em": "2026-11-29T05:23:25+00:00",
   "fontes": [
     {
       "url": "https://acessounico.mec.gov.br/fies",
       "nome": "FIES",
       "status": "HTML NÃO RECONHECIDO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:39+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:34+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ValueError: HTML NÃO RECONHECIDO",
-      "atualizado_em": "2026-11-29T03:43:39+00:00",
+      "atualizado_em": "2026-11-29T05:21:34+00:00",
       "falha_maxima": 3
     },
     {
@@ -17,10 +17,10 @@
       "nome": "IFSP",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:40+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:35+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:43:40+00:00",
+      "atualizado_em": "2026-11-29T05:21:35+00:00",
       "falha_maxima": 3
     },
     {
@@ -28,10 +28,10 @@
       "nome": "IFSP Campus Registro",
       "status": "HTML NÃO RECONHECIDO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:42+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:37+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ValueError: HTML NÃO RECONHECIDO",
-      "atualizado_em": "2026-11-29T03:43:42+00:00",
+      "atualizado_em": "2026-11-29T05:21:37+00:00",
       "falha_maxima": 3
     },
     {
@@ -39,10 +39,10 @@
       "nome": "INEP - ENEM",
       "status": "TIMEOUT",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:01+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:20:56+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)",
-      "atualizado_em": "2026-11-29T03:43:01+00:00",
+      "atualizado_em": "2026-11-29T05:20:56+00:00",
       "falha_maxima": 3
     },
     {
@@ -50,10 +50,10 @@
       "nome": "INEP - Encceja",
       "status": "TIMEOUT",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:12+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:08+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)",
-      "atualizado_em": "2026-11-29T03:43:12+00:00",
+      "atualizado_em": "2026-11-29T05:21:08+00:00",
       "falha_maxima": 3
     },
     {
@@ -61,10 +61,10 @@
       "nome": "INEP - Notícias",
       "status": "TIMEOUT",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:23+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:19+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)",
-      "atualizado_em": "2026-11-29T03:43:23+00:00",
+      "atualizado_em": "2026-11-29T05:21:19+00:00",
       "falha_maxima": 3
     },
     {
@@ -72,10 +72,10 @@
       "nome": "MEC - Notícias",
       "status": "TIMEOUT",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:34+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:30+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)",
-      "atualizado_em": "2026-11-29T03:43:34+00:00",
+      "atualizado_em": "2026-11-29T05:21:30+00:00",
       "falha_maxima": 3
     },
     {
@@ -83,10 +83,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:20+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:13+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:20+00:00",
+      "atualizado_em": "2026-11-29T05:23:13+00:00",
       "falha_maxima": 3
     },
     {
@@ -94,10 +94,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:26+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:19+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:26+00:00",
+      "atualizado_em": "2026-11-29T05:23:19+00:00",
       "falha_maxima": 3
     },
     {
@@ -105,10 +105,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:57+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:50+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:57+00:00",
+      "atualizado_em": "2026-11-29T05:22:50+00:00",
       "falha_maxima": 3
     },
     {
@@ -116,10 +116,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:58+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:51+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:58+00:00",
+      "atualizado_em": "2026-11-29T05:22:51+00:00",
       "falha_maxima": 3
     },
     {
@@ -127,10 +127,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:59+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:52+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:59+00:00",
+      "atualizado_em": "2026-11-29T05:22:52+00:00",
       "falha_maxima": 3
     },
     {
@@ -138,10 +138,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:00+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:53+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:00+00:00",
+      "atualizado_em": "2026-11-29T05:22:53+00:00",
       "falha_maxima": 3
     },
     {
@@ -149,10 +149,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:01+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:54+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:01+00:00",
+      "atualizado_em": "2026-11-29T05:22:54+00:00",
       "falha_maxima": 3
     },
     {
@@ -160,10 +160,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:02+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:55+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:02+00:00",
+      "atualizado_em": "2026-11-29T05:22:55+00:00",
       "falha_maxima": 3
     },
     {
@@ -171,10 +171,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:30+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:23+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:30+00:00",
+      "atualizado_em": "2026-11-29T05:23:23+00:00",
       "falha_maxima": 3
     },
     {
@@ -182,10 +182,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:28+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:21+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:28+00:00",
+      "atualizado_em": "2026-11-29T05:23:21+00:00",
       "falha_maxima": 3
     },
     {
@@ -193,10 +193,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:25+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:18+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:25+00:00",
+      "atualizado_em": "2026-11-29T05:23:18+00:00",
       "falha_maxima": 3
     },
     {
@@ -204,10 +204,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:21+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:14+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:21+00:00",
+      "atualizado_em": "2026-11-29T05:23:14+00:00",
       "falha_maxima": 3
     },
     {
@@ -215,10 +215,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:03+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:56+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:03+00:00",
+      "atualizado_em": "2026-11-29T05:22:56+00:00",
       "falha_maxima": 3
     },
     {
@@ -226,10 +226,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:04+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:57+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:04+00:00",
+      "atualizado_em": "2026-11-29T05:22:57+00:00",
       "falha_maxima": 3
     },
     {
@@ -237,10 +237,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:05+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:58+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:05+00:00",
+      "atualizado_em": "2026-11-29T05:22:58+00:00",
       "falha_maxima": 3
     },
     {
@@ -248,10 +248,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:06+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:59+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:06+00:00",
+      "atualizado_em": "2026-11-29T05:22:59+00:00",
       "falha_maxima": 3
     },
     {
@@ -259,10 +259,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:07+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:00+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:07+00:00",
+      "atualizado_em": "2026-11-29T05:23:00+00:00",
       "falha_maxima": 3
     },
     {
@@ -270,10 +270,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:08+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:01+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:08+00:00",
+      "atualizado_em": "2026-11-29T05:23:01+00:00",
       "falha_maxima": 3
     },
     {
@@ -281,10 +281,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:09+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:02+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:09+00:00",
+      "atualizado_em": "2026-11-29T05:23:02+00:00",
       "falha_maxima": 3
     },
     {
@@ -292,10 +292,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:10+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:03+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:10+00:00",
+      "atualizado_em": "2026-11-29T05:23:03+00:00",
       "falha_maxima": 3
     },
     {
@@ -303,10 +303,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:11+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:04+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:11+00:00",
+      "atualizado_em": "2026-11-29T05:23:04+00:00",
       "falha_maxima": 3
     },
     {
@@ -314,10 +314,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:12+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:05+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:12+00:00",
+      "atualizado_em": "2026-11-29T05:23:05+00:00",
       "falha_maxima": 3
     },
     {
@@ -325,10 +325,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:13+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:06+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:13+00:00",
+      "atualizado_em": "2026-11-29T05:23:06+00:00",
       "falha_maxima": 3
     },
     {
@@ -336,10 +336,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:14+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:07+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:14+00:00",
+      "atualizado_em": "2026-11-29T05:23:07+00:00",
       "falha_maxima": 3
     },
     {
@@ -347,10 +347,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:15+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:08+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:15+00:00",
+      "atualizado_em": "2026-11-29T05:23:08+00:00",
       "falha_maxima": 3
     },
     {
@@ -358,10 +358,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:16+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:09+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:16+00:00",
+      "atualizado_em": "2026-11-29T05:23:09+00:00",
       "falha_maxima": 3
     },
     {
@@ -369,10 +369,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:17+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:10+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:17+00:00",
+      "atualizado_em": "2026-11-29T05:23:10+00:00",
       "falha_maxima": 3
     },
     {
@@ -380,10 +380,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:18+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:11+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:18+00:00",
+      "atualizado_em": "2026-11-29T05:23:11+00:00",
       "falha_maxima": 3
     },
     {
@@ -391,10 +391,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:29+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:22+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:29+00:00",
+      "atualizado_em": "2026-11-29T05:23:22+00:00",
       "falha_maxima": 3
     },
     {
@@ -402,10 +402,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:19+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:12+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:19+00:00",
+      "atualizado_em": "2026-11-29T05:23:12+00:00",
       "falha_maxima": 3
     },
     {
@@ -413,10 +413,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:23+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:16+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:23+00:00",
+      "atualizado_em": "2026-11-29T05:23:16+00:00",
       "falha_maxima": 3
     },
     {
@@ -424,10 +424,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:22+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:15+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:22+00:00",
+      "atualizado_em": "2026-11-29T05:23:15+00:00",
       "falha_maxima": 3
     },
     {
@@ -435,10 +435,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:24+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:17+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:24+00:00",
+      "atualizado_em": "2026-11-29T05:23:17+00:00",
       "falha_maxima": 3
     },
     {
@@ -446,10 +446,10 @@
       "nome": "Notícias (Google News)",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:45:27+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:23:20+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:45:27+00:00",
+      "atualizado_em": "2026-11-29T05:23:20+00:00",
       "falha_maxima": 3
     },
     {
@@ -457,10 +457,10 @@
       "nome": "Portal Único (Sisu/ProUni/Fies)",
       "status": "HTML NÃO RECONHECIDO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:35+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:31+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ValueError: HTML NÃO RECONHECIDO",
-      "atualizado_em": "2026-11-29T03:43:35+00:00",
+      "atualizado_em": "2026-11-29T05:21:31+00:00",
       "falha_maxima": 3
     },
     {
@@ -468,43 +468,43 @@
       "nome": "Prefeitura de Cajati",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:41+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:36+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:41+00:00",
+      "atualizado_em": "2026-11-29T05:22:36+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.cananeia.sp.gov.br/",
       "nome": "Prefeitura de Cananéia",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:24+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:20+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:24+00:00",
+      "atualizado_em": "2026-11-29T05:22:20+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.eldorado.sp.gov.br/",
       "nome": "Prefeitura de Eldorado",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:32+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:28+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:32+00:00",
+      "atualizado_em": "2026-11-29T05:22:28+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.iguape.sp.gov.br/",
       "nome": "Prefeitura de Iguape",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:14+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:11+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:14+00:00",
+      "atualizado_em": "2026-11-29T05:22:11+00:00",
       "falha_maxima": 3
     },
     {
@@ -512,10 +512,10 @@
       "nome": "Prefeitura de Ilha Comprida",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:38+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:35+00:00",
+      "falhas_consecutivas": 5,
       "erro": "HTTPError: 403 Client Error: Forbidden for url: https://www.ilhacomprida.sp.gov.br/",
-      "atualizado_em": "2026-11-29T03:44:38+00:00",
+      "atualizado_em": "2026-11-29T05:22:35+00:00",
       "falha_maxima": 3
     },
     {
@@ -523,32 +523,32 @@
       "nome": "Prefeitura de Jacupiranga",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:25+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:22+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:25+00:00",
+      "atualizado_em": "2026-11-29T05:22:22+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.juquia.sp.gov.br/",
       "nome": "Prefeitura de Juquiá",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:53+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:47+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:53+00:00",
+      "atualizado_em": "2026-11-29T05:22:47+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.miracatu.sp.gov.br/",
       "nome": "Prefeitura de Miracatu",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:35+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:31+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:35+00:00",
+      "atualizado_em": "2026-11-29T05:22:31+00:00",
       "falha_maxima": 3
     },
     {
@@ -556,32 +556,32 @@
       "nome": "Prefeitura de Pariquera-Açu",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:43+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:38+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:44:43+00:00",
+      "atualizado_em": "2026-11-29T05:22:38+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.pedrodetoledo.sp.gov.br/",
       "nome": "Prefeitura de Pedro de Toledo",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:56+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:49+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:56+00:00",
+      "atualizado_em": "2026-11-29T05:22:49+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://www.registro.sp.gov.br/",
       "nome": "Prefeitura de Registro",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:44:10+00:00",
+      "ultimo_sucesso": "2026-11-29T05:22:07+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:44:10+00:00",
+      "atualizado_em": "2026-11-29T05:22:07+00:00",
       "falha_maxima": 3
     },
     {
@@ -589,10 +589,10 @@
       "nome": "Prefeitura de Sete Barras",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:37+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:33+00:00",
+      "falhas_consecutivas": 5,
       "erro": "HTTPError: 403 Client Error: Forbidden for url: https://www.setebarras.sp.gov.br/",
-      "atualizado_em": "2026-11-29T03:44:37+00:00",
+      "atualizado_em": "2026-11-29T05:22:33+00:00",
       "falha_maxima": 3
     },
     {
@@ -600,10 +600,10 @@
       "nome": "ProUni",
       "status": "HTML NÃO RECONHECIDO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:38+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:33+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ValueError: HTML NÃO RECONHECIDO",
-      "atualizado_em": "2026-11-29T03:43:38+00:00",
+      "atualizado_em": "2026-11-29T05:21:33+00:00",
       "falha_maxima": 3
     },
     {
@@ -611,21 +611,21 @@
       "nome": "SISU",
       "status": "HTML NÃO RECONHECIDO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:36+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:32+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ValueError: HTML NÃO RECONHECIDO",
-      "atualizado_em": "2026-11-29T03:43:36+00:00",
+      "atualizado_em": "2026-11-29T05:21:32+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20261.pdf",
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:43:51+00:00",
+      "ultimo_sucesso": "2026-11-29T05:21:48+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:43:51+00:00",
+      "atualizado_em": "2026-11-29T05:21:48+00:00",
       "falha_maxima": 3
     },
     {
@@ -633,10 +633,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:55+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:52+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:55+00:00",
+      "atualizado_em": "2026-11-29T05:21:52+00:00",
       "falha_maxima": 3
     },
     {
@@ -644,10 +644,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:57+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:56+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:57+00:00",
+      "atualizado_em": "2026-11-29T05:21:56+00:00",
       "falha_maxima": 3
     },
     {
@@ -655,10 +655,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:01+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:00+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:44:01+00:00",
+      "atualizado_em": "2026-11-29T05:22:00+00:00",
       "falha_maxima": 3
     },
     {
@@ -666,10 +666,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:53+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:49+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:53+00:00",
+      "atualizado_em": "2026-11-29T05:21:49+00:00",
       "falha_maxima": 3
     },
     {
@@ -677,10 +677,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:56+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:53+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:56+00:00",
+      "atualizado_em": "2026-11-29T05:21:53+00:00",
       "falha_maxima": 3
     },
     {
@@ -688,10 +688,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:58+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:57+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:58+00:00",
+      "atualizado_em": "2026-11-29T05:21:57+00:00",
       "falha_maxima": 3
     },
     {
@@ -699,10 +699,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:01+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:01+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:44:01+00:00",
+      "atualizado_em": "2026-11-29T05:22:01+00:00",
       "falha_maxima": 3
     },
     {
@@ -710,10 +710,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:53+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:51+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:53+00:00",
+      "atualizado_em": "2026-11-29T05:21:51+00:00",
       "falha_maxima": 3
     },
     {
@@ -721,10 +721,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:56+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:54+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:56+00:00",
+      "atualizado_em": "2026-11-29T05:21:54+00:00",
       "falha_maxima": 3
     },
     {
@@ -732,10 +732,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:59+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:58+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:59+00:00",
+      "atualizado_em": "2026-11-29T05:21:58+00:00",
       "falha_maxima": 3
     },
     {
@@ -743,10 +743,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:02+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:02+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:44:02+00:00",
+      "atualizado_em": "2026-11-29T05:22:02+00:00",
       "falha_maxima": 3
     },
     {
@@ -754,10 +754,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:54+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:51+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:54+00:00",
+      "atualizado_em": "2026-11-29T05:21:51+00:00",
       "falha_maxima": 3
     },
     {
@@ -765,10 +765,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:57+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:55+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:43:57+00:00",
+      "atualizado_em": "2026-11-29T05:21:55+00:00",
       "falha_maxima": 3
     },
     {
@@ -776,10 +776,10 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:00+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:59+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:44:00+00:00",
+      "atualizado_em": "2026-11-29T05:21:59+00:00",
       "falha_maxima": 3
     },
     {
@@ -787,21 +787,21 @@
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:44:03+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:22:03+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: fonte opcional ausente",
-      "atualizado_em": "2026-11-29T03:44:03+00:00",
+      "atualizado_em": "2026-11-29T05:22:03+00:00",
       "falha_maxima": 3
     },
     {
       "url": "https://portal.unisepe.com.br/univr/",
       "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
       "status": "SEM NOVIDADES",
-      "ultimo_sucesso": "2026-11-29T03:43:49+00:00",
+      "ultimo_sucesso": "2026-11-29T05:21:45+00:00",
       "ultima_falha": null,
       "falhas_consecutivas": 0,
       "erro": "",
-      "atualizado_em": "2026-11-29T03:43:49+00:00",
+      "atualizado_em": "2026-11-29T05:21:45+00:00",
       "falha_maxima": 3
     },
     {
@@ -809,10 +809,10 @@
       "nome": "Unesp / Vunesp",
       "status": "BLOQUEADO POR ROBOTS",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:43+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:39+00:00",
+      "falhas_consecutivas": 5,
       "erro": "RuntimeError: BLOQUEADO POR ROBOTS",
-      "atualizado_em": "2026-11-29T03:43:43+00:00",
+      "atualizado_em": "2026-11-29T05:21:39+00:00",
       "falha_maxima": 3
     },
     {
@@ -820,10 +820,10 @@
       "nome": "Unesp Campus Registro",
       "status": "ERRO",
       "ultimo_sucesso": null,
-      "ultima_falha": "2026-11-29T03:43:45+00:00",
-      "falhas_consecutivas": 4,
+      "ultima_falha": "2026-11-29T05:21:40+00:00",
+      "falhas_consecutivas": 5,
       "erro": "ConnectionError: HTTPSConnectionPool(host='registro.unesp.br', port=443): Max retries exceeded with url: /robots.txt (Caused by NameResolutionError(\"HTTPSConnection(host='registro.unesp.br', port=443): Failed to resolve 'registro.unesp.br' ([Errno -5",
-      "atualizado_em": "2026-11-29T03:43:45+00:00",
+      "atualizado_em": "2026-11-29T05:21:40+00:00",
       "falha_maxima": 3
     }
   ]
