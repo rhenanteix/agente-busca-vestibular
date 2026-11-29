@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rota_test
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/rota_test
     services:
       postgres:
         image: pgvector/pgvector:pg16
