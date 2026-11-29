@@ -338,7 +338,7 @@ MIT. Consulte [LICENSE](LICENSE).
 
 ## Contato
 
-- Autor: [NOME DO AUTOR]
-- GitHub: [GITHUB DO AUTOR]
-- LinkedIn: [LINKEDIN DO AUTOR]
-- E-mail: [E-MAIL DE CONTATO]
+- Autor: Rhenan Silverio Teixeira
+- GitHub: [rhenanteix](https://github.com/rhenanteix)
+- LinkedIn: [Rhenan Silverio Teixeira](https://www.linkedin.com/in/rhenan-silverio-b52322a8/)
+- E-mail: rhenancontato@gmail.com
