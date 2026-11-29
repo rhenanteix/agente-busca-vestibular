@@ -1,11 +1,15 @@
 import json
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 from crawler.webhook import (
-    payload_estruturado, payload_alterado, enviar_webhook,
-    enviar_webhook_snapshot, enviar_webhook_lista_antiga,
-    WEBHOOK_TIMEOUT, WEBHOOK_MAX_RETRIES,
+    WEBHOOK_MAX_RETRIES,
+    WEBHOOK_TIMEOUT,
+    enviar_webhook,
+    enviar_webhook_lista_antiga,
+    enviar_webhook_snapshot,
+    payload_alterado,
+    payload_estruturado,
 )
 
 
@@ -45,7 +49,7 @@ class TestPayloadAlterado(unittest.TestCase):
 
 class TestEnviarWebhook(unittest.TestCase):
     URL = "https://exemplo.com/webhook"
-    TOKEN = "secreto"
+    TOKEN = "secreto"  # noqa: S105
     PAYLOAD = {"version": 1, "evento": "snapshot", "items": [{"id": "1"}]}
 
     @patch("crawler.webhook.requests.post")

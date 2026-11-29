@@ -1,20 +1,26 @@
-import unittest
-from unittest.mock import Mock, patch, MagicMock
-import json
 import tempfile
+import unittest
 from pathlib import Path
 
-from crawler.campus_sources import (
-    UnespRegistroSource, FatecRegistroSource,
-    UnivrSource, IfspRegistroSource, get_source
-)
 from crawler.campus_database import (
-    inicializar_campus_db, salvar_cursos, salvar_editais,
-    salvar_calendarios, salvar_eventos_campus, salvar_bolsas,
-    salvar_vestibular, carregar_tudo_campus
+    carregar_tudo_campus,
+    inicializar_campus_db,
+    salvar_cursos,
+    salvar_editais,
+    salvar_vestibular,
 )
-from crawler.campus_models import Curso, Edital, CalendarioAcademico, EventoCampus, BolsaAuxilio, Vestibular
-
+from crawler.campus_models import (
+    Curso,
+    Edital,
+    Vestibular,
+)
+from crawler.campus_sources import (
+    FatecRegistroSource,
+    IfspRegistroSource,
+    UnespRegistroSource,
+    UnivrSource,
+    get_source,
+)
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

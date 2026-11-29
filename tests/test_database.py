@@ -1,4 +1,3 @@
-import datetime as dt
 import unittest
 
 from crawler.database import conectar, salvar
@@ -66,7 +65,7 @@ class TestSalvarCriacao(unittest.TestCase):
 
     def test_primeira_ultima_verificacao_preenchidas(self):
         con = conectar(":memory:")
-        n = salvar(con, [novo_evento()], agora())
+        salvar(con, [novo_evento()], agora())
         eid = ultimo_id(con)
         row = con.execute("SELECT primeira_verificacao,ultima_verificacao,primeira_vez,ultima_vez FROM eventos WHERE id=?", (eid,)).fetchone()
         self.assertEqual(row, (agora(), agora(), agora(), agora()))

@@ -90,7 +90,7 @@ def review(
     with con:
         cols = [k for k in after if k != "id"]
         con.execute(
-            "UPDATE eventos SET " + ",".join(k + "=?" for k in cols) + " WHERE id=?",
+            "UPDATE eventos SET " + ",".join(k + "=?" for k in cols) + " WHERE id=?",  # noqa: S608
             [after[k] for k in cols] + [event_id],
         )
         audit(con, event_id, action, before, after, stamp, autor)
@@ -117,7 +117,7 @@ def main():
             if not args.id:
                 raise ValueError("Informe o id do evento para o histórico")
             result = [
-                dict(zip(("id", "acao", "antes", "depois", "criado_em", "autor"), r))
+                dict(zip(("id", "acao", "antes", "depois", "criado_em", "autor"), r, strict=False))
                 for r in con.execute(
                     "SELECT id,acao,antes,depois,criado_em,autor FROM historico "
                     "WHERE evento_id=? ORDER BY id",

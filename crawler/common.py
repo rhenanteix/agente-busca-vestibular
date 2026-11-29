@@ -1,20 +1,9 @@
-import argparse
-import csv
 import datetime as dt
-import hashlib
-import io
 import json
 import os
 import re
-import sqlite3
-import time
 import unicodedata
-import urllib.robotparser
 from pathlib import Path
-from urllib.parse import quote_plus, unquote, urljoin, urlparse
-
-import requests
-from bs4 import BeautifulSoup
 
 BASE = Path(__file__).resolve().parent.parent
 SAIDA = BASE / "docs"

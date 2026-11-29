@@ -6,8 +6,8 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .common import BASE, csv_seguro
 from .campus_database import carregar_tudo_campus
+from .common import BASE, csv_seguro
 
 REVIEW_DIR = BASE / "revisao_campus"
 TIPOS = ("cursos", "editais", "calendarios", "eventos", "bolsas", "vestibular")
@@ -75,7 +75,7 @@ def aplicar_revisao(con: sqlite3.Connection, csv_path: Path):
             if not tabela:
                 continue
             con.execute(
-                f"UPDATE {tabela} SET atualizado_em=?, observacao=? WHERE id=?",
+                f"UPDATE {tabela} SET atualizado_em=?, observacao=? WHERE id=?",  # noqa: S608
                 (agora, row.get("observacao", ""), row["id"]),
             )
             atualizados += 1

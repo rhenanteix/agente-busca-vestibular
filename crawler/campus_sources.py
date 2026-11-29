@@ -1,19 +1,44 @@
+import datetime as dt
 import time
-import re
-import json
-import requests
 from abc import ABC, abstractmethod
-from typing import Dict, List, Optional, Any
-from urllib.parse import urljoin, urlparse
-from bs4 import BeautifulSoup
+from typing import Any
+from urllib.parse import urljoin
 
-from .common import *
-from .sources import baixar, pode_acessar, HttpPolicyError
-from .campus_models import CampusData, Curso, Edital, CalendarioAcademico, EventoCampus, BolsaAuxilio, Vestibular
+import requests
+
+from .campus_extraction import (
+    parse_fatec_bolsas,
+    parse_fatec_calendarios,
+    parse_fatec_cursos,
+    parse_fatec_editais,
+    parse_fatec_eventos,
+    parse_fatec_vestibular,
+    parse_ifsp_bolsas,
+    parse_ifsp_calendario,
+    parse_ifsp_cursos,
+    parse_ifsp_editais_portarias,
+    parse_ifsp_rss,
+    parse_ifsp_vestibular,
+    parse_unesp_calendarios,
+    parse_unesp_cursos,
+    parse_unesp_editais,
+    parse_unesp_eventos,
+    parse_unesp_vestibular,
+    parse_univr_bolsas,
+    parse_univr_calendarios,
+    parse_univr_editais,
+    parse_univr_estagios,
+    parse_univr_vestibular,
+)
+from .campus_models import (
+    CampusData,
+)
+from .common import DEFAULT_TIMEOUT, DELAY, MAX_PDF_MB, UA
+from .sources import baixar, pode_acessar
 
 
 class CampusSource(ABC):
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         self.config = config
         self.nome = config.get("nome", "Campus")
         self.base_url = config.get("url", "")
@@ -52,11 +77,11 @@ class UnespRegistroSource(CampusSource):
         "eventos": "#!/eventos",
     }
 
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         super().__init__(config)
         self.rendered_cache = {}
 
-    def _xajax_call(self, fragment: str) -> Optional[str]:
+    def _xajax_call(self, fragment: str) -> str | None:
         try:
             if not self._pode_acessar(self.base_url):
                 raise RuntimeError("BLOQUEADO POR ROBOTS")
@@ -83,7 +108,7 @@ class UnespRegistroSource(CampusSource):
             return None
         return None
 
-    def _get_rendered_html(self, page_key: str) -> Optional[str]:
+    def _get_rendered_html(self, page_key: str) -> str | None:
         if page_key in self.rendered_cache:
             return self.rendered_cache[page_key]
 
@@ -141,25 +166,25 @@ class FatecRegistroSource(CampusSource):
         "noticias": 7,
     }
 
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         super().__init__(config)
 
-    def _wp_get(self, endpoint: str, params: Optional[Dict] = None) -> Optional[Dict]:
+    def _wp_get(self, endpoint: str, params: dict | None = None) -> dict | None:
         try:
             r = self._baixar(self.WP_API_BASE + endpoint)
             if r.status_code == 200:
                 return r.json()
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Falha ao consultar fonte campus: {type(exc).__name__}")
         return None
 
-    def _wp_get_page(self, page_id: int) -> Optional[Dict]:
+    def _wp_get_page(self, page_id: int) -> dict | None:
         return self._wp_get(f"pages/{page_id}")
 
-    def _wp_search_pages(self, search: str) -> Optional[List]:
+    def _wp_search_pages(self, search: str) -> list | None:
         return self._wp_get("pages", {"search": search, "per_page": 20})
 
-    def _wp_get_posts(self, categories: List[int], per_page: int = 50) -> Optional[List]:
+    def _wp_get_posts(self, categories: list[int], per_page: int = 50) -> list | None:
         cats = ",".join(str(c) for c in categories)
         return self._wp_get("posts", {"categories": cats, "per_page": per_page, "orderby": "date", "order": "desc"})
 
@@ -210,22 +235,22 @@ class UnivrSource(CampusSource):
 
     DOMINIOS_EXTRAS = ["portal.unisepe.com.br", "unisepe.com.br"]
 
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         super().__init__(config)
 
-    def _wp_get(self, endpoint: str, params: Optional[Dict] = None) -> Optional[Any]:
+    def _wp_get(self, endpoint: str, params: dict | None = None) -> Any | None:
         try:
             r = self._baixar(self.WP_API_BASE + endpoint)
             if r.status_code == 200:
                 return r.json()
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Falha ao consultar fonte campus: {type(exc).__name__}")
         return None
 
-    def _wp_get_page(self, page_id: int) -> Optional[Dict]:
+    def _wp_get_page(self, page_id: int) -> dict | None:
         return self._wp_get(f"pages/{page_id}")
 
-    def _wp_search_pages(self, search: str) -> Optional[List]:
+    def _wp_search_pages(self, search: str) -> list | None:
         return self._wp_get("pages", {"search": search, "per_page": 20})
 
     def coletar(self) -> CampusData:
@@ -267,26 +292,26 @@ class IfspRegistroSource(CampusSource):
 
     CATEGORIAS_RELEVANTES = {"Comunicados", "Avisos", "Portarias", "Publicações", "Destacado"}
 
-    def __init__(self, config: Dict[str, Any]):
+    def __init__(self, config: dict[str, Any]):
         super().__init__(config)
 
-    def _get_page_html(self, path: str) -> Optional[str]:
+    def _get_page_html(self, path: str) -> str | None:
         url = urljoin(self.base_url, path)
         try:
             r = self._baixar(url)
             if r.status_code == 200:
                 return r.text
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Falha ao consultar fonte campus: {type(exc).__name__}")
         return None
 
-    def _get_rss(self) -> Optional[str]:
+    def _get_rss(self) -> str | None:
         try:
             r = self._baixar(self.RSS_URL)
             if r.status_code == 200:
                 return r.text
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Falha ao consultar fonte campus: {type(exc).__name__}")
         return None
 
     def coletar(self) -> CampusData:
@@ -322,7 +347,7 @@ class IfspRegistroSource(CampusSource):
         return data
 
 
-def get_source(config: Dict[str, Any]) -> CampusSource:
+def get_source(config: dict[str, Any]) -> CampusSource:
     nome = config.get("nome", "").lower()
     if "unesp" in nome:
         return UnespRegistroSource(config)
@@ -335,7 +360,7 @@ def get_source(config: Dict[str, Any]) -> CampusSource:
     raise ValueError(f"Fonte desconhecida: {config.get('nome')}")
 
 
-def get_source_for_config(config: Dict[str, Any]) -> Optional[CampusSource]:
+def get_source_for_config(config: dict[str, Any]) -> CampusSource | None:
     if not config.get("campus"):
         return None
     return get_source(config)

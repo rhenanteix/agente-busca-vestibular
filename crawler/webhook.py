@@ -6,7 +6,6 @@ import json
 import os
 import time
 from datetime import datetime, timezone
-from typing import Optional
 from urllib.parse import urlparse
 
 import requests
@@ -92,8 +91,8 @@ def _registrar(con, key, url, payload, status, tentativas, erro, agora):
             ),
         )
         con.commit()
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"Falha ao registrar entrega de webhook: {type(exc).__name__}")
 
 
 def _espera(resp, tentativa):

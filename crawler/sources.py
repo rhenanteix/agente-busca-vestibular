@@ -7,10 +7,9 @@ from __future__ import annotations
 
 import ipaddress
 import socket
-import urllib.robotparser
 import time
+import urllib.robotparser
 from collections import defaultdict
-from typing import Optional
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -54,7 +53,7 @@ def _ips_publicos(host: str, port: int) -> list[ipaddress._BaseAddress]:
     return ips
 
 
-def validar_destino(url: str, fonte: Optional[dict] = None) -> None:
+def validar_destino(url: str, fonte: dict | None = None) -> None:
     fonte = fonte or {}
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https") or not parsed.hostname:
@@ -111,10 +110,10 @@ def baixar(
     verify: bool = True,
     tentativas: int = 3,
     user_agent: str = UA,
-    fonte: Optional[dict] = None,
-    max_bytes: Optional[int] = None,
+    fonte: dict | None = None,
+    max_bytes: int | None = None,
     timeout: int = DEFAULT_TIMEOUT,
-    allowed_content_types: Optional[tuple[str, ...]] = None,
+    allowed_content_types: tuple[str, ...] | None = None,
 ) -> requests.Response:
     """Baixa uma URL com streaming, limite, redirects validados e retry.
 
@@ -123,7 +122,7 @@ def baixar(
     """
     fonte = fonte or {}
     atual = url
-    ultimo: Optional[Exception] = None
+    ultimo: Exception | None = None
     limite = max_bytes if max_bytes is not None else MAX_PDF_MB * 1_000_000
     for tentativa in range(1, tentativas + 1):
         try:
@@ -176,7 +175,7 @@ def baixar(
     raise HttpPolicyError("Falha HTTP sem detalhe")
 
 
-def pode_acessar(url: str, fonte: Optional[dict] = None) -> bool:
+def pode_acessar(url: str, fonte: dict | None = None) -> bool:
     fonte = fonte or {}
     agent = fonte.get("user_agent", UA)
     parsed = urlparse(url)

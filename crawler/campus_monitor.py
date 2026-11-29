@@ -4,9 +4,9 @@ from __future__ import annotations
 import datetime as dt
 import sqlite3
 
-from .common import DB_PATH
 from .campus_database import inicializar_campus_db
-from .monitor import error_status, finish, source, start
+from .common import DB_PATH
+from .monitor import finish, source, start
 from .reliability import now
 
 TABELAS = (
@@ -33,7 +33,7 @@ def verificar_saude_campus(con: sqlite3.Connection = None) -> dict:
     inicializar_campus_db(con)
     relatorio = {
         "timestamp": now(),
-        "tabelas": {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in TABELAS},
+        "tabelas": {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in TABELAS},  # noqa: S608
         "instituicoes": {},
         "alertas": [],
     }
@@ -94,7 +94,7 @@ def gerar_relatorio_monitor(con: sqlite3.Connection, dias: int = 7) -> dict:
         "WHERE inicio >= ? ORDER BY inicio DESC", (desde,)
     ).fetchall()
     cols = ("id", "inicio", "fim", "status", "eventos", "novidades", "links", "falhas")
-    runs = [dict(zip(cols, r)) for r in rows]
+    runs = [dict(zip(cols, r, strict=False)) for r in rows]
     por_fonte = con.execute(
         "SELECT nome, COUNT(*) AS execucoes, SUM(eventos) AS total_eventos, "
         "SUM(links) AS total_links, SUM(falhas) AS erros FROM fontes_execucoes "
@@ -107,6 +107,6 @@ def gerar_relatorio_monitor(con: sqlite3.Connection, dias: int = 7) -> dict:
         "execucoes_com_erro": sum(1 for r in runs if (r.get("falhas") or 0) > 0),
         "total_eventos_coletados": sum(r.get("eventos") or 0 for r in runs),
         "total_links_coletados": sum(r.get("links") or 0 for r in runs),
-        "por_fonte": [dict(zip(cols_fonte, r)) for r in por_fonte],
+        "por_fonte": [dict(zip(cols_fonte, r, strict=False)) for r in por_fonte],
         "execucoes_recentes": runs[:10],
     }

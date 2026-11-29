@@ -1,5 +1,18 @@
-from .common import *
-from .reliability import migrate, validate_event, identity, identity_aliases, audit, record, registrar_pendencia
+import csv
+import hashlib
+import json
+import sqlite3
+
+from .common import BASE, DB_PATH, norm
+from .reliability import (
+    audit,
+    identity,
+    identity_aliases,
+    migrate,
+    record,
+    registrar_pendencia,
+    validate_event,
+)
 
 
 def conectar(path=None):
@@ -21,7 +34,7 @@ def conectar(path=None):
 
 def chave(e):
     extra = norm(e["titulo"])[:50] if e["instituicao"].startswith("Notícias") else ""
-    return hashlib.sha1(
+    return hashlib.sha1(  # noqa: S324
         f"{norm(e['instituicao'])}|{e['tipo']}|{e['inicio']}|{e['fim']}|{extra}".encode()
     ).hexdigest()[:16]
 
@@ -117,7 +130,7 @@ def salvar(con, eventos, agora):
                 fase=e.get("fase", ""), curso=e.get("curso", ""), campus=e.get("campus", ""),
             )
             con.execute(
-                f"INSERT INTO eventos ({','.join(values)}) VALUES ({','.join('?' for _ in values)})",
+                f"INSERT INTO eventos ({','.join(values)}) VALUES ({','.join('?' for _ in values)})",  # noqa: S608
                 tuple(values.values()),
             )
             audit(con, key, "created", None, record(con, key), agora)
@@ -131,7 +144,7 @@ def salvar_docs(con, docs, agora):
     for d in docs:
         if not d.get("url"):
             continue
-        k = hashlib.sha1(d["url"].encode()).hexdigest()[:16]
+        k = hashlib.sha1(d["url"].encode()).hexdigest()[:16]  # noqa: S324
         if con.execute("SELECT 1 FROM documentos WHERE id=?", (k,)).fetchone() is None:
             con.execute(
                 "INSERT INTO documentos VALUES(?,?,?,?,?,?,?,?)",

@@ -4,7 +4,6 @@ from __future__ import annotations
 import datetime as dt
 import json
 from pathlib import Path
-from typing import Optional
 
 from .reliability import now
 
@@ -136,7 +135,7 @@ def source(con, run, f, begin, events=0, news=0, links=0, error=None, estrategia
         )
 
 
-def finish(con, run, output: Optional[Path]):
+def finish(con, run, output: Path | None):
     stamp = now()
     with con:
         begin = con.execute("SELECT inicio FROM execucoes WHERE id=?", (run,)).fetchone()[0]
@@ -154,7 +153,7 @@ def finish(con, run, output: Optional[Path]):
             (stamp, duracao, status, *counts, run),
         )
     cur = con.execute("SELECT * FROM fontes_estado ORDER BY nome,url")
-    rows = [dict(zip([c[0] for c in cur.description], r)) for r in cur]
+    rows = [dict(zip([c[0] for c in cur.description], r, strict=False)) for r in cur]
     if output is not None:
         output.mkdir(parents=True, exist_ok=True)
         (output / "fontes.json").write_text(

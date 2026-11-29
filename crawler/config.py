@@ -11,10 +11,7 @@ import hashlib
 import math
 import re
 from string import Formatter
-from typing import Any
-from urllib.parse import urlparse
-
-from .common import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 ESCOPOS = {"regional", "nacional", "estadual"}
 CATEGORIAS = {"educacao", "faculdade", "local"}
@@ -43,7 +40,7 @@ def _numero_nao_negativo(fonte: dict, chave: str, nome: str) -> None:
     if chave not in fonte:
         return
     valor = fonte[chave]
-    if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor) or valor < 0:
+    if isinstance(valor, bool) or not isinstance(valor, int | float) or not math.isfinite(valor) or valor < 0:
         raise ConfigError(f"Valor inválido em {chave!r} da fonte {nome!r}")
 
 
@@ -122,7 +119,7 @@ def validar_config(cfg: dict) -> dict:
                 raise ConfigError(f"modelo_url inválido em {nome!r}: {exc}") from exc
             if fields != {"ano", "sem", "cod"} or not isinstance(fonte.get("codigos"), list) or not fonte["codigos"]:
                 raise ConfigError(f"modelo_url requer {{ano}}, {{sem}}, {{cod}} e codigos em {nome!r}")
-            if any(not isinstance(c, (str, int)) for c in fonte["codigos"]):
+            if any(not isinstance(c, str | int) for c in fonte["codigos"]):
                 raise ConfigError(f"codigos deve conter strings ou inteiros em {nome!r}")
 
         _validar_regex(fonte, "follow_pattern", nome)

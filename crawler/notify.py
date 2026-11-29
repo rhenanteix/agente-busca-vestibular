@@ -1,4 +1,11 @@
-from .common import *
+import datetime as dt
+import os
+
+import requests
+
+from .common import SAIDA
+
+
 def notificar(novos, pp, docs_novos):
     SAIDA.mkdir(exist_ok=True)
     partes = []

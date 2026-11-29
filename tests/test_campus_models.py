@@ -2,15 +2,16 @@ import json
 import unittest
 from pathlib import Path
 
-from crawler.campus_models import (
-    Curso, Edital, CalendarioAcademico, EventoCampus,
-    BolsaAuxilio, Vestibular, CampusData
-)
 from crawler.campus_extraction import (
-    parse_fatec_cursos, parse_fatec_vestibular, parse_fatec_calendarios,
-    parse_ifsp_rss, parse_ifsp_cursos,
+    parse_fatec_cursos,
+    parse_fatec_vestibular,
+    parse_ifsp_rss,
 )
-
+from crawler.campus_models import (
+    CampusData,
+    Curso,
+    Edital,
+)
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

@@ -3,7 +3,6 @@ import unittest
 
 from crawler.config import expandir, validar_config
 
-
 BASE_CFG = {
     "municipios": ["Registro"],
     "fontes": [
@@ -142,7 +141,6 @@ class TestConfig(unittest.TestCase):
         fontes = expandir(cfg)
         nomes = [f["nome"] for f in fontes]
         self.assertIn("Notícias (Google News)", nomes)
-        regioes = [f for f in fontes if f.get("filtro") == "Registro"]
         self.assertTrue(any("Registro" in f["url"] for f in fontes if f.get("filtro") == "Registro"))
 
 

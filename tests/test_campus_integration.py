@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from crawler.campus_database import inicializar_campus_db, salvar_cursos, carregar_tudo_campus
+from crawler.campus_database import inicializar_campus_db, salvar_cursos
 from crawler.campus_export import exportar_campus
 from crawler.campus_models import Curso
 from crawler.database import conectar

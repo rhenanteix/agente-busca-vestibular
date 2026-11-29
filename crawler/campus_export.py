@@ -4,10 +4,9 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
-from pathlib import Path
 
-from .common import BASE, SAIDA, csv_seguro, safe_json_embed, utc_now
 from .campus_database import carregar_tudo_campus
+from .common import SAIDA, csv_seguro, utc_now
 
 FACULDADES_DIR = SAIDA / "faculdades"
 
@@ -90,7 +89,8 @@ def _exportar_ics(dados):
         try:
             ini = dt.date.fromisoformat(ev["data_inicio"])
             fim = dt.date.fromisoformat(ev.get("data_fim") or ev["data_inicio"]) + dt.timedelta(days=1)
-        except Exception:
+        except Exception as exc:
+            print(f"Evento de campus com data inválida ignorado: {type(exc).__name__}")
             continue
         add(ev["id"], ini, fim, f"[{ev['instituicao']}] {ev.get('tipo', 'Evento')}: {ev['titulo'][:70]}",
             f"{ev['titulo']} | {ev.get('url', '')}")
@@ -99,7 +99,8 @@ def _exportar_ics(dados):
             try:
                 ini = dt.date.fromisoformat(cal["data_inicio"])
                 fim = dt.date.fromisoformat(cal["data_fim"]) + dt.timedelta(days=1)
-            except Exception:
+            except Exception as exc:
+                print(f"Calendário de campus com data inválida ignorado: {type(exc).__name__}")
                 continue
             add(cal["id"], ini, fim, f"[{cal['instituicao']}] Calendário {cal['ano']}/{cal['semestre']}",
                 f"{cal.get('descricao', '')} | {cal.get('url_pdf', '')}")

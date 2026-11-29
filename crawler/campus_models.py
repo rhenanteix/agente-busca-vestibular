@@ -1,7 +1,5 @@
+import hashlib
 from dataclasses import dataclass, field
-from typing import Optional, List
-from datetime import date
-from .common import hashlib
 
 
 @dataclass
@@ -12,14 +10,14 @@ class Curso:
     modalidade: str
     turno: str
     grau: str
-    duracao: Optional[str] = None
-    vagas: Optional[str] = None
-    url_fonte: Optional[str] = None
-    atualizado_em: Optional[str] = None
+    duracao: str | None = None
+    vagas: str | None = None
+    url_fonte: str | None = None
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, nome: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -41,16 +39,16 @@ class Edital:
     id: str
     instituicao: str
     titulo: str
-    numero: Optional[str] = None
-    data_publicacao: Optional[str] = None
-    tipo: Optional[str] = None
-    url_pdf: Optional[str] = None
-    texto_extraido: Optional[str] = None
-    atualizado_em: Optional[str] = None
+    numero: str | None = None
+    data_publicacao: str | None = None
+    tipo: str | None = None
+    url_pdf: str | None = None
+    texto_extraido: str | None = None
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, titulo: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{titulo}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{titulo}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -72,15 +70,15 @@ class CalendarioAcademico:
     instituicao: str
     ano: int
     semestre: int
-    descricao: Optional[str] = None
-    url_pdf: Optional[str] = None
-    data_inicio: Optional[str] = None
-    data_fim: Optional[str] = None
-    atualizado_em: Optional[str] = None
+    descricao: str | None = None
+    url_pdf: str | None = None
+    data_inicio: str | None = None
+    data_fim: str | None = None
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, ano: int, semestre: int) -> str:
-        return hashlib.sha1(f"{instituicao}|{ano}|{semestre}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{ano}|{semestre}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -102,16 +100,16 @@ class EventoCampus:
     instituicao: str
     titulo: str
     data_inicio: str
-    data_fim: Optional[str] = None
-    tipo: Optional[str] = None
-    url: Optional[str] = None
-    descricao: Optional[str] = None
-    local: Optional[str] = None
-    atualizado_em: Optional[str] = None
+    data_fim: str | None = None
+    tipo: str | None = None
+    url: str | None = None
+    descricao: str | None = None
+    local: str | None = None
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, titulo: str, data_inicio: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{titulo}|{data_inicio}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{titulo}|{data_inicio}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -134,16 +132,16 @@ class BolsaAuxilio:
     instituicao: str
     nome: str
     tipo: str
-    descricao: Optional[str] = None
-    edital_url: Optional[str] = None
-    prazo_inscricao: Optional[str] = None
-    valor: Optional[str] = None
-    requisitos: Optional[str] = None
-    atualizado_em: Optional[str] = None
+    descricao: str | None = None
+    edital_url: str | None = None
+    prazo_inscricao: str | None = None
+    valor: str | None = None
+    requisitos: str | None = None
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, nome: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -165,18 +163,18 @@ class Vestibular:
     id: str
     instituicao: str
     edicao: str
-    url: Optional[str] = None
-    inscricoes_inicio: Optional[str] = None
-    inscricoes_fim: Optional[str] = None
-    prova_data: Optional[str] = None
-    resultado_data: Optional[str] = None
-    edital_url: Optional[str] = None
-    cursos: List[str] = field(default_factory=list)
-    atualizado_em: Optional[str] = None
+    url: str | None = None
+    inscricoes_inicio: str | None = None
+    inscricoes_fim: str | None = None
+    prova_data: str | None = None
+    resultado_data: str | None = None
+    edital_url: str | None = None
+    cursos: list[str] = field(default_factory=list)
+    atualizado_em: str | None = None
 
     @staticmethod
     def gerar_id(instituicao: str, edicao: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{edicao}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{instituicao}|{edicao}".encode()).hexdigest()[:16]  # noqa: S324
 
     def to_dict(self) -> dict:
         return {
@@ -197,13 +195,13 @@ class Vestibular:
 @dataclass
 class CampusData:
     instituicao: str
-    cursos: List[Curso] = field(default_factory=list)
-    editais: List[Edital] = field(default_factory=list)
-    calendarios: List[CalendarioAcademico] = field(default_factory=list)
-    eventos: List[EventoCampus] = field(default_factory=list)
-    bolsas: List[BolsaAuxilio] = field(default_factory=list)
-    vestibular: Optional[Vestibular] = None
-    atualizado_em: Optional[str] = None
+    cursos: list[Curso] = field(default_factory=list)
+    editais: list[Edital] = field(default_factory=list)
+    calendarios: list[CalendarioAcademico] = field(default_factory=list)
+    eventos: list[EventoCampus] = field(default_factory=list)
+    bolsas: list[BolsaAuxilio] = field(default_factory=list)
+    vestibular: Vestibular | None = None
+    atualizado_em: str | None = None
 
     def to_dict(self) -> dict:
         return {

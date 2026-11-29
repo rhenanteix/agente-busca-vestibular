@@ -1,16 +1,23 @@
+import datetime as dt
 import re
-import json
-from typing import List, Optional, Dict, Any
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin
 from datetime import date
+from urllib.parse import urljoin
 
-from .common import norm, hashlib
+from bs4 import BeautifulSoup
+
+from .campus_models import (
+    BolsaAuxilio,
+    CalendarioAcademico,
+    Curso,
+    Edital,
+    EventoCampus,
+    Vestibular,
+)
+from .common import norm
 from .dates import extract_dates
-from .campus_models import Curso, Edital, CalendarioAcademico, EventoCampus, BolsaAuxilio, Vestibular
 
 
-def parse_unesp_cursos(html: str, base_url: str) -> List[Curso]:
+def parse_unesp_cursos(html: str, base_url: str) -> list[Curso]:
     cursos = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -43,7 +50,7 @@ def parse_unesp_cursos(html: str, base_url: str) -> List[Curso]:
     return cursos
 
 
-def parse_unesp_vestibular(html: str, base_url: str) -> Optional[Vestibular]:
+def parse_unesp_vestibular(html: str, base_url: str) -> Vestibular | None:
     soup = BeautifulSoup(html, "lxml")
     texto = soup.get_text(" ", strip=True)
 
@@ -76,7 +83,7 @@ def parse_unesp_vestibular(html: str, base_url: str) -> Optional[Vestibular]:
     )
 
 
-def parse_unesp_calendarios(html: str, base_url: str) -> List[CalendarioAcademico]:
+def parse_unesp_calendarios(html: str, base_url: str) -> list[CalendarioAcademico]:
     calendarios = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -103,7 +110,7 @@ def parse_unesp_calendarios(html: str, base_url: str) -> List[CalendarioAcademic
     return calendarios
 
 
-def parse_unesp_eventos(html: str, base_url: str) -> List[EventoCampus]:
+def parse_unesp_eventos(html: str, base_url: str) -> list[EventoCampus]:
     eventos = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -133,7 +140,7 @@ def parse_unesp_eventos(html: str, base_url: str) -> List[EventoCampus]:
     return eventos
 
 
-def parse_unesp_editais(html: str, base_url: str) -> List[Edital]:
+def parse_unesp_editais(html: str, base_url: str) -> list[Edital]:
     editais = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -159,7 +166,7 @@ def parse_unesp_editais(html: str, base_url: str) -> List[Edital]:
     return editais
 
 
-def parse_fatec_cursos(page_data: Dict, base_url: str) -> List[Curso]:
+def parse_fatec_cursos(page_data: dict, base_url: str) -> list[Curso]:
     cursos = []
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
@@ -204,10 +211,9 @@ def parse_fatec_cursos(page_data: Dict, base_url: str) -> List[Curso]:
     return cursos
 
 
-def parse_fatec_vestibular(page_data: Dict, base_url: str) -> Optional[Vestibular]:
+def parse_fatec_vestibular(page_data: dict, base_url: str) -> Vestibular | None:
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
-    texto = soup.get_text(" ", strip=True)
 
     edicao = "Próximo Vestibular"
     for link in soup.find_all("a", href=True):
@@ -228,7 +234,7 @@ def parse_fatec_vestibular(page_data: Dict, base_url: str) -> Optional[Vestibula
     )
 
 
-def parse_fatec_calendarios(pages: List[Dict], base_url: str) -> List[CalendarioAcademico]:
+def parse_fatec_calendarios(pages: list[dict], base_url: str) -> list[CalendarioAcademico]:
     calendarios = []
     for page in pages:
         content = page.get("content", {}).get("rendered", "")
@@ -257,7 +263,7 @@ def parse_fatec_calendarios(pages: List[Dict], base_url: str) -> List[Calendario
     return calendarios
 
 
-def parse_fatec_bolsas(pages: List[Dict], base_url: str) -> List[BolsaAuxilio]:
+def parse_fatec_bolsas(pages: list[dict], base_url: str) -> list[BolsaAuxilio]:
     bolsas = []
     for page in pages:
         content = page.get("content", {}).get("rendered", "")
@@ -277,7 +283,7 @@ def parse_fatec_bolsas(pages: List[Dict], base_url: str) -> List[BolsaAuxilio]:
     return bolsas
 
 
-def parse_fatec_eventos(posts: List[Dict], base_url: str) -> List[EventoCampus]:
+def parse_fatec_eventos(posts: list[dict], base_url: str) -> list[EventoCampus]:
     eventos = []
     for post in posts:
         titulo = post.get("title", {}).get("rendered", "")
@@ -296,8 +302,8 @@ def parse_fatec_eventos(posts: List[Dict], base_url: str) -> List[EventoCampus]:
             try:
                 ini = dt.datetime.fromisoformat(date_str.replace("Z", "+00:00")).date()
                 datas = [(ini, ini)]
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"Falha ao converter data de campus: {type(exc).__name__}")
 
         for ini, fim in datas:
             evento = EventoCampus(
@@ -314,7 +320,7 @@ def parse_fatec_eventos(posts: List[Dict], base_url: str) -> List[EventoCampus]:
     return eventos
 
 
-def parse_fatec_editais(posts: List[Dict], base_url: str) -> List[Edital]:
+def parse_fatec_editais(posts: list[dict], base_url: str) -> list[Edital]:
     editais = []
     for post in posts:
         titulo = post.get("title", {}).get("rendered", "")
@@ -333,7 +339,7 @@ def parse_fatec_editais(posts: List[Dict], base_url: str) -> List[Edital]:
     return editais
 
 
-def parse_univr_calendarios(page_data: Dict, base_url: str) -> List[CalendarioAcademico]:
+def parse_univr_calendarios(page_data: dict, base_url: str) -> list[CalendarioAcademico]:
     calendarios = []
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
@@ -361,7 +367,7 @@ def parse_univr_calendarios(page_data: Dict, base_url: str) -> List[CalendarioAc
     return calendarios
 
 
-def parse_univr_editais(page_data: Dict, base_url: str) -> List[Edital]:
+def parse_univr_editais(page_data: dict, base_url: str) -> list[Edital]:
     editais = []
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
@@ -388,7 +394,7 @@ def parse_univr_editais(page_data: Dict, base_url: str) -> List[Edital]:
     return editais
 
 
-def parse_univr_bolsas(page_data: Dict, base_url: str) -> List[BolsaAuxilio]:
+def parse_univr_bolsas(page_data: dict, base_url: str) -> list[BolsaAuxilio]:
     bolsas = []
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
@@ -421,7 +427,7 @@ def parse_univr_bolsas(page_data: Dict, base_url: str) -> List[BolsaAuxilio]:
     return bolsas
 
 
-def parse_univr_estagios(page_data: Dict, base_url: str) -> List[BolsaAuxilio]:
+def parse_univr_estagios(page_data: dict, base_url: str) -> list[BolsaAuxilio]:
     bolsas = []
     content = page_data.get("content", {}).get("rendered", "")
     soup = BeautifulSoup(content, "lxml")
@@ -440,7 +446,7 @@ def parse_univr_estagios(page_data: Dict, base_url: str) -> List[BolsaAuxilio]:
     return bolsas
 
 
-def parse_univr_vestibular(pages: List[Dict], base_url: str) -> Optional[Vestibular]:
+def parse_univr_vestibular(pages: list[dict], base_url: str) -> Vestibular | None:
     if not pages:
         return None
     page = pages[0]
@@ -452,7 +458,7 @@ def parse_univr_vestibular(pages: List[Dict], base_url: str) -> Optional[Vestibu
     )
 
 
-def parse_ifsp_cursos(html: str, base_url: str) -> List[Curso]:
+def parse_ifsp_cursos(html: str, base_url: str) -> list[Curso]:
     cursos = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -484,7 +490,7 @@ def parse_ifsp_cursos(html: str, base_url: str) -> List[Curso]:
     return cursos
 
 
-def parse_ifsp_calendario(html: str, base_url: str) -> List[CalendarioAcademico]:
+def parse_ifsp_calendario(html: str, base_url: str) -> list[CalendarioAcademico]:
     calendarios = []
     soup = BeautifulSoup(html, "lxml")
 
@@ -524,9 +530,8 @@ def parse_ifsp_calendario(html: str, base_url: str) -> List[CalendarioAcademico]
     return calendarios
 
 
-def parse_ifsp_vestibular(html: str, base_url: str) -> Optional[Vestibular]:
+def parse_ifsp_vestibular(html: str, base_url: str) -> Vestibular | None:
     soup = BeautifulSoup(html, "lxml")
-    texto = soup.get_text(" ", strip=True)
 
     edicao = "Vestibular IFSP"
     for link in soup.find_all("a", href=True):
@@ -547,11 +552,13 @@ def parse_ifsp_vestibular(html: str, base_url: str) -> Optional[Vestibular]:
     )
 
 
-def parse_ifsp_rss(xml: str, base_url: str, categorias_relevantes: set) -> tuple[List[EventoCampus], List[Edital]]:
-    from .extraction import itens_rss
-    from .common import norm
-    from bs4 import BeautifulSoup
+def parse_ifsp_rss(xml: str, base_url: str, categorias_relevantes: set) -> tuple[list[EventoCampus], list[Edital]]:
     import email.utils
+
+    from bs4 import BeautifulSoup
+
+    from .common import norm
+    from .extraction import itens_rss
 
     eventos = []
     editais = []
@@ -591,8 +598,8 @@ def parse_ifsp_rss(xml: str, base_url: str, categorias_relevantes: set) -> tuple
                 ini = parsed.date()
                 fim = ini
                 datas = [(ini, fim)]
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"Falha ao converter data de campus: {type(exc).__name__}")
 
         for ini, fim in datas:
             evento = EventoCampus(
@@ -619,7 +626,7 @@ def parse_ifsp_rss(xml: str, base_url: str, categorias_relevantes: set) -> tuple
     return eventos, editais
 
 
-def parse_ifsp_bolsas(html: str, base_url: str) -> List[BolsaAuxilio]:
+def parse_ifsp_bolsas(html: str, base_url: str) -> list[BolsaAuxilio]:
     bolsas = []
     soup = BeautifulSoup(html, "lxml")
     texto = soup.get_text(" ", strip=True)
@@ -637,7 +644,7 @@ def parse_ifsp_bolsas(html: str, base_url: str) -> List[BolsaAuxilio]:
     return bolsas
 
 
-def parse_ifsp_editais_portarias(html: str, base_url: str) -> List[Edital]:
+def parse_ifsp_editais_portarias(html: str, base_url: str) -> list[Edital]:
     editais = []
     soup = BeautifulSoup(html, "lxml")
 

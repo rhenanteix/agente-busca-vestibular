@@ -93,7 +93,7 @@ def audit(con, event_id, action, before, after, timestamp, actor="crawler"):
 def record(con, event_id):
     cur = con.execute("SELECT * FROM eventos WHERE id=?", (event_id,))
     row = cur.fetchone()
-    return dict(zip([c[0] for c in cur.description], row)) if row else None
+    return dict(zip([c[0] for c in cur.description], row, strict=False)) if row else None
 
 
 def registrar_pendencia(con, event_id, evidencia, motivo, agora=None):

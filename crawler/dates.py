@@ -1,4 +1,7 @@
-from .common import *
+import datetime as dt
+import re
+
+from .common import MESES, norm
 
 RX = {
     "isencao": r"\b(isenc|isent|reducao d[ae] taxa|gratuidade)",
@@ -86,7 +89,9 @@ def extract_dates_detalhadas(text, ref_year):
     anos = [int(a) for a in RE_YEAR.findall(text)]
     ano_ctx = anos[0] if anos else ref_year
     achados, usados = [], []
-    livre = lambda sp: all(sp[1] <= a or sp[0] >= b for a, b in usados)
+
+    def livre(sp):
+        return all(sp[1] <= a or sp[0] >= b for a, b in usados)
 
     def add(sp, ini, fim):
         usados.append(sp)

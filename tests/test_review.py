@@ -1,8 +1,7 @@
-import datetime as dt
 import unittest
 
 from crawler.database import conectar, salvar
-from crawler.review import review, ACOES
+from crawler.review import ACOES, review
 
 
 def agora():

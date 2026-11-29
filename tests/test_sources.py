@@ -1,10 +1,10 @@
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 import requests
 
 from crawler import sources
-from crawler.sources import pode_acessar, baixar, host
+from crawler.sources import baixar, host, pode_acessar
 
 
 class TestSources(unittest.TestCase):

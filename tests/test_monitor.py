@@ -1,6 +1,5 @@
 import datetime as dt
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +7,7 @@ from pathlib import Path
 import requests
 
 from crawler.database import conectar
-from crawler.monitor import setup, start, due, source, finish, error_status
+from crawler.monitor import due, error_status, finish, setup, source, start
 from crawler.reliability import now
 
 

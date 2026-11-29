@@ -1,7 +1,7 @@
 import json
 import sqlite3
-from .common import DB_PATH
 
+from .common import DB_PATH
 
 SCHEMA_CAMPUS_CURSOS = """
 CREATE TABLE IF NOT EXISTS campus_cursos (
@@ -125,7 +125,7 @@ def _salvar(con, tabela, campos, itens, agora):
             d["atualizado_em"] = agora
             valores = [d.get(c) for c in campos]
             con.execute(
-                f"INSERT INTO {tabela} ({','.join(campos)}) VALUES ({','.join('?' for _ in campos)}) "
+                f"INSERT INTO {tabela} ({','.join(campos)}) VALUES ({','.join('?' for _ in campos)}) "  # noqa: S608
                 f"ON CONFLICT(id) DO UPDATE SET " + ",".join(f"{c}=excluded.{c}" for c in campos if c != "id"),
                 valores,
             )
@@ -192,9 +192,9 @@ def carregar_tudo_campus(con: sqlite3.Connection, instituicao: str = None) -> di
     }
     out = {}
     for chave, tabela in tabelas.items():
-        cur = con.execute(f"SELECT * FROM {tabela} {where}", params)
+        cur = con.execute(f"SELECT * FROM {tabela} {where}", params)  # noqa: S608
         cols = [c[0] for c in cur.description]
-        out[chave] = [dict(zip(cols, r)) for r in cur]
+        out[chave] = [dict(zip(cols, r, strict=False)) for r in cur]
     for chave in ("cursos", "editais", "calendarios", "eventos", "bolsas"):
         for item in out[chave]:
             if "cursos" in item and isinstance(item["cursos"], str):

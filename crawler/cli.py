@@ -7,20 +7,25 @@ import json
 import sys
 from pathlib import Path
 
-from .common import BASE, DB_PATH, DELAY, MUNICIPIOS, CIDADE_FONTE, SAIDA, norm, utc_now
+from .campus_database import (
+    inicializar_campus_db,
+    salvar_bolsas,
+    salvar_calendarios,
+    salvar_cursos,
+    salvar_editais,
+    salvar_eventos_campus,
+    salvar_vestibular,
+)
+from .campus_export import exportar_campus
+from .campus_sources import get_source_for_config
+from .common import BASE, CIDADE_FONTE, DB_PATH, MUNICIPIOS, SAIDA, utc_now
 from .config import ConfigError, expandir, validar_config
 from .database import carregar_base, conectar, salvar, salvar_docs
-from .extraction import processar_fonte
 from .export import exportar
+from .extraction import processar_fonte
 from .monitor import due, finish, source, start
 from .notify import notificar
 from .reliability import now
-from .campus_sources import get_source_for_config
-from .campus_database import (
-    inicializar_campus_db, salvar_bolsas, salvar_calendarios, salvar_cursos,
-    salvar_editais, salvar_eventos_campus, salvar_vestibular,
-)
-from .campus_export import exportar_campus
 
 
 def _carregar_config(caminho):
@@ -97,7 +102,7 @@ def main(argv=None):
                 "FROM fontes_estado ORDER BY nome"
             ).fetchall()
             print(json.dumps([
-                dict(zip(("nome", "url", "status", "falhas", "erro", "ultimo_sucesso", "ultima_falha"), r))
+                dict(zip(("nome", "url", "status", "falhas", "erro", "ultimo_sucesso", "ultima_falha"), r, strict=False))
                 for r in rows
             ], ensure_ascii=False, indent=2))
         finally:

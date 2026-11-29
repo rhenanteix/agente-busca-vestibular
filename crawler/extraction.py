@@ -1,7 +1,22 @@
-from .common import *
-from .dates import *
-from .dates import extract_dates_detalhadas
-from .sources import *
+import datetime as dt
+import io
+import re
+import time
+from urllib.parse import unquote, urljoin
+
+from bs4 import BeautifulSoup
+
+from .common import (
+    DEFAULT_TIMEOUT,
+    DELAY,
+    MAX_HTML_BYTES,
+    MAX_LINKS_FOLLOW,
+    MAX_PDF_MB,
+    UA,
+    norm,
+)
+from .dates import DOC_RX, SOCIAL, classificar, extract_dates, extract_dates_detalhadas
+from .sources import baixar, host, pode_acessar
 
 MAX_DOWNLOAD_BYTES = MAX_PDF_MB * 1_000_000
 
@@ -31,17 +46,20 @@ def blocos_pdf(conteudo):
     texto = "\n".join((p.extract_text() or "") for p in reader.pages[:40])
     if not texto.strip():
         raise ValueError("PDF SEM TEXTO")
-    linhas = [re.sub(r"\s+", " ", l).strip() for l in texto.splitlines() if l.strip()]
-    tem_data = lambda l: bool(extract_dates(l, dt.date.today().year))
+    linhas = [re.sub(r"\s+", " ", line).strip() for line in texto.splitlines() if line.strip()]
+
+    def tem_data(line):
+        return bool(extract_dates(line, dt.date.today().year))
+
     out = []
-    for i, l in enumerate(linhas):
+    for i, line in enumerate(linhas):
         prox = linhas[i + 1] if i + 1 < len(linhas) else ""
-        if tem_data(l):
-            out.append(l)
-        elif prox and tem_data(prox) and len(l) < 140:
-            out.append(f"{l} {prox}")
-        elif len(l) > 8:
-            out.append(l)
+        if tem_data(line):
+            out.append(line)
+        elif prox and tem_data(prox) and len(line) < 140:
+            out.append(f"{line} {prox}")
+        elif len(line) > 8:
+            out.append(line)
     return out
 
 
@@ -135,7 +153,7 @@ def _baixar_seguro(fonte, url, tentativas=3):
 
 
 def processar_fonte(fonte, hoje, log=print):
-    url, verify = fonte["url"], fonte.get("verify_ssl", True)
+    url = fonte["url"]
     if not (fonte.get("ignora_robots") or fonte.get("ignorar_robots")) and not pode_acessar(url, fonte):
         raise RuntimeError("BLOQUEADO POR ROBOTS")
     r = _baixar_seguro(fonte, url)

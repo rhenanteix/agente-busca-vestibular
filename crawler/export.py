@@ -1,6 +1,20 @@
-from .common import *
-from .database import *
-from .webhook import enviar_webhook_snapshot, enviar_webhook_lista_antiga
+import csv
+import datetime as dt
+import json
+import os
+
+from .common import (
+    BASE,
+    CIDADE_FONTE,
+    MUNICIPIOS,
+    SAIDA,
+    TIPO_PT,
+    csv_seguro,
+    norm,
+    safe_json_embed,
+    utc_now,
+)
+from .webhook import enviar_webhook_lista_antiga, enviar_webhook_snapshot
 
 
 def prazos_proximos(con, hoje, dias):
@@ -42,7 +56,7 @@ def exportar(con, hoje, todos=False, dias_alerta=7):
             "observacao","revisado_em","ativo","primeira_vez","ultima_vez",
             "publicado","situacao_temporal","evidencia","id_oficial","edicao",
             "fase","curso","campus"]
-    rows = [dict(zip(cols, r)) for r in con.execute(q)]
+    rows = [dict(zip(cols, r, strict=False)) for r in con.execute(q)]
     for r in rows:
         r["cidade"] = cidade_de(r)
         r["cancelado"] = bool(r["status"] == "cancelado")
@@ -56,7 +70,7 @@ def exportar(con, hoje, todos=False, dias_alerta=7):
                 r["evidencia"] = {}
     cols = cols + ["cidade","cancelado","situacao_publicacao","atualizado_em"]
     dcols = ["instituicao","tipo","titulo","url","pub","primeira_vez"]
-    docs = [dict(zip(dcols, r)) for r in con.execute(
+    docs = [dict(zip(dcols, r, strict=False)) for r in con.execute(
         "SELECT instituicao,tipo,titulo,url,pub,primeira_vez FROM documentos ORDER BY primeira_vez DESC, tipo LIMIT 1500")]
     _escrever_json("eventos.json", rows)
     _escrever_json("documentos.json", docs)
@@ -73,7 +87,7 @@ def exportar(con, hoje, todos=False, dias_alerta=7):
     (SAIDA / "prazos_proximos.txt").write_text(
         "\n".join(linhas) if pp else "Nenhum prazo verificado fechando em breve.", encoding="utf-8"
     )
-    agenda = exportar_agenda(rows, con=con)
+    exportar_agenda(rows, con=con)
     painel(rows, docs, hoje)
     _validar_gerados()
     return rows, docs, pp
