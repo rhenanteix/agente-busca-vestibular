@@ -125,7 +125,7 @@ def _salvar(con, tabela, campos, itens, agora):
             d["atualizado_em"] = agora
             valores = [d.get(c) for c in campos]
             con.execute(
-                f"INSERT INTO {tabela} ({','.join(campos)}) VALUES ({','.join('?' for _ in campos)}) "  # noqa: S608
+                f"INSERT INTO {tabela} ({','.join(campos)}) VALUES ({','.join('?' for _ in campos)}) "  # noqa: S608  # nosec
                 f"ON CONFLICT(id) DO UPDATE SET " + ",".join(f"{c}=excluded.{c}" for c in campos if c != "id"),
                 valores,
             )
@@ -192,7 +192,7 @@ def carregar_tudo_campus(con: sqlite3.Connection, instituicao: str = None) -> di
     }
     out = {}
     for chave, tabela in tabelas.items():
-        cur = con.execute(f"SELECT * FROM {tabela} {where}", params)  # noqa: S608
+        cur = con.execute(f"SELECT * FROM {tabela} {where}", params)  # noqa: S608  # nosec
         cols = [c[0] for c in cur.description]
         out[chave] = [dict(zip(cols, r, strict=False)) for r in cur]
     for chave in ("cursos", "editais", "calendarios", "eventos", "bolsas"):

@@ -17,7 +17,7 @@ class Curso:
 
     @staticmethod
     def gerar_id(instituicao: str, nome: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{nome}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {
@@ -48,7 +48,7 @@ class Edital:
 
     @staticmethod
     def gerar_id(instituicao: str, titulo: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{titulo}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{titulo}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {
@@ -78,7 +78,7 @@ class CalendarioAcademico:
 
     @staticmethod
     def gerar_id(instituicao: str, ano: int, semestre: int) -> str:
-        return hashlib.sha1(f"{instituicao}|{ano}|{semestre}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{ano}|{semestre}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {
@@ -109,7 +109,7 @@ class EventoCampus:
 
     @staticmethod
     def gerar_id(instituicao: str, titulo: str, data_inicio: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{titulo}|{data_inicio}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{titulo}|{data_inicio}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {
@@ -141,7 +141,7 @@ class BolsaAuxilio:
 
     @staticmethod
     def gerar_id(instituicao: str, nome: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{nome}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{nome}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {
@@ -174,7 +174,7 @@ class Vestibular:
 
     @staticmethod
     def gerar_id(instituicao: str, edicao: str) -> str:
-        return hashlib.sha1(f"{instituicao}|{edicao}".encode()).hexdigest()[:16]  # noqa: S324
+        return hashlib.sha1(f"{instituicao}|{edicao}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def to_dict(self) -> dict:
         return {

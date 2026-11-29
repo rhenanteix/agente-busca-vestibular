@@ -33,7 +33,7 @@ def verificar_saude_campus(con: sqlite3.Connection = None) -> dict:
     inicializar_campus_db(con)
     relatorio = {
         "timestamp": now(),
-        "tabelas": {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in TABELAS},  # noqa: S608
+        "tabelas": {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in TABELAS},  # noqa: S608  # nosec
         "instituicoes": {},
         "alertas": [],
     }

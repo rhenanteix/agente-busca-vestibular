@@ -75,7 +75,7 @@ def aplicar_revisao(con: sqlite3.Connection, csv_path: Path):
             if not tabela:
                 continue
             con.execute(
-                f"UPDATE {tabela} SET atualizado_em=?, observacao=? WHERE id=?",  # noqa: S608
+                f"UPDATE {tabela} SET atualizado_em=?, observacao=? WHERE id=?",  # noqa: S608  # nosec
                 (agora, row.get("observacao", ""), row["id"]),
             )
             atualizados += 1

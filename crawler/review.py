@@ -90,7 +90,7 @@ def review(
     with con:
         cols = [k for k in after if k != "id"]
         con.execute(
-            "UPDATE eventos SET " + ",".join(k + "=?" for k in cols) + " WHERE id=?",  # noqa: S608
+            "UPDATE eventos SET " + ",".join(k + "=?" for k in cols) + " WHERE id=?",  # noqa: S608  # nosec
             [after[k] for k in cols] + [event_id],
         )
         audit(con, event_id, action, before, after, stamp, autor)

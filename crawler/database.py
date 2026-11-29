@@ -34,8 +34,9 @@ def conectar(path=None):
 
 def chave(e):
     extra = norm(e["titulo"])[:50] if e["instituicao"].startswith("Notícias") else ""
-    return hashlib.sha1(  # noqa: S324
-        f"{norm(e['instituicao'])}|{e['tipo']}|{e['inicio']}|{e['fim']}|{extra}".encode()
+    return hashlib.sha1(
+        f"{norm(e['instituicao'])}|{e['tipo']}|{e['inicio']}|{e['fim']}|{extra}".encode(),
+        usedforsecurity=False,
     ).hexdigest()[:16]
 
 
@@ -130,7 +131,7 @@ def salvar(con, eventos, agora):
                 fase=e.get("fase", ""), curso=e.get("curso", ""), campus=e.get("campus", ""),
             )
             con.execute(
-                f"INSERT INTO eventos ({','.join(values)}) VALUES ({','.join('?' for _ in values)})",  # noqa: S608
+                f"INSERT INTO eventos ({','.join(values)}) VALUES ({','.join('?' for _ in values)})",  # noqa: S608  # nosec
                 tuple(values.values()),
             )
             audit(con, key, "created", None, record(con, key), agora)
@@ -144,7 +145,7 @@ def salvar_docs(con, docs, agora):
     for d in docs:
         if not d.get("url"):
             continue
-        k = hashlib.sha1(d["url"].encode()).hexdigest()[:16]  # noqa: S324
+        k = hashlib.sha1(d["url"].encode(), usedforsecurity=False).hexdigest()[:16]
         if con.execute("SELECT 1 FROM documentos WHERE id=?", (k,)).fetchone() is None:
             con.execute(
                 "INSERT INTO documentos VALUES(?,?,?,?,?,?,?,?)",
