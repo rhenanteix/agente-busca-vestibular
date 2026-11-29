@@ -120,7 +120,7 @@ def exportar_agenda(rows):
 
 def painel(rows, docs, hoje):
     tpl = (BASE / "painel_template.html").read_text(encoding="utf-8")
-    dados = json.dumps({"hoje": hoje.isoformat(), "eventos": rows, "docs": docs}, ensure_ascii=False).replace("</", "<\\/")
+    dados = json.dumps({"hoje": hoje.isoformat(), "eventos": rows, "docs": docs}, ensure_ascii=False)
     (SAIDA / "index.html").write_text(tpl.replace("%%DADOS%%", dados), encoding="utf-8")
 
 

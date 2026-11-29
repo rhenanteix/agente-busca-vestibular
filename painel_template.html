@@ -45,8 +45,9 @@ a{color:var(--ac)}.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 <div class="empty" id="empty" class="none mut">Nenhum evento encontrado com os filtros selecionados.</div>
 <div class="wrap"><table id="tb"><thead><tr><th>Data</th><th>Instituição</th><th>Local</th><th>Tipo</th><th>Descrição</th><th>Fonte</th><th>Status</th><th>Atualizado</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
 </main>
+<script id="dados-agenda" type="application/json">%%DADOS%%</script>
 <script>
-const D=%%DADOS%%;const $=s=>document.querySelector(s);const $$=s=>Array.from(document.querySelectorAll(s));
+const D=JSON.parse(document.getElementById('dados-agenda').textContent);const $=s=>document.querySelector(s);const $$=s=>Array.from(document.querySelectorAll(s));
 const hoje=new Date(D.hoje+"T00:00:00");
 const dias=d=>Math.round((new Date(d+"T00:00:00")-hoje)/864e5);
 const fmt=d=>d.split("-").reverse().join("/");
