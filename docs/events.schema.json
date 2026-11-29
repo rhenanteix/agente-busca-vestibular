@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evento da Agenda Vale do Ribeira",
+  "description": "Esquema dos arquivos eventos.json, eventos.csv e agenda_rota_universitaria.json/.csv gerados pelo crawler.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identificador estável do evento, gerado uma vez e preservado entre exportações repetidas (não muda entre execuções)."
+    },
+    "escopo": {
+      "type": "string",
+      "enum": ["nacional", "regional", "estadual"],
+      "description": "Âmbito geográfico da fonte."
+    },
+    "instituicao": {
+      "type": "string",
+      "description": "Nome da instituição/fonte que publicou o evento."
+    },
+    "tipo": {
+      "type": "string",
+      "enum": ["isencao", "inscricao", "prova", "resultado", "matricula", "edital", "academico", "evento"],
+      "description": "Tipo do evento/classificação."
+    },
+    "titulo": {
+      "type": "string",
+      "description": "Título/descrição curta do evento."
+    },
+    "inicio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de início no formato ISO YYYY-MM-DD."
+    },
+    "fim": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de término no formato ISO YYYY-MM-DD. Deve ser >= inicio."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL da fonte original."
+    },
+    "cidade": {
+      "type": "string",
+      "description": "Cidade associada ao evento (derivada da fonte ou do título)."
+    },
+    "verificado": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "1 se a data foi confirmada em fonte oficial, 0 se automática."
+    },
+    "obs": {
+      "type": "string",
+      "description": "Observação/texto extraído na coleta (legado, mantido por compatibilidade)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["conferido", "previsao", "automatico", "desatualizado", "cancelado", "alterado"],
+      "description": "Status de confiabilidade do evento."
+    },
+    "confianca": {
+      "type": "string",
+      "enum": ["conferido", "previsao", "automatico"],
+      "description": "Nível de confiança da informação (não recebe status de revisão como cancelado/alterado)."
+    },
+    "fonte_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL da fonte de onde a data foi coletada (rastreável)."
+    },
+    "fonte_titulo": {
+      "type": "string",
+      "description": "Título da fonte de coleta (rastreável)."
+    },
+    "trecho": {
+      "type": "string",
+      "description": "Trecho do texto-fonte que gerou o evento."
+    },
+    "primeira_verificacao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Primeira vez que o evento foi verificado/coletado."
+    },
+    "ultima_verificacao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Última vez que o evento foi verificado/coletado."
+    },
+    "data_alterada_em": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando a data do evento foi alterada pela última vez (vazio se nunca alterado)."
+    },
+    "observacao": {
+      "type": "string",
+      "description": "Observação de revisão/campo de anotação (legado: obs mantido por compatibilidade)."
+    },
+    "revisado_em": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando uma revisão humana foi feita no evento."
+    },
+    "ativo": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "1 se o evento está ativo (visível por padrão), 0 se ocultado."
+    },
+    "cancelado": {
+      "type": "integer",
+      "enum": [0, 1],
+      "description": "1 se o evento foi cancelado (status=cancelado ou inativo)."
+    },
+    "atualizado_em": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Horário da última atualização do registro."
+    },
+    "primeira_vez": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Legado: primeira vez que o evento apareceu (mantido por compatibilidade)."
+    },
+    "ultima_vez": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Legado: última vez que o evento foi visto (mantido por compatibilidade)."
+    },
+    "ano": {
+      "type": "integer",
+      "description": "Ano do evento (derivado da data de início)."
+    },
+    "categoria": {
+      "type": "string",
+      "description": "Nome amigável do tipo (agenda_rota_universitaria)."
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Descrição para a agenda externa (agenda_rota_universitaria)."
+    },
+    "data_inicio": {
+      "type": "string",
+      "format": "date",
+      "description": "Alias de início para a agenda externa (agenda_rota_universitaria)."
+    },
+    "data_fim": {
+      "type": "string",
+      "format": "date",
+      "description": "Alias de fim para a agenda externa (agenda_rota_universitaria)."
+    },
+    "abrangencia": {
+      "type": "string",
+      "description": "Alias de escopo para a agenda externa (agenda_rota_universitaria)."
+    },
+    "link": {
+      "type": "string",
+      "format": "uri",
+      "description": "Alias de url para a agenda externa (agenda_rota_universitaria)."
+    }
+  },
+  "required": ["id", "instituicao", "tipo", "titulo", "inicio", "fim", "url", "status", "confianca"],
+  "statuses_permitidos": ["conferido", "previsao", "automatico", "desatualizado", "cancelado", "alterado"],
+  "tipos_permitidos": ["isencao", "inscricao", "prova", "resultado", "matricula", "edital", "academico", "evento"],
+  "escopos_permitidos": ["nacional", "regional", "estadual"],
+  "compatibilidade": {
+    "campos_legados_mantidos": ["escopo", "instituicao", "tipo", "titulo", "inicio", "fim", "url", "verificado", "obs", "cidade", "primeira_vez", "ultima_vez", "ano"],
+    "integracao_agenda_externa": "Usar agenda_rota_universitaria.json/.csv com os campos id, titulo, descricao, categoria, data_inicio, data_fim, instituicao, cidade, abrangencia, link, status, atualizado_em.",
+    "ids_estaveis": "O campo id é gerado uma vez no banco (agenda.db) e preservado entre exportações repetidas; não é regenerado a cada execução."
+  }
+}

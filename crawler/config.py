@@ -62,7 +62,10 @@ def validar_config(cfg):
                 raise ValueError('modelo_url requer {ano}, {sem}, {cod} e codigos')
         for key in ('follow_pattern','exigir'):
             if f.get(key):
-                re.compile(f[key])
+                try:
+                    re.compile(f[key])
+                except re.error:
+                    raise ValueError('Regex inválido: ' + key + ' em ' + f['nome'])
         for key in ('delay','intervalo_coleta_horas','max_follow','prioridade','falha_maxima'):
             if key in f and (isinstance(f[key],bool) or not isinstance(f[key],(float,int)) or f[key]<0):
                 raise ValueError('Valor inválido: '+key)

@@ -84,7 +84,10 @@ def extract_dates(text, ref_year):
             continue
         y2 = _ano(m["y2"], ano_ctx)
         y1 = _ano(m["y1"], y2)
-        add(m.span(), _mk(y1, m1, int(m["d1"])), _mk(y2, m2, int(m["d2"])))
+        end_year = y2
+        if not m["y2"] and m2 < m1:
+            end_year = y1 + 1
+        add(m.span(), _mk(y1, m1, int(m["d1"])), _mk(end_year, m2, int(m["d2"])))
     for m in RE_SINGLE_TXT.finditer(text):
         mm = _mes(m["m"])
         if mm and livre(m.span()):

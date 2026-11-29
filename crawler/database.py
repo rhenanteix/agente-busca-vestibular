@@ -37,9 +37,10 @@ def salvar(con, eventos, agora):
                 if changed and e.get('_base'):
                     continue  # Uma base estática não desfaz revisões nem alterações coletadas.
                 if changed and old['status'] != 'cancelado' and old['ativo']:
+                    obs_val = e.get('observacao', e.get('obs', ''))
                     con.execute("UPDATE eventos SET inicio=?,fim=?,status='alterado',confianca='automatico',verificado=0,"
-                                "data_alterada_em=?,ultima_verificacao=?,ultima_vez=?,trecho=?,fonte_titulo=? WHERE id=?",
-                                (e['inicio'], e['fim'], agora, agora, agora, e.get('trecho',e['titulo']), e['titulo'], key))
+                                "data_alterada_em=?,ultima_verificacao=?,ultima_vez=?,trecho=?,fonte_titulo=?,observacao=? WHERE id=?",
+                                (e['inicio'], e['fim'], agora, agora, agora, e.get('trecho',e['titulo']), e['titulo'], obs_val, key))
                     audit(con, key, 'data_alterada', old, record(con,key), agora)
                     novos.append(dict(e, status='alterado', anterior={'inicio':old['inicio'],'fim':old['fim']}))
                 elif not changed:
@@ -53,7 +54,7 @@ def salvar(con, eventos, agora):
                           verificado=int(status=='conferido'), obs=e.get('obs',''), primeira_vez=agora, ultima_vez=agora,
                           status=status, confianca=status, fonte_url=e.get('fonte_url',e['url']),
                           fonte_titulo=e.get('fonte_titulo',e['titulo']), primeira_verificacao=agora, ultima_verificacao=agora,
-                          observacao=e.get('obs',''), ativo=1, identidade=ident, trecho=e.get('trecho',e['titulo']),
+                          observacao=e.get('observacao', e.get('obs', '')), ativo=1, identidade=ident, trecho=e.get('trecho',e['titulo']),
                           ano=int(e['inicio'][:4]))
             con.execute(f"INSERT INTO eventos ({','.join(values)}) VALUES ({','.join('?' for _ in values)})", tuple(values.values()))
             audit(con,key,'created',None,record(con,key),agora)

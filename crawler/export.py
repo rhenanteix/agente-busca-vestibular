@@ -1,5 +1,6 @@
 from .common import *
 from .database import *
+from .webhook import enviar_webhook_snapshot, enviar_webhook_lista_antiga
 # ----------------------------------------------------------------- exportação
 def prazos_proximos(con, hoje, dias):
     lim = (hoje + dt.timedelta(days=dias)).isoformat()
@@ -11,16 +12,24 @@ def prazos_proximos(con, hoje, dias):
 
 def exportar(con, hoje, todos=False, dias_alerta=7):
     SAIDA.mkdir(exist_ok=True)
-    q = "SELECT escopo,instituicao,tipo,titulo,inicio,fim,url,verificado,obs FROM eventos"
+    q = ("SELECT id,escopo,instituicao,tipo,titulo,inicio,fim,url,verificado,obs,"
+         "status,confianca,fonte_url,fonte_titulo,trecho,primeira_verificacao,"
+         "ultima_verificacao,data_alterada_em,observacao,revisado_em,ativo,"
+         "primeira_vez,ultima_vez FROM eventos")
     if not todos:
         q += f" WHERE fim >= '{hoje.isoformat()}'"
     q += " ORDER BY inicio, instituicao"
-    cols = ["escopo", "instituicao", "tipo", "titulo", "inicio", "fim", "url", "verificado", "obs"]
+    cols = ["id","escopo","instituicao","tipo","titulo","inicio","fim","url",
+            "verificado","obs","status","confianca","fonte_url","fonte_titulo",
+            "trecho","primeira_verificacao","ultima_verificacao","data_alterada_em",
+            "observacao","revisado_em","ativo","primeira_vez","ultima_vez"]
     rows = [dict(zip(cols, r)) for r in con.execute(q)]
     for r in rows:
         r["cidade"] = cidade_de(r)
-    cols = cols + ["cidade"]
-    dcols = ["instituicao", "tipo", "titulo", "url", "pub", "primeira_vez"]
+        r["cancelado"] = bool(r["status"] == "cancelado" or not r["ativo"])
+        r["atualizado_em"] = r["ultima_verificacao"] or r["ultima_vez"] or ""
+    cols = cols + ["cidade","cancelado","atualizado_em"]
+    dcols = ["instituicao","tipo","titulo","url","pub","primeira_vez"]
     docs = [dict(zip(dcols, r)) for r in con.execute(
         "SELECT instituicao,tipo,titulo,url,pub,primeira_vez FROM documentos ORDER BY primeira_vez DESC, tipo LIMIT 1500")]
     (SAIDA / "eventos.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -72,14 +81,26 @@ def exportar_agenda(rows):
         prev = (r["obs"] or "").startswith("PREVISÃO")
         status = "previsao" if prev else "conferido" if r["verificado"] else "automatico"
         out.append({
-            "id": hashlib.sha1(f"{r['instituicao']}|{r['tipo']}|{r['inicio']}|{r['fim']}|{r['titulo'][:40]}".encode()).hexdigest()[:12],
+            "id": r.get("id") or hashlib.sha1(f"{r['instituicao']}|{r['tipo']}|{r['inicio']}|{r['fim']}|{r['titulo'][:40]}".encode()).hexdigest()[:12],
             "titulo": r["titulo"] if r["verificado"] else (r["titulo"][:120] if r["instituicao"].startswith("Notícias")
                       else f"{TIPO_PT.get(r['tipo'], r['tipo'])} - {r['instituicao']}"),
             "descricao": (r["obs"] if r["verificado"] else r["titulo"]) or "",
             "categoria": TIPO_PT.get(r["tipo"], r["tipo"]),
             "data_inicio": r["inicio"], "data_fim": r["fim"],
             "instituicao": r["instituicao"], "cidade": r["cidade"], "abrangencia": r["escopo"],
-            "link": r["url"] or "", "status": status, "atualizado_em": agora})
+            "link": r["url"] or "", "status": status, "atualizado_em": agora,
+            "confianca": r.get("confianca", status),
+            "fonte_url": r.get("fonte_url", r.get("url", "")),
+            "fonte_titulo": r.get("fonte_titulo", r.get("titulo", "")),
+            "trecho": r.get("trecho", r.get("titulo", "")),
+            "primeira_verificacao": r.get("primeira_verificacao", ""),
+            "ultima_verificacao": r.get("ultima_verificacao", ""),
+            "data_alterada_em": r.get("data_alterada_em", ""),
+            "observacao": r.get("observacao", r.get("obs", "")),
+            "revisado_em": r.get("revisado_em", ""),
+            "ativo": int(r.get("ativo", 1)),
+            "cancelado": int(bool(r.get("status") == "cancelado" or not r.get("ativo", 1))),
+        })
     (SAIDA / "agenda_rota_universitaria.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     with (SAIDA / "agenda_rota_universitaria.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0].keys()) if out else ["id"])
@@ -87,14 +108,13 @@ def exportar_agenda(rows):
         w.writerows(out)
     url = os.getenv("WEBHOOK_URL")  # opcional: envia o JSON para o seu sistema
     if url and out:
-        try:
-            h = {"Content-Type": "application/json"}
-            if os.getenv("WEBHOOK_TOKEN"):
-                h["Authorization"] = "Bearer " + os.getenv("WEBHOOK_TOKEN")
-            rr = requests.post(url, data=json.dumps(out, ensure_ascii=False).encode("utf-8"), headers=h, timeout=30)
-            print(f"Webhook: HTTP {rr.status_code}")
-        except Exception as e:  # noqa
-            print("Webhook falhou:", e)
+        token = os.getenv("WEBHOOK_TOKEN")
+        if os.getenv("WEBHOOK_STRUCTURED", "0") == "1":
+            # Payload estruturado versionado v1 (snapshot), preservando a lista antiga em items.
+            enviar_webhook_snapshot(url, token, out)
+        else:
+            # Formato antigo: lista direta (compatibilidade com integrações existentes).
+            enviar_webhook_lista_antiga(url, token, out)
     return out
 
 

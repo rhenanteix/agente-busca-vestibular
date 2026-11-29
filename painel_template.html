@@ -6,52 +6,115 @@
 @media(prefers-color-scheme:dark){:root{--bg:#151515;--fg:#ececec;--mut:#9b9b9b;--bd:#333;--ac:#4cc79a;--warn:#ff8a80;--card:#202020;--prev:#e6b450}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 header,main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}.mut{color:var(--mut);font-size:13px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.bar input,.bar select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
-.bar input[type=search]{flex:1;min-width:200px}label{display:flex;align-items:center;gap:4px;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.bar input,.bar select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.bar input[type=search]{flex:1;min-width:200px}label{display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer}
 .tabs button{padding:6px 12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer;font:inherit}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}th{font-size:12px;color:var(--mut);text-transform:uppercase}
-.b{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid var(--bd);white-space:nowrap}.ok{color:var(--ac);border-color:var(--ac)}.auto{color:var(--mut)}.prev{color:var(--prev);border-color:var(--prev)}.urg{color:var(--warn);border-color:var(--warn);font-weight:600}
 a{color:var(--ac)}.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;padding:4px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:12px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ac)}
+.b{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid var(--bd);white-space:nowrap}
+.st-conferido{color:var(--ac);border-color:var(--ac)}
+.st-previsao{color:var(--prev);border-color:var(--prev)}
+.st-automatico{color:var(--mut);border-color:var(--mut)}
+.st-alterado{color:#6a1b9a;border-color:#6a1b9a;font-weight:600}
+.st-cancelado{color:#9e9e9e;border-color:#9e9e9e;text-decoration:line-through}
+.st-desatualizado{color:#b42318;border-color:#b42318;font-weight:600}
+.prox{color:var(--warn);border-color:var(--warn);font-weight:600}
+.none{display:none}
+@media(max-width:640px){header,main{padding:10px}.bar{flex-direction:column;align-items:stretch}.bar input[type=search]{min-width:0}}
 </style></head><body>
 <header><h1>Agenda Vale do Ribeira</h1>
 <div class="mut" id="info"></div>
-<div class="mut"><a href="eventos.ics">Baixar calendário (.ics)</a> · <a href="eventos.csv">CSV</a> · <a href="documentos.csv">Editais/links (CSV)</a> · <a href="prazos_proximos.txt">Prazos próximos</a></div></header>
+<div class="mut"><a href="eventos.ics" class="btn">Baixar calendário (.ics)</a> · <a href="eventos.csv" class="btn">CSV</a> · <a href="documentos.csv" class="btn">Editais/links (CSV)</a> · <a href="prazos_proximos.txt">Prazos próximos</a></div></header>
 <main>
 <div class="tabs"><button id="t1" class="on">Datas</button> <button id="t2">Editais e links</button></div>
 <div class="bar" id="f1">
 <input type="search" id="q" placeholder="Buscar (ex.: Registro, isenção, IFSP, Enem)">
-<select id="esc"><option value="">Todos os níveis</option><option value="nacional">Nacional</option><option value="regional">Vale do Ribeira</option></select>
+<select id="esc"><option value="">Todos os níveis</option></select>
 <select id="tipo"><option value="">Todos os tipos</option><option value="isencao">Isenção</option><option value="inscricao">Inscrição</option><option value="prova">Prova</option><option value="resultado">Resultado</option><option value="matricula">Matrícula</option><option value="edital">Edital</option><option value="academico">Calendário acadêmico</option><option value="evento">Evento</option></select>
-<label><input type="checkbox" id="ver"> só verificados</label></div>
+<select id="stt"><option value="">Todos os status</option><option value="conferido">Conferido</option><option value="previsao">Previsão</option><option value="automatico">Automático</option><option value="desatualizado">Desatualizado</option><option value="alterado">Alterado</option><option value="cancelado">Cancelado</option></select>
+<select id="conf"><option value="">Todas as confianças</option><option value="conferido">Conferido</option><option value="previsao">Previsão</option><option value="automatico">Automático</option></select>
+<select id="inst"><option value="">Todas as instituições</option></select>
+<select id="cidd"><option value="">Todas as cidades</option></select>
+<label><input type="checkbox" id="ver"> só verificados</label>
+<label class="mostrar-cancelados"><input type="checkbox" id="canc"> Exibir cancelados</label>
+</div>
 <div class="bar" id="f2" hidden><input type="search" id="q2" placeholder="Buscar edital ou notícia"></div>
-<div class="wrap"><table id="tb"></table></div>
+<div class="empty" id="empty" class="none mut">Nenhum evento encontrado com os filtros selecionados.</div>
+<div class="wrap"><table id="tb"><thead><tr><th>Data</th><th>Instituição</th><th>Local</th><th>Tipo</th><th>Descrição</th><th>Fonte</th><th>Status</th><th>Atualizado</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
 </main>
 <script>
-const D=%%DADOS%%;const $=s=>document.querySelector(s);const hoje=new Date(D.hoje+"T00:00:00");
+const D=%%DADOS%%;const $=s=>document.querySelector(s);const $$=s=>Array.from(document.querySelectorAll(s));
+const hoje=new Date(D.hoje+"T00:00:00");
 const dias=d=>Math.round((new Date(d+"T00:00:00")-hoje)/864e5);
 const fmt=d=>d.split("-").reverse().join("/");
+const hm=ts=>{if(!ts)return"-";const t=new Date(ts);return isNaN(t)?"-":t.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
 const NOME={isencao:"Isenção",inscricao:"Inscrição",prova:"Prova",resultado:"Resultado",matricula:"Matrícula",edital:"Edital",academico:"Acadêmico",evento:"Evento",noticia:"Notícia",link:"Link"};
-function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
-function link(txt,u){if(!/^https?:\/\//.test(u||""))return el("span",txt);const a=el("a",txt);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
+const STATUS_LABEL={conferido:"Conferido",previsao:"Previsão",automatico:"Automático",desatualizado:"Desatualizado",alterado:"Alterado",cancelado:"Cancelado"};
+function escTxt(t){const e=document.createElement("span");e.textContent=t==null?"":t;return e.innerHTML;}
+function escHtml(t){const e=document.createElement("textarea");e.textContent=t==null?"":t;return e.value;}
+function link(txt,u){if(!u||!/^https?:\/\//.test(String(u)))return el("span",txt||"-");const a=el("a",txt||"-");a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null){if(typeof txt==="string")e.textContent=txt;else e.appendChild(txt)}if(cls)e.className=cls;return e}
+function copiar(txt){if(!txt)return;navigator.clipboard&&navigator.clipboard.writeText(txt)}
+function icsOne(e){
+  const ini=new Date(e.inicio+"T00:00:00");const fim=new Date(e.fim+"T00:00:00");fim.setDate(fim.getDate()+1);
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const uid="e"+e.id+"@agenda-vale";
+  const sum="["+(e.instituicao||"")+"] "+(NOME[e.tipo]||e.tipo)+": "+(e.titulo||"").slice(0,70);
+  const desc=escTxt(e.titulo||"")+" | "+(e.obs||"")+" | "+(e.fonte_url||e.url||"");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Agenda Vale do Ribeira//PT","X-WR-CALNAME:Agenda Vale do Ribeira","X-WR-TIMEZONE:America/Sao_Paulo",
+  "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+ini.toISOString().slice(0,10).replace(/-/g,""),
+  "DTEND;VALUE=DATE:"+fim.toISOString().slice(0,10).replace(/-/g,""),"SUMMARY:"+sum,"DESCRIPTION:"+desc,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+function btnIcs(e){const b=el("button","Calendário","btn");b.title="Adicionar ao calendário";b.onclick=()=>{const blob=new Blob([icsOne(e)],{type:"text/calendar"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(e.titulo||"evento")+".ics";a.click();URL.revokeObjectURL(url);};return b}
+function btnCopiar(e){const u=e.fonte_url||e.url||"-";const b=el("button","Copiar link","btn");b.title="Copiar link da fonte";b.onclick=()=>copiar(u);return b}
+function statusClasse(st){return "b st-"+(st&&STATUS_LABEL[st]?st:"automatico")}
 function head(tb,cols){const tr=el("tr");cols.forEach(c=>tr.append(el("th",c)));const th=el("thead");th.append(tr);tb.append(th)}
 let aba=1;
-function render(){const tb=$("#tb");tb.replaceChildren();
- if(aba===1){head(tb,["Data","Instituição","Local","Tipo","Descrição","Status"]);
-  const q=$("#q").value.toLowerCase(),esc=$("#esc").value,tp=$("#tipo").value,v=$("#ver").checked;let n=0;
-  D.eventos.filter(e=>(!esc||e.escopo===esc)&&(!tp||e.tipo===tp)&&(!v||e.verificado)&&(!q||(e.instituicao+" "+e.titulo+" "+e.obs).toLowerCase().includes(q))).forEach(e=>{n++;
-   const tr=el("tr"),d=dias(e.fim),dd=el("td",null,"dt");
-   dd.textContent=e.inicio===e.fim?fmt(e.inicio):fmt(e.inicio)+" → "+fmt(e.fim);
-   const st=el("td"),prev=(e.obs||"").startsWith("PREVISÃO");
-   st.append(el("span",prev?"previsão":e.verificado?"conferido":"automático","b "+(prev?"prev":e.verificado?"ok":"auto")));
-   if(d>=0&&d<=7&&["inscricao","isencao","matricula"].includes(e.tipo))st.append(" ",el("span",d===0?"fecha hoje":"fecha em "+d+"d","b urg"));
-   const ds=el("td");ds.append(link(e.titulo,e.url));if(e.obs){ds.append(el("div",e.obs,"mut"))}
-   tr.append(dd,el("td",e.instituicao),el("td",e.cidade),el("td",NOME[e.tipo]||e.tipo),ds,st);tb.append(tr)});
-  $("#info").textContent=n+" datas exibidas · atualizado em "+fmt(D.hoje)+" · datas automáticas devem ser conferidas no edital oficial"}
- else{head(tb,["Fonte","Tipo","Título","Visto em"]);const q=$("#q2").value.toLowerCase();let n=0;
-  D.docs.filter(d=>!q||(d.instituicao+" "+d.titulo).toLowerCase().includes(q)).slice(0,600).forEach(d=>{n++;const tr=el("tr");
-   const t=el("td");t.append(link(d.titulo,d.url));tr.append(el("td",d.instituicao),el("td",NOME[d.tipo]||d.tipo),t,el("td",(d.primeira_vez||"").slice(0,10),"dt"));tb.append(tr)});
-  $("#info").textContent=n+" documentos/links (editais, PDFs, notícias)"}}
+function opcoes(vals){const s=new Set();vals.forEach(v=>{if(v)s.add(v)});return [...s].sort()}
+function render(){
+  const tb=$("#tb");const body=tb.querySelector("tbody")||el("tbody");body.replaceChildren();
+  if(aba===1){
+    head(tb,["Data","Instituição","Local","Tipo","Descrição","Fonte","Status","Atualizado","Ações"]);
+    const q=$("#q").value.toLowerCase(),esc=$("#esc").value,tp=$("#tipo").value,st=$("#stt").value,cf=$("#conf").value,inst=$("#inst").value,cid=$("#cidd").value,v=$("#ver").checked,showCanc=$("#canc").checked;
+    const eventos=(D.eventos||[]).filter(e=>{
+      if(!showCanc && (e.status==="cancelado"||!e.ativo))return false;
+      return(!esc||e.escopo===esc)&&(!tp||e.tipo===tp)&&(!st||e.status===st)&&(!cf||e.confianca===cf)&&(!inst||e.instituicao===inst)&&(!cid||e.cidade===cid)&&(!v||e.verificado)&&(!q||(e.instituicao+" "+e.titulo+" "+(e.obs||"")+(e.trecho||"")).toLowerCase().includes(q));
+    }).sort((a,b)=>(a.inicio||"").localeCompare(b.inicio||""));
+    $("#empty").classList.toggle("none",eventos.length>0);
+    $("#info").textContent=eventos.length+" datas exibidas · atualizado em "+fmt(D.hoje)+" · datas automáticas devem ser conferidas no edital oficial";
+    eventos.forEach(e=>{
+      const tr=el("tr"),d=dias(e.fim||e.inicio),dd=el("td",null,"dt");
+      dd.textContent=e.inicio===e.fim?fmt(e.inicio):fmt(e.inicio)+" → "+fmt(e.fim);
+      const sttd=el("td");const lbl=STATUS_LABEL[e.status]||e.status;
+      const sb=el("span",lbl,statusClasse(e.status));
+      sttd.appendChild(sb);
+      if(e.status==="alterado"&&e.data_alterada_em){sttd.appendChild(el("span"," alterado em "+hm(e.data_alterada_em),"mut"))}
+      if(e.revisado_em){sttd.appendChild(el("span"," · revisado humano em "+hm(e.revisado_em),"mut"))}
+      if(d>=0&&d<=7&&["inscricao","isencao","matricula"].includes(e.tipo)){sttd.appendChild(el(" "));sttd.appendChild(el("span",d===0?"fecha hoje":"fecha em "+d+"d","b prox"))}
+      const ds=el("td");ds.appendChild(link(e.titulo,e.url));if(e.obs){ds.appendChild(el("div",e.obs,"mut"));if(e.trecho&&e.trecho!==e.titulo){ds.appendChild(el("div","Trecho: "+escTxt(e.trecho.slice(0,160)),"mut"))}}
+      const ac=el("td");ac.appendChild(btnIcs(e));ac.appendChild(el(" "));ac.appendChild(btnCopiar(e));
+      tr.append(dd,el("td",e.instituicao),el("td",e.cidade),el("td",NOME[e.tipo]||e.tipo),ds,link("Fonte",e.fonte_url||e.url),sttd,el("td",hm(e.atualizado_em),"dt"),ac);tb.append(tr);
+    });
+  }else{
+    head(tb,["Fonte","Tipo","Título","Visto em"]);const q=$("#q2").value.toLowerCase();let n=0;
+    (D.docs||[]).filter(d=>!q||(d.instituicao+" "+d.titulo).toLowerCase().includes(q)).slice(0,600).forEach(d=>{n++;const tr=el("tr");
+    const t=el("td");t.appendChild(link(d.titulo,d.url));tr.append(el("td",d.instituicao),el("td",NOME[d.tipo]||d.tipo),t,el("td",(d.primeira_vez||"").slice(0,10),"dt"));tb.append(tr)});
+    $("#empty").classList.add("none");
+    $("#info").textContent=n+" documentos/links (editais, PDFs, notícias)");
+  }
+  tb.appendChild(body);
+}
+function preencherFiltros(){
+  const ev=D.eventos||[];
+  $("#esc").innerHTML='<option value="">Todos os níveis</option>'+opcoes(ev.map(e=>e.escopo)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
+  $("#inst").innerHTML='<option value="">Todas as instituições</option>'+opcoes(ev.map(e=>e.instituicao)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
+  $("#cidd").innerHTML='<option value="">Todas as cidades</option>'+opcoes(ev.map(e=>e.cidade)).map(v=>`<option value="${escHtml(v)}">${escTxt(v)}</option>`).join("");
+}
 function aba_(n){aba=n;$("#t1").classList.toggle("on",n===1);$("#t2").classList.toggle("on",n===2);$("#f1").hidden=n!==1;$("#f2").hidden=n!==2;render()}
 $("#t1").onclick=()=>aba_(1);$("#t2").onclick=()=>aba_(2);
-["#q","#esc","#tipo","#ver","#q2"].forEach(s=>$(s).addEventListener("input",render));render();
+["#q","#esc","#tipo","#stt","#conf","#inst","#cidd","#ver","#canc","#q2"].forEach(s=>$(s).addEventListener("input",render));
+preencherFiltros();render();
 </script></body></html>

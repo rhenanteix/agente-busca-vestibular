@@ -15,7 +15,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  testes:
+    name: Executar testes automatizados
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Executar testes
+        run: python -m unittest discover -s tests
+
+  check:
+    name: Validar fontes (--check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Validar URLs das fontes
+        run: python crawler.py --check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_TOKEN: ${{ secrets.WEBHOOK_TOKEN }}
+
   atualizar-e-publicar:
+    name: Atualizar eventos, painel e calendário
+    needs: [testes, check]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -36,13 +77,38 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
-      - name: Atualizar eventos, painel e calendário
+      - name: Atualizar eventos, painel, calendário e monitoramento
         run: python crawler.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_TOKEN: ${{ secrets.WEBHOOK_TOKEN }}
+
+      - name: Validar JSON e CSV gerados
+        run: |
+          python - <<'PY'
+          import json, csv, sys
+          from pathlib import Path
+          saida = Path("docs")
+          erros = []
+          for nome in ("eventos.json", "documentos.json", "agenda_rota_universitaria.json"):
+            p = saida / nome
+            if p.exists():
+              json.loads(p.read_text(encoding="utf-8"))
+            else:
+              erros.append(f"Faltando {nome}")
+          for nome in ("eventos.csv", "documentos.csv", "agenda_rota_universitaria.csv"):
+            p = saida / nome
+            if p.exists():
+              list(csv.DictReader(p.open(encoding="utf-8-sig")))
+            else:
+              erros.append(f"Faltando {nome}")
+          if erros:
+            print("::error::" + "; ".join(erros))
+            sys.exit(1)
+          print("JSON e CSV válidos.")
+          PY
 
       - name: Salvar resultados e banco para a próxima execução
         run: |
@@ -52,9 +118,27 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhuma alteração para salvar."
           else
-            git commit -m "Atualiza agenda e painel"
+            git commit -m "Atualiza agenda, painel e monitoramento"
             git push
           fi
+
+      - name: Avisar apenas em falha repetida de fonte
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path("docs/fontes.json")
+          if not p.exists():
+            sys.exit(0)
+          dados = json.loads(p.read_text(encoding="utf-8"))
+          repetidas = [f for f in dados.get("fontes", [])
+                       if f.get("falhas_consecutivas", 0) >= max(1, f.get("falha_maxima", 3))]
+          if repetidas:
+            nomes = ", ".join(f"{f['nome']} ({f['status']})" for f in repetidas)
+            print(f"::warning::Fontes com falhas repetidas: {nomes}")
+          else:
+            print("Nenhuma fonte com falhas repetidas.")
+          PY
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

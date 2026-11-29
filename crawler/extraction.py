@@ -106,6 +106,8 @@ def processar_fonte(fonte, hoje, log=print):
         raise RuntimeError("BLOQUEADO POR ROBOTS")
     r = baixar(url, verify, user_agent=fonte.get("user_agent", UA))
     ctype = r.headers.get("content-type", "").lower()
+    if "html" in ctype and len(r.content) > MAX_HTML_BYTES:
+        raise ValueError("HTML EXCEDE LIMITE")
     eventos, docs = [], []
 
     if fonte.get("tipo") == "rss" or "xml" in ctype:
@@ -135,7 +137,8 @@ def processar_fonte(fonte, hoje, log=print):
             if (seguir and ok_host) or (pat and pat.search(d["url"])):
                 cand.append(d)
         cand.sort(key=lambda d: (d["tipo"] != "edital", ".pdf" not in d["url"].lower()))
-        for d in cand[: fonte.get("max_follow", 12)]:
+        limite = min(int(fonte.get("max_follow", 12)), MAX_LINKS_FOLLOW)
+        for d in cand[:limite]:
             time.sleep(fonte.get("delay", DELAY))
             try:
                 if not (fonte.get("ignora_robots") or fonte.get("ignorar_robots")) and not pode_acessar(d["url"], fonte):
@@ -143,7 +146,10 @@ def processar_fonte(fonte, hoje, log=print):
                 rr = baixar(d["url"], verify, tentativas=2, user_agent=fonte.get("user_agent", UA))
                 if len(rr.content) > MAX_PDF_MB * 1e6:
                     continue
-                if ".pdf" in d["url"].lower() or "pdf" in rr.headers.get("content-type", "").lower():
+                ctype_r = rr.headers.get("content-type", "").lower()
+                if "html" in ctype_r and len(rr.content) > MAX_HTML_BYTES:
+                    continue
+                if ".pdf" in d["url"].lower() or "pdf" in ctype_r:
                     bl = blocos_pdf(rr.content)
                 else:
                     bl, _ = blocos_html(rr.content)
