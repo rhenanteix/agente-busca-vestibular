@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from crawler.quality.states import (
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from crawler.quality.states import (  # noqa: E402
     FRESHNESS_AGING,
     FRESHNESS_FRESH,
     FRESHNESS_STALE,
@@ -22,7 +27,6 @@ from crawler.quality.states import (
     verification_status,
 )
 
-ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 DATA = DOCS / "data"
 REGION = json.loads((ROOT / "config" / "regions" / "vale-do-ribeira.json").read_text(encoding="utf-8"))

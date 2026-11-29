@@ -2,7 +2,7 @@
   "mode": "static_snapshot",
   "source": "docs/fontes.json e docs/eventos.json",
   "scope": "regional",
-  "generated_at": "2026-11-29T22:35:10.915840+00:00",
+  "generated_at": "2026-11-29T22:41:31.354222+00:00",
   "data_reference_at": "2026-11-29T19:23:46+00:00",
   "metrics": {
     "institutions_total": 3,
