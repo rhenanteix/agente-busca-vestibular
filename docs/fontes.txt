@@ -1,12 +1,12 @@
 PARSE_ERROR | FIES | https://acessounico.mec.gov.br/fies | ValueError: HTML NÃO RECONHECIDO
 SEM_NOVIDADES | Fatec Registro | https://fatecregistro.cps.sp.gov.br/ | 
-PARSE_ERROR | IFSP | https://www.ifsp.edu.br/ | ValueError: HTML NÃO RECONHECIDO
+BLOQUEADO_POR_ROBOTS | IFSP | https://www.ifsp.edu.br/ | RuntimeError: BLOQUEADO POR ROBOTS
 HTML NÃO RECONHECIDO | IFSP Campus Registro | https://rgt.ifsp.edu.br/ | ValueError: HTML NÃO RECONHECIDO
 ERRO | IFSP Campus Registro | https://rgt.ifsp.edu.br/portal/ | TypeError: CalendarioAcademico.__init__() got an unexpected keyword argument 'url_pce'
-OK | INEP - ENEM | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem | 
-SEM_NOVIDADES | INEP - Encceja | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja | 
-HTTP_ERROR | INEP - Notícias | https://www.gov.br/inep/pt-br/assuntos/noticias | HttpPolicyError: HTTP 404
-SEM_NOVIDADES | MEC - Notícias | https://www.gov.br/mec/pt-br/assuntos/noticias | 
+TIMEOUT | INEP - ENEM | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem | ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)
+TIMEOUT | INEP - Encceja | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja | ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)
+TIMEOUT | INEP - Notícias | https://www.gov.br/inep/pt-br/assuntos/noticias | ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)
+TIMEOUT | MEC - Notícias | https://www.gov.br/mec/pt-br/assuntos/noticias | ReadTimeout: HTTPSConnectionPool(host='www.gov.br', port=443): Read timed out. (read timeout=10)
 BLOQUEADO_POR_ROBOTS | Notícias (Google News) | https://news.google.com/rss/search?q=%22Vale+do+Ribeira%22+vestibular+OR+faculdade+OR+universidade+OR+inscri%C3%A7%C3%B5es+OR+edital+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419 | RuntimeError: BLOQUEADO POR ROBOTS
 BLOQUEADO_POR_ROBOTS | Notícias (Google News) | https://news.google.com/rss/search?q=%22transporte+universit%C3%A1rio%22+Registro+OR+Iguape+OR+Cajati+OR+Pariquera-A%C3%A7u+OR+Jacupiranga+OR+Eldorado+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419 | RuntimeError: BLOQUEADO POR ROBOTS
 BLOQUEADO_POR_ROBOTS | Notícias (Google News) | https://news.google.com/rss/search?q=Apia%C3%AD+SP+vestibular+OR+faculdade+OR+universit%C3%A1rio+OR+%22transporte+universit%C3%A1rio%22+OR+%22bolsa+de+estudo%22+OR+isen%C3%A7%C3%A3o+OR+enem+when%3A90d&hl=pt-BR&gl=BR&ceid=BR:pt-419 | RuntimeError: BLOQUEADO POR ROBOTS
@@ -56,7 +56,7 @@ SEM_NOVIDADES | Prefeitura de Registro | https://www.registro.sp.gov.br/ |
 HTTP_ERROR | Prefeitura de Sete Barras | https://www.setebarras.sp.gov.br/ | HttpPolicyError: HTTP 403
 PARSE_ERROR | ProUni | https://acessounico.mec.gov.br/prouni | ValueError: HTML NÃO RECONHECIDO
 PARSE_ERROR | SISU | https://acessounico.mec.gov.br/sisu | ValueError: HTML NÃO RECONHECIDO
-SEM NOVIDADES | UNESP Campus Registro | https://www.registro.unesp.br/ | 
+SEM_NOVIDADES | UNESP Campus Registro | https://www.registro.unesp.br/ | 
 SEM NOVIDADES | UNIVR - Centro Universitário do Vale do Ribeira | https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20261.pdf | 
 ERRO | UNIVR - Centro Universitário do Vale do Ribeira | https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20262.pdf | RuntimeError: fonte opcional ausente
 ERRO | UNIVR - Centro Universitário do Vale do Ribeira | https://portal.unisepe.com.br/unisepe/lp/assets/editais/E0001_20271.pdf | RuntimeError: fonte opcional ausente

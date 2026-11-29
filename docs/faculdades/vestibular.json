@@ -26,5 +26,19 @@
     "cursos": "[]",
     "atualizado_em": "2026-11-29T17:17:48+00:00",
     "observacao": null
+  },
+  {
+    "id": "57dc286de3990db2",
+    "instituicao": "UNESP Campus Registro",
+    "edicao": "Próxima edição",
+    "url": "https://www.registro.unesp.br/#!/vestibular",
+    "inscricoes_inicio": null,
+    "inscricoes_fim": null,
+    "prova_data": null,
+    "resultado_data": null,
+    "edital_url": null,
+    "cursos": "[]",
+    "atualizado_em": "2026-11-29T19:22:05+00:00",
+    "observacao": null
   }
 ]
