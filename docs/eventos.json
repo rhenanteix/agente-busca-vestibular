@@ -16,16 +16,16 @@
     "fonte_titulo": "ENEM 2026 - Gabaritos (até o 10º dia útil após 15/11)",
     "trecho": "ENEM 2026 - Gabaritos (até o 10º dia útil após 15/11)",
     "primeira_verificacao": "2026-11-03T03:03:14",
-    "ultima_verificacao": "2026-11-29T05:20:46",
+    "ultima_verificacao": "2026-11-29T05:42:37",
     "data_alterada_em": null,
     "observacao": "PREVISÃO calculada: ~30/11 considerando o feriado de 20/11",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-    "ultima_vez": "2026-11-29T05:20:46",
+    "ultima_vez": "2026-11-29T05:42:37",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T05:20:46"
+    "atualizado_em": "2026-11-29T05:42:37"
   },
   {
     "id": "deff964a5b59aaab",
@@ -212,16 +212,16 @@
     "fonte_titulo": "Vestibular Unesp 2027 (inclui Câmpus Registro) - 2ª fase",
     "trecho": "Vestibular Unesp 2027 (inclui Câmpus Registro) - 2ª fase",
     "primeira_verificacao": "2026-11-03T03:03:14",
-    "ultima_verificacao": "2026-11-29T05:20:46",
+    "ultima_verificacao": "2026-11-29T05:42:37",
     "data_alterada_em": null,
     "observacao": "",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-    "ultima_vez": "2026-11-29T05:20:46",
+    "ultima_vez": "2026-11-29T05:42:37",
     "cidade": "Registro",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T05:20:46"
+    "atualizado_em": "2026-11-29T05:42:37"
   },
   {
     "id": "8788ae9116577e24",
@@ -408,16 +408,16 @@
     "fonte_titulo": "ENEM 2026 - Resultados individuais",
     "trecho": "ENEM 2026 - Resultados individuais",
     "primeira_verificacao": "2026-11-03T03:03:14",
-    "ultima_verificacao": "2026-11-29T05:20:46",
+    "ultima_verificacao": "2026-11-29T05:42:37",
     "data_alterada_em": null,
     "observacao": "PREVISÃO: INEP ainda não fixou a data",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-    "ultima_vez": "2026-11-29T05:20:46",
+    "ultima_vez": "2026-11-29T05:42:37",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T05:20:46"
+    "atualizado_em": "2026-11-29T05:42:37"
   },
   {
     "id": "b0bd7ca63299a25e",
@@ -436,16 +436,16 @@
     "fonte_titulo": "Sisu 2027 - Inscrições",
     "trecho": "Sisu 2027 - Inscrições",
     "primeira_verificacao": "2026-11-03T03:03:14",
-    "ultima_verificacao": "2026-11-29T05:20:46",
+    "ultima_verificacao": "2026-11-29T05:42:37",
     "data_alterada_em": null,
     "observacao": "PREVISÃO: MEC ainda não publicou o cronograma. ProUni 2027.1 e Fies 2027.1 vêm em seguida, sem datas",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-    "ultima_vez": "2026-11-29T05:20:46",
+    "ultima_vez": "2026-11-29T05:42:37",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T05:20:46"
+    "atualizado_em": "2026-11-29T05:42:37"
   },
   {
     "id": "5a352d5a75029a0b",
@@ -548,16 +548,16 @@
     "fonte_titulo": "ENEM 2027 - Inscrições (início)",
     "trecho": "ENEM 2027 - Inscrições (início)",
     "primeira_verificacao": "2026-11-03T03:03:14",
-    "ultima_verificacao": "2026-11-29T05:20:46",
+    "ultima_verificacao": "2026-11-29T05:42:37",
     "data_alterada_em": null,
     "observacao": "PREVISÃO por histórico: edital de 2026 saiu em 22/05 e inscrições abriram em 25/05. Ainda sem edital 2027",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-    "ultima_vez": "2026-11-29T05:20:46",
+    "ultima_vez": "2026-11-29T05:42:37",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T05:20:46"
+    "atualizado_em": "2026-11-29T05:42:37"
   },
   {
     "id": "6f8042e06191502f",
