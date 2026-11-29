@@ -16,27 +16,16 @@
     "fonte_titulo": "ENEM 2026 - Gabaritos (até o 10º dia útil após 15/11)",
     "trecho": "ENEM 2026 - Gabaritos (até o 10º dia útil após 15/11)",
     "primeira_verificacao": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_verificacao": "2026-11-29T01:49:51",
-=======
-    "ultima_verificacao": "2026-11-29T02:35:45",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "ultima_verificacao": "2026-11-29T02:54:38",
     "data_alterada_em": null,
     "observacao": "PREVISÃO calculada: ~30/11 considerando o feriado de 20/11",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_vez": "2026-11-29T01:49:51",
+    "ultima_vez": "2026-11-29T02:54:38",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T01:49:51"
-=======
-    "ultima_vez": "2026-11-29T02:35:45",
-    "cidade": "Todo o Brasil",
-    "cancelado": false,
-    "atualizado_em": "2026-11-29T02:35:45"
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "atualizado_em": "2026-11-29T02:54:38"
   },
   {
     "id": "deff964a5b59aaab",
@@ -223,27 +212,16 @@
     "fonte_titulo": "Vestibular Unesp 2027 (inclui Câmpus Registro) - 2ª fase",
     "trecho": "Vestibular Unesp 2027 (inclui Câmpus Registro) - 2ª fase",
     "primeira_verificacao": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_verificacao": "2026-11-29T01:49:51",
-=======
-    "ultima_verificacao": "2026-11-29T02:35:45",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "ultima_verificacao": "2026-11-29T02:54:38",
     "data_alterada_em": null,
     "observacao": "",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_vez": "2026-11-29T01:49:51",
-    "cidade": "Vale do Ribeira",
-    "cancelado": false,
-    "atualizado_em": "2026-11-29T01:49:51"
-=======
-    "ultima_vez": "2026-11-29T02:35:45",
+    "ultima_vez": "2026-11-29T02:54:38",
     "cidade": "Registro",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T02:35:45"
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "atualizado_em": "2026-11-29T02:54:38"
   },
   {
     "id": "8788ae9116577e24",
@@ -430,27 +408,16 @@
     "fonte_titulo": "ENEM 2026 - Resultados individuais",
     "trecho": "ENEM 2026 - Resultados individuais",
     "primeira_verificacao": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_verificacao": "2026-11-29T01:49:51",
-=======
-    "ultima_verificacao": "2026-11-29T02:35:45",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "ultima_verificacao": "2026-11-29T02:54:38",
     "data_alterada_em": null,
     "observacao": "PREVISÃO: INEP ainda não fixou a data",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_vez": "2026-11-29T01:49:51",
+    "ultima_vez": "2026-11-29T02:54:38",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T01:49:51"
-=======
-    "ultima_vez": "2026-11-29T02:35:45",
-    "cidade": "Todo o Brasil",
-    "cancelado": false,
-    "atualizado_em": "2026-11-29T02:35:45"
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "atualizado_em": "2026-11-29T02:54:38"
   },
   {
     "id": "b0bd7ca63299a25e",
@@ -469,27 +436,16 @@
     "fonte_titulo": "Sisu 2027 - Inscrições",
     "trecho": "Sisu 2027 - Inscrições",
     "primeira_verificacao": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_verificacao": "2026-11-29T01:49:51",
-=======
-    "ultima_verificacao": "2026-11-29T02:35:45",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "ultima_verificacao": "2026-11-29T02:54:38",
     "data_alterada_em": null,
     "observacao": "PREVISÃO: MEC ainda não publicou o cronograma. ProUni 2027.1 e Fies 2027.1 vêm em seguida, sem datas",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_vez": "2026-11-29T01:49:51",
+    "ultima_vez": "2026-11-29T02:54:38",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T01:49:51"
-=======
-    "ultima_vez": "2026-11-29T02:35:45",
-    "cidade": "Todo o Brasil",
-    "cancelado": false,
-    "atualizado_em": "2026-11-29T02:35:45"
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "atualizado_em": "2026-11-29T02:54:38"
   },
   {
     "id": "5a352d5a75029a0b",
@@ -515,11 +471,7 @@
     "ativo": 1,
     "primeira_vez": "2026-11-24T19:48:28",
     "ultima_vez": "2026-11-28T17:15:15",
-<<<<<<< HEAD
-    "cidade": "Vale do Ribeira",
-=======
     "cidade": "Sete Barras",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
     "cancelado": false,
     "atualizado_em": "2026-11-28T17:15:15"
   },
@@ -596,27 +548,16 @@
     "fonte_titulo": "ENEM 2027 - Inscrições (início)",
     "trecho": "ENEM 2027 - Inscrições (início)",
     "primeira_verificacao": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_verificacao": "2026-11-29T01:49:51",
-=======
-    "ultima_verificacao": "2026-11-29T02:35:45",
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "ultima_verificacao": "2026-11-29T02:54:38",
     "data_alterada_em": null,
     "observacao": "PREVISÃO por histórico: edital de 2026 saiu em 22/05 e inscrições abriram em 25/05. Ainda sem edital 2027",
     "revisado_em": null,
     "ativo": 1,
     "primeira_vez": "2026-11-03T03:03:14",
-<<<<<<< HEAD
-    "ultima_vez": "2026-11-29T01:49:51",
+    "ultima_vez": "2026-11-29T02:54:38",
     "cidade": "Todo o Brasil",
     "cancelado": false,
-    "atualizado_em": "2026-11-29T01:49:51"
-=======
-    "ultima_vez": "2026-11-29T02:35:45",
-    "cidade": "Todo o Brasil",
-    "cancelado": false,
-    "atualizado_em": "2026-11-29T02:35:45"
->>>>>>> a508b16407f05e8823d43ab6ff907a2154675e98
+    "atualizado_em": "2026-11-29T02:54:38"
   },
   {
     "id": "6f8042e06191502f",
