@@ -8,8 +8,11 @@ from sqlalchemy.orm import Session
 from api.dependencies import get_session
 from api.schemas import JobOut, PageResponse, Pagination
 from api.security import require_admin
+from crawler.ai.config import get_ai_settings
+from crawler.ai.costs import budget_exceeded
+from crawler.ai.indexing import index_document_by_url, index_pending_documents
 from crawler.jobs import create_job
-from crawler.persistence.models import Execucao, Fonte, Revisao
+from crawler.persistence.models import Documento, Execucao, Fonte, Revisao
 from crawler.persistence.repositories import FonteRepository, JobRepository
 from crawler.services.review import apply_review
 
@@ -75,6 +78,26 @@ def create_crawl_job(fonte: str | None = None, session: Session = Depends(get_se
     job = create_job(session, tipo="crawl", fonte=fonte, prioridade=1)
     session.commit()
     return JobOut(id=job.id, tipo=job.tipo, status=job.status, fonte=job.fonte, tentativas=job.tentativas)
+
+
+@router.post("/ai/index")
+def index_ai_documents(
+    documento_id: str | None = None,
+    limit: int = Query(20, ge=1, le=200),
+    session: Session = Depends(get_session),
+):
+    settings = get_ai_settings()
+    if budget_exceeded(session, settings.daily_budget_usd, settings.monthly_budget_usd):
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="Orçamento de IA excedido")
+    if documento_id:
+        documento = session.get(Documento, documento_id)
+        if not documento:
+            raise HTTPException(status_code=404, detail="Documento não encontrado")
+        result = index_document_by_url(session, documento, settings)
+    else:
+        result = index_pending_documents(session, settings, limit=limit)
+    session.commit()
+    return result
 
 
 @router.get("/jobs/{job_id}", response_model=JobOut)

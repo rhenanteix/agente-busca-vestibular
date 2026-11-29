@@ -4,6 +4,8 @@ from __future__ import annotations
 import os
 import time
 
+from crawler.ai.config import load_ai_settings
+from crawler.ai.indexing import index_pending_documents
 from crawler.jobs import claim_job, complete_job, fail_job, recover_abandoned
 from crawler.observability import configure_logging, get_logger, set_job_id
 from crawler.persistence.database import create_db_engine, make_session_factory
@@ -23,6 +25,14 @@ def _run_crawl(job) -> dict:
     return {"source": job.fonte, "exit_code": code}
 
 
+def _index_after_crawl(session) -> dict:
+    if os.getenv("AI_INDEX_ON_CRAWL", "1") != "1":
+        return {"indexed": 0, "skipped": True}
+    settings = load_ai_settings()
+    limit = int(os.getenv("AI_INDEX_LIMIT", "20"))
+    return index_pending_documents(session, settings, limit=limit)
+
+
 def process_one(engine) -> bool:
     factory = make_session_factory(engine)
     with factory() as session:
@@ -36,6 +46,8 @@ def process_one(engine) -> bool:
         try:
             if job.tipo == "crawl":
                 result = _run_crawl(job)
+                if result.get("exit_code") in (0, None):
+                    result["indexing"] = _index_after_crawl(session)
             else:
                 raise ValueError(f"Tipo de job não suportado: {job.tipo}")
             if result.get("exit_code") not in (0, None):

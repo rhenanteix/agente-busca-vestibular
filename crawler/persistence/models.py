@@ -453,3 +453,118 @@ class CacheEntry(Base):
     expires_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (Index("ix_cache_expires", "expires_em"),)
+
+
+class DocumentExtraction(Base):
+    __tablename__ = "document_extractions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    document_version_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    categorias: Mapped[list[str] | None] = mapped_column(JSON)
+    dados: Mapped[dict | None] = mapped_column(JSON)
+    evidencias: Mapped[dict | None] = mapped_column(JSON)
+    metodo: Mapped[str] = mapped_column(String(40), default="deterministico")
+    status_validacao: Mapped[str] = mapped_column(String(40), default="pendente")
+    prompt_version: Mapped[str | None] = mapped_column(String(80))
+    modelo: Mapped[str | None] = mapped_column(String(120))
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_document_extractions_document", "document_id"),
+        Index("ix_document_extractions_hash", "content_hash"),
+        Index("ix_document_extractions_status", "status_validacao"),
+    )
+
+
+class DocumentChunk(Base):
+    __tablename__ = "document_chunks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    document_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    document_version_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    page_start: Mapped[int | None] = mapped_column(Integer)
+    page_end: Mapped[int | None] = mapped_column(Integer)
+    section: Mapped[str | None] = mapped_column(String(300))
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    token_count: Mapped[int] = mapped_column(Integer, default=0)
+    metadados: Mapped[dict | None] = mapped_column(JSON)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_document_chunks_document", "document_id"),
+        Index("ix_document_chunks_hash", "content_hash"),
+        Index("ix_document_chunks_version", "document_version_id"),
+    )
+
+
+class DocumentEmbedding(Base):
+    __tablename__ = "document_embeddings"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    chunk_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    embedding: Mapped[list[float] | None] = mapped_column(JSON)
+    provider: Mapped[str] = mapped_column(String(80), nullable=False)
+    model: Mapped[str] = mapped_column(String(120), nullable=False)
+    dimensions: Mapped[int] = mapped_column(Integer, nullable=False)
+    model_version: Mapped[str] = mapped_column(String(80), default="v1")
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_document_embeddings_chunk", "chunk_id"),
+        Index("ix_document_embeddings_model", "provider", "model", "model_version"),
+    )
+
+
+class AIProcessingRun(Base):
+    __tablename__ = "ai_processing_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    document_id: Mapped[str | None] = mapped_column(String(36))
+    job_id: Mapped[str | None] = mapped_column(String(36))
+    operacao: Mapped[str] = mapped_column(String(80), nullable=False)
+    provider: Mapped[str] = mapped_column(String(80), nullable=False)
+    model: Mapped[str] = mapped_column(String(120), nullable=False)
+    prompt_version: Mapped[str | None] = mapped_column(String(80))
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    custo_estimado: Mapped[float] = mapped_column(Float, default=0.0)
+    duracao: Mapped[float | None] = mapped_column(Float)
+    status: Mapped[str] = mapped_column(String(40), default="ok")
+    erro: Mapped[str | None] = mapped_column(Text)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_ai_processing_runs_document", "document_id"),
+        Index("ix_ai_processing_runs_job", "job_id"),
+        Index("ix_ai_processing_runs_created", "criado_em"),
+    )
+
+
+class AIUsage(Base):
+    __tablename__ = "ai_usage"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    provider: Mapped[str] = mapped_column(String(80), nullable=False)
+    model: Mapped[str] = mapped_column(String(120), nullable=False)
+    operacao: Mapped[str] = mapped_column(String(80), nullable=False)
+    document_id: Mapped[str | None] = mapped_column(String(36))
+    job_id: Mapped[str | None] = mapped_column(String(36))
+    session_id: Mapped[str | None] = mapped_column(String(64))
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    embeddings: Mapped[int] = mapped_column(Integer, default=0)
+    requisicoes: Mapped[int] = mapped_column(Integer, default=1)
+    custo_estimado: Mapped[float] = mapped_column(Float, default=0.0)
+    cache_hit: Mapped[int] = mapped_column(Integer, default=0)
+    criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_ai_usage_created", "criado_em"),
+        Index("ix_ai_usage_provider", "provider", "model"),
+        Index("ix_ai_usage_session", "session_id"),
+    )

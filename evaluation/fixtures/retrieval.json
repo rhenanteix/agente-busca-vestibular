@@ -1,0 +1,35 @@
+[
+  {
+    "id": "doc-vestibular",
+    "title": "Vestibular IFSP 2027",
+    "text": "Processo seletivo IFSP 2027 com inscrições abertas e cursos técnicos integrados.",
+    "query": "vestibular IFSP inscrições abertas",
+    "expected_id": "doc-vestibular",
+    "source_url": "https://example.org/ifsp",
+    "instituicao_id": "i-ifsp",
+    "published_at": "2026-11-01",
+    "section": "processo seletivo"
+  },
+  {
+    "id": "doc-bolsa",
+    "title": "Bolsa de auxílio Fatec",
+    "text": "Bolsa de auxílio estudantil para estudantes de baixa renda da Fatec Registro.",
+    "query": "bolsa auxílio estudantil Fatec",
+    "expected_id": "doc-bolsa",
+    "source_url": "https://example.org/fatec-bolsa",
+    "instituicao_id": "i-fatec",
+    "published_at": "2026-11-02",
+    "section": "bolsa"
+  },
+  {
+    "id": "doc-calendario",
+    "title": "Calendário acadêmico UNESP",
+    "text": "Calendário acadêmico 2027 da UNESP com início das aulas em março.",
+    "query": "calendário acadêmico UNESP março",
+    "expected_id": "doc-calendario",
+    "source_url": "https://example.org/unesp-calendario",
+    "instituicao_id": "i-unesp",
+    "published_at": "2026-11-03",
+    "section": "calendário"
+  }
+]

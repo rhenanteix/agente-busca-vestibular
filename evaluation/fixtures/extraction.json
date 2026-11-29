@@ -1,0 +1,41 @@
+[
+  {
+    "id": "doc-exemplo-1",
+    "text": "Edital 2027\nInstituição: UNESP\nCidade: Registro\nEstado: SP\nInscrições até 15/01/2027.\nTaxa: R$ 50,00\n10 vagas",
+    "source_url": "https://example.org/edital-1",
+    "instituicao": "UNESP",
+    "expected": {
+      "instituicao": "UNESP",
+      "cidade": "Registro",
+      "estado": "SP",
+      "inscricoes_fim": "2027-01-15",
+      "taxa_inscricao": "R$ 50,00",
+      "vagas": "10"
+    }
+  },
+  {
+    "id": "doc-exemplo-2",
+    "text": "Retificação do edital 2027\nInstituição: IFSP\nCidade: Registro\nEstado: SP\nProrrogação das inscrições até 22/01/2027.",
+    "source_url": "https://example.org/edital-2",
+    "instituicao": "IFSP",
+    "expected": {
+      "instituicao": "IFSP",
+      "cidade": "Registro",
+      "estado": "SP",
+      "inscricoes_fim": "2027-01-22",
+      "retificacao": true
+    }
+  },
+  {
+    "id": "doc-exemplo-3",
+    "text": "Bolsa de auxílio estudantil\nInstituição: Fatec\nCidade: Registro\nEstado: SP\nInscrições até 05/02/2027.",
+    "source_url": "https://example.org/bolsa-1",
+    "instituicao": "Fatec",
+    "expected": {
+      "instituicao": "Fatec",
+      "cidade": "Registro",
+      "estado": "SP",
+      "inscricoes_fim": "2027-02-05"
+    }
+  }
+]

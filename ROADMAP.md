@@ -22,4 +22,15 @@
 - [x] Migração SQLite→PostgreSQL sem apagar `agenda.db`.
 - [x] Docker Compose, CI e testes da Fase 2.
 - [ ] Integração completa do crawler legado com persistência PostgreSQL.
-- [ ] LLM/RAG e recuperação assistida de fontes.
+- [x] LLM/RAG e recuperação assistida de fontes.
+
+## Fase 3 - IA e recuperação assistida
+
+- [x] Processamento e extração de documentos com evidências.
+- [x] Chunking, embeddings e busca híbrida.
+- [x] RAG com citações e fallback determinístico.
+- [x] Agentes, ferramentas e orquestração limitada.
+- [x] Segurança, custos, observabilidade e memória.
+- [x] Avaliação determinística e relatório.
+- [x] Indexação no worker e endpoint administrativo.
+- [ ] Validação final em PostgreSQL/pgvector real.
