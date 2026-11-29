@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml/badge.svg)](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml)
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-pending-lightgrey)](https://github.com/rhenanteix/agente-busca-vestibular)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](https://github.com/rhenanteix/agente-busca-vestibular/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-MVP%20funcional-brightgreen)](https://github.com/rhenanteix/agente-busca-vestibular)
 
@@ -324,7 +324,7 @@ Issues são bem-vindas para bugs, novas fontes e melhorias de documentação.
 
 ## Licença
 
-[LICENÇA]
+MIT. Consulte [LICENSE](LICENSE).
 
 ## Contato
 
