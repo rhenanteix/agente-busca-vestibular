@@ -104,7 +104,7 @@ function render(){
     (D.docs||[]).filter(d=>!q||(d.instituicao+" "+d.titulo).toLowerCase().includes(q)).slice(0,600).forEach(d=>{n++;const tr=el("tr");
     const t=el("td");t.appendChild(link(d.titulo,d.url));tr.append(el("td",d.instituicao),el("td",NOME[d.tipo]||d.tipo),t,el("td",(d.primeira_vez||"").slice(0,10),"dt"));tb.append(tr)});
     $("#empty").classList.add("none");
-    $("#info").textContent=n+" documentos/links (editais, PDFs, notícias)");
+    $("#info").textContent=n+" documentos/links (editais, PDFs, notícias)";
   }
   tb.appendChild(body);
 }
