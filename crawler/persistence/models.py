@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     DateTime,
     Float,
     ForeignKey,
@@ -567,4 +568,98 @@ class AIUsage(Base):
         Index("ix_ai_usage_created", "criado_em"),
         Index("ix_ai_usage_provider", "provider", "model"),
         Index("ix_ai_usage_session", "session_id"),
+    )
+
+
+class Oportunidade(Base):
+    __tablename__ = "oportunidades"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    instituicao_id: Mapped[str | None] = mapped_column(
+        ForeignKey("instituicoes.id", ondelete="SET NULL")
+    )
+    processo_seletivo_id: Mapped[str | None] = mapped_column(
+        ForeignKey("processos_seletivos.id", ondelete="SET NULL")
+    )
+    fonte_id: Mapped[str | None] = mapped_column(ForeignKey("fontes.id", ondelete="SET NULL"))
+    tipo: Mapped[str] = mapped_column(String(80), nullable=False)
+    categoria: Mapped[str | None] = mapped_column(String(80))
+    titulo: Mapped[str] = mapped_column(String(500), nullable=False)
+    descricao: Mapped[str | None] = mapped_column(Text)
+    area: Mapped[str | None] = mapped_column(String(120))
+    modalidade: Mapped[str | None] = mapped_column(String(80))
+    turno: Mapped[str | None] = mapped_column(String(80))
+    gratuito: Mapped[bool] = mapped_column(Boolean, default=True)
+    valor: Mapped[str | None] = mapped_column(String(80))
+    requisitos: Mapped[str | None] = mapped_column(Text)
+    inscricoes_inicio: Mapped[str | None] = mapped_column(String(40))
+    inscricoes_fim: Mapped[str | None] = mapped_column(String(40))
+    link_oficial: Mapped[str | None] = mapped_column(String(1000))
+    evidencia: Mapped[dict | None] = mapped_column(JSON)
+    confianca: Mapped[str] = mapped_column(String(40), default="automatico")
+    situacao: Mapped[str] = mapped_column(String(40), default="publicado")
+    ultima_verificacao: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_oportunidades_instituicao", "instituicao_id"),
+        Index("ix_oportunidades_tipo", "tipo"),
+        Index("ix_oportunidades_area", "area"),
+        Index("ix_oportunidades_modalidade", "modalidade"),
+        Index("ix_oportunidades_gratuito", "gratuito"),
+        Index("ix_oportunidades_situacao", "situacao"),
+        Index("ix_oportunidades_prazo", "inscricoes_fim"),
+        Index("ix_oportunidades_atualizado", "atualizado_em"),
+    )
+
+
+class Programa(Base):
+    __tablename__ = "programas"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    instituicao_id: Mapped[str | None] = mapped_column(
+        ForeignKey("instituicoes.id", ondelete="SET NULL")
+    )
+    nome: Mapped[str] = mapped_column(String(300), nullable=False)
+    tipo: Mapped[str | None] = mapped_column(String(80))
+    categoria: Mapped[str | None] = mapped_column(String(80))
+    area: Mapped[str | None] = mapped_column(String(120))
+    modalidade: Mapped[str | None] = mapped_column(String(80))
+    descricao: Mapped[str | None] = mapped_column(Text)
+    gratuito: Mapped[bool] = mapped_column(Boolean, default=True)
+    link_oficial: Mapped[str | None] = mapped_column(String(1000))
+    evidencia: Mapped[dict | None] = mapped_column(JSON)
+    situacao: Mapped[str] = mapped_column(String(40), default="ativo")
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_programas_instituicao", "instituicao_id"),
+        Index("ix_programas_tipo", "tipo"),
+        Index("ix_programas_categoria", "categoria"),
+        Index("ix_programas_area", "area"),
+        Index("ix_programas_situacao", "situacao"),
+    )
+
+
+class Noticia(Base):
+    __tablename__ = "noticias"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    instituicao_id: Mapped[str | None] = mapped_column(
+        ForeignKey("instituicoes.id", ondelete="SET NULL")
+    )
+    fonte_id: Mapped[str | None] = mapped_column(ForeignKey("fontes.id", ondelete="SET NULL"))
+    titulo: Mapped[str] = mapped_column(String(500), nullable=False)
+    resumo: Mapped[str | None] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(String(1000), nullable=False)
+    categoria: Mapped[str | None] = mapped_column(String(80))
+    publicado_em: Mapped[str | None] = mapped_column(String(40))
+    situacao: Mapped[str] = mapped_column(String(40), default="publicado")
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    __table_args__ = (
+        Index("ix_noticias_instituicao", "instituicao_id"),
+        Index("ix_noticias_categoria", "categoria"),
+        Index("ix_noticias_publicado", "publicado_em"),
+        Index("ix_noticias_atualizado", "atualizado_em"),
     )

@@ -17,7 +17,10 @@ from .models import (
     Fonte,
     Institution,
     Job,
+    Noticia,
+    Oportunidade,
     ProcessoSeletivo,
+    Programa,
 )
 
 
@@ -159,3 +162,31 @@ class JobRepository(Repository):
     model = Job
     allowed_sort = {"id", "tipo", "fonte", "prioridade", "status", "criado_em", "finalizado_em"}
     default_sort = "criado_em"
+
+
+class OportunidadeRepository(Repository):
+    model = Oportunidade
+    allowed_sort = {
+        "id", "instituicao_id", "processo_seletivo_id", "tipo", "categoria", "titulo",
+        "area", "modalidade", "turno", "gratuito", "situacao", "inscricoes_inicio",
+        "inscricoes_fim", "atualizado_em",
+    }
+    default_sort = "inscricoes_fim"
+
+
+class ProgramaRepository(Repository):
+    model = Programa
+    allowed_sort = {
+        "id", "instituicao_id", "nome", "tipo", "categoria", "area", "modalidade",
+        "gratuito", "situacao", "atualizado_em",
+    }
+    default_sort = "nome"
+
+
+class NoticiaRepository(Repository):
+    model = Noticia
+    allowed_sort = {
+        "id", "instituicao_id", "fonte_id", "titulo", "categoria", "publicado_em",
+        "situacao", "atualizado_em",
+    }
+    default_sort = "publicado_em"

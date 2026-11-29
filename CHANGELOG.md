@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 - Fase 4
+
+- Domínios educacionais `oportunidades`, `programas` e `noticias`.
+- Adaptadores extensíveis com registro e exemplo.
+- Endpoints `/oportunidades`, `/programas`, `/noticias`, `/municipios`, `/indicadores`, `/metadata/*`.
+- Datasets JSON/CSV/JSONL com manifesto, checksum e ETag.
+- Feed incremental `/changes`.
+- SDK Python e TypeScript, CLI `rota` e MCP Server.
+- Landing page estática, governança, privacidade e self-hosting.
+- CI ampliado e OpenAPI exportável.
+
 ## 2.1.0 - Fase 2
 
 - PostgreSQL/SQLAlchemy/Alembic com migração idempotente do SQLite legado.

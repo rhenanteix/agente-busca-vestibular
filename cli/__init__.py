@@ -1,0 +1,1 @@
+"""CLI pública Rota."""

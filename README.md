@@ -1,7 +1,7 @@
 # Agenda Universitária - Vale do Ribeira
 
 [![CI](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml/badge.svg)](https://github.com/rhenanteix/agente-busca-vestibular/actions/workflows/ci.yml)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-blue)](https://github.com/rhenanteix/agente-busca-vestibular/releases)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](https://github.com/rhenanteix/agente-busca-vestibular/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-MVP%20funcional-brightgreen)](https://github.com/rhenanteix/agente-busca-vestibular)
@@ -12,7 +12,7 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 
 **Público-alvo:** estudantes, famílias, escolas, organizações de apoio e integradores que precisam acompanhar prazos educacionais.
 
-**Status:** MVP funcional. Fase 1 estável; Fase 2 implementada com PostgreSQL, FastAPI, jobs e migração do legado.
+**Status:** MVP funcional. Fases 1–3 implementadas; Fase 4 API-first/open source em entrega, com SDKs Python/TypeScript, CLI, MCP, datasets e landing page.
 
 ## Índice
 
@@ -49,6 +49,9 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 - Migração idempotente de SQLite para PostgreSQL.
 - Logging JSON e métricas Prometheus opcionais.
 - Docker Compose com PostgreSQL, migração, API e worker.
+- Domínios educacionais ampliados: oportunidades, programas e notícias.
+- Adaptadores extensíveis, datasets versionados e feed incremental.
+- SDKs Python/TypeScript, CLI `rota`, MCP Server e landing page estática.
 
 ## Demonstração
 
