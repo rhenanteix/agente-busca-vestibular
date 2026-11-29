@@ -23,5 +23,16 @@ class TestCampusIntegration(unittest.TestCase):
         con.close()
 
 
+    def test_exporta_campus_sem_tabelas_inicia_schema(self):
+        tmp = Path(tempfile.mkdtemp())
+        import crawler.campus_export as ce
+        ce.FACULDADES_DIR = tmp
+        con = conectar(":memory:")
+        exportar_campus(con, dt.date(2026, 11, 29))
+        self.assertTrue((tmp / "cursos.json").exists())
+        self.assertTrue((tmp / "instituicoes.json").exists())
+        con.close()
+
+
 if __name__ == "__main__":
     unittest.main()

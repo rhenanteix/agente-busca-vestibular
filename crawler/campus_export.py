@@ -5,7 +5,7 @@ import csv
 import datetime as dt
 import json
 
-from .campus_database import carregar_tudo_campus
+from .campus_database import carregar_tudo_campus, inicializar_campus_db
 from .common import SAIDA, csv_seguro, utc_now
 
 FACULDADES_DIR = SAIDA / "faculdades"
@@ -39,6 +39,7 @@ def _csv(nome, dados):
 
 
 def exportar_campus(con, hoje, instituicoes: list = None):
+    inicializar_campus_db(con)
     FACULDADES_DIR.mkdir(parents=True, exist_ok=True)
     dados = carregar_tudo_campus(con)
     if instituicoes:
