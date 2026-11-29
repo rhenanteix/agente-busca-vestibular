@@ -1,410 +1,423 @@
 {
- "_ajuda": "escopo: nacional | regional (Vale do Ribeira). categoria: educacao (datas de vestibular/editais) | faculdade (idem + eventos e calendário acadêmico). cidade: cidade fixa da fonte. Rode 'python3 crawler.py --check' para validar URLs.",
- "municipios": [
-  "Apiaí",
-  "Barra do Chapéu",
-  "Barra do Turvo",
-  "Cajati",
-  "Cananéia",
-  "Eldorado",
-  "Iguape",
-  "Ilha Comprida",
-  "Iporanga",
-  "Itaóca",
-  "Itapirapuã Paulista",
-  "Itariri",
-  "Jacupiranga",
-  "Juquiá",
-  "Juquitiba",
-  "Miracatu",
-  "Pariquera-Açu",
-  "Pedro de Toledo",
-  "Registro",
-  "Ribeira",
-  "São Lourenço da Serra",
-  "Sete Barras",
-  "Tapiraí"
- ],
- "gnews_por_municipio": [
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "{m} SP vestibular OR faculdade OR universitário OR \"transporte universitário\" OR \"bolsa de estudo\" OR isenção OR enem"
-  }
- ],
- "gnews_gerais": [
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "\"Vale do Ribeira\" vestibular OR faculdade OR universidade OR inscrições OR edital"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "IFSP Registro processo seletivo OR edital OR inscrições OR evento"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "Unesp Registro vestibular OR evento OR aula inaugural OR semana"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "UNIVR Registro vestibular OR inscrições OR evento OR processo seletivo"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "Univesp polo Registro OR Iguape OR Cajati OR Pariquera vestibular"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "Etec OR Fatec Registro OR Iguape OR Cajati OR Jacupiranga OR Pariquera vestibulinho OR vestibular"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "\"transporte universitário\" Registro OR Iguape OR Cajati OR Pariquera-Açu OR Jacupiranga OR Eldorado"
-  },
-  {
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "consulta": "bolsa universitária OR \"rota universitária\" \"Vale do Ribeira\""
-  },
-  {
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "consulta": "Enem 2027 inscrições OR isenção OR edital"
-  },
-  {
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "consulta": "Sisu 2027 OR ProUni 2027 OR Fies 2027 cronograma"
-  },
-  {
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "consulta": "Encceja 2026 OR 2027 inscrições OR datas"
-  }
- ],
- "fontes": [
-  {
-   "nome": "INEP - ENEM",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem",
-   "follow_pattern": "gov\\.br/inep/.*(enem|edital|isenc)",
-   "max_follow": 15
-  },
-  {
-   "nome": "INEP - Encceja",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja"
-  },
-  {
-   "nome": "INEP - Notícias",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://www.gov.br/inep/pt-br/assuntos/noticias",
-   "follow_pattern": "noticias/(enem|encceja|inscric|isenc)",
-   "max_follow": 10
-  },
-  {
-   "nome": "MEC - Notícias",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://www.gov.br/mec/pt-br/assuntos/noticias",
-   "follow_pattern": "noticias/.*(enem|sisu|prouni|fies|inscric|isenc)",
-   "max_follow": 10
-  },
-  {
-   "nome": "Portal Único (Sisu/ProUni/Fies)",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://acessounico.mec.gov.br/"
-  },
-  {
-   "nome": "SISU",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://acessounico.mec.gov.br/sisu"
-  },
-  {
-   "nome": "ProUni",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://acessounico.mec.gov.br/prouni"
-  },
-  {
-   "nome": "FIES",
-   "escopo": "nacional",
-   "categoria": "educacao",
-   "url": "https://acessounico.mec.gov.br/fies"
-  },
-  {
-   "nome": "IFSP",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.ifsp.edu.br/",
-   "cidade": "Registro",
-   "follow_pattern": "ifsp\\.edu\\.br/.*(processo-seletivo|ingresso|edital|selecao)",
-   "max_follow": 12,
-   "_nota": "Processo seletivo do IFSP (o Campus Registro participa)"
-  },
-  {
-   "nome": "IFSP Campus Registro",
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "url": "https://rgt.ifsp.edu.br/",
-   "cidade": "Registro",
-   "max_follow": 20
-  },
-  {
-   "nome": "Unesp / Vunesp",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.vunesp.com.br/",
-   "cidade": "Registro",
-   "max_follow": 12,
-   "_nota": "Vestibular Unesp (Câmpus Registro participa)"
-  },
-  {
-   "nome": "Unesp Campus Registro",
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "url": "https://registro.unesp.br/",
-   "cidade": "Registro",
-   "max_follow": 20
-  },
-  {
-   "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
-   "escopo": "regional",
-   "categoria": "faculdade",
-   "url": "https://portal.unisepe.com.br/univr/",
-   "cidade": "Registro",
-   "max_follow": 25,
-   "dominios_extras": [
-    "portal.unisepe.com.br",
-    "unisepe.com.br"
-   ]
-  },
-  {
-   "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "",
-   "cidade": "Registro",
-   "modelo_url": "https://portal.unisepe.com.br/unisepe/lp/assets/editais/{cod}_{ano}{sem}.pdf",
-   "codigos": [
-    "E0001",
-    "E0002",
-    "E0003",
-    "E0004"
-   ],
-   "_nota": "Tenta os editais por nome de arquivo (E0003_20271.pdf = 2027/1). Se não existir, ignora"
-  },
-  {
-   "nome": "Prefeitura de Registro",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.registro.sp.gov.br/",
-   "cidade": "Registro",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "registro\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Iguape",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.iguape.sp.gov.br/",
-   "cidade": "Iguape",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "iguape\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Cananéia",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.cananeia.sp.gov.br/",
-   "cidade": "Cananéia",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "cananeia\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Jacupiranga",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.jacupiranga.sp.gov.br/",
-   "cidade": "Jacupiranga",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "jacupiranga\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Eldorado",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.eldorado.sp.gov.br/",
-   "cidade": "Eldorado",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "eldorado\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Miracatu",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.miracatu.sp.gov.br/",
-   "cidade": "Miracatu",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "miracatu\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Sete Barras",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.setebarras.sp.gov.br/",
-   "cidade": "Sete Barras",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "setebarras\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Ilha Comprida",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.ilhacomprida.sp.gov.br/",
-   "cidade": "Ilha Comprida",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "ilhacomprida\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Cajati",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.cajati.sp.gov.br/",
-   "cidade": "Cajati",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "cajati\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Pariquera-Açu",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.pariqueraacu.sp.gov.br/",
-   "cidade": "Pariquera-Açu",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "pariqueraacu\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Juquiá",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.juquia.sp.gov.br/",
-   "cidade": "Juquiá",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "juquia\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Prefeitura de Pedro de Toledo",
-   "escopo": "regional",
-   "categoria": "educacao",
-   "url": "https://www.pedrodetoledo.sp.gov.br/",
-   "cidade": "Pedro de Toledo",
-   "seguir": false,
-   "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
-   "follow_pattern": "pedrodetoledo\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
-   "max_follow": 8,
-   "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
-  },
-  {
-   "nome": "Fuvest (USP)",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://www.fuvest.br/",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "Unicamp (Comvest)",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://www.comvest.unicamp.br/",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "UFSCar",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://www.vestibular.ufscar.br/",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "Unifesp",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://www.unifesp.br/vestibular",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "Etec - Vestibulinho",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://vestibulinho.etec.sp.gov.br/",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "Fatec - Vestibular",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://www.vestibularfatec.com.br/",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  },
-  {
-   "nome": "Univesp",
-   "escopo": "estadual",
-   "categoria": "educacao",
-   "url": "https://univesp.br/vestibular",
-   "ativo": false,
-   "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
-  }
- ]
+  "_ajuda": "escopo: nacional | regional (Vale do Ribeira). categoria: educacao (datas de vestibular/editais) | faculdade (idem + eventos e calendário acadêmico). cidade: cidade fixa da fonte. Rode 'python3 crawler.py --check' para validar URLs.",
+  "municipios": [
+    "Apiaí",
+    "Barra do Chapéu",
+    "Barra do Turvo",
+    "Cajati",
+    "Cananéia",
+    "Eldorado",
+    "Iguape",
+    "Ilha Comprida",
+    "Iporanga",
+    "Itaóca",
+    "Itapirapuã Paulista",
+    "Itariri",
+    "Jacupiranga",
+    "Juquiá",
+    "Juquitiba",
+    "Miracatu",
+    "Pariquera-Açu",
+    "Pedro de Toledo",
+    "Registro",
+    "Ribeira",
+    "São Lourenço da Serra",
+    "Sete Barras",
+    "Tapiraí"
+  ],
+  "gnews_por_municipio": [
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "{m} SP vestibular OR faculdade OR universitário OR \"transporte universitário\" OR \"bolsa de estudo\" OR isenção OR enem"
+    }
+  ],
+  "gnews_gerais": [
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "\"Vale do Ribeira\" vestibular OR faculdade OR universidade OR inscrições OR edital"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "IFSP Registro processo seletivo OR edital OR inscrições OR evento"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "Unesp Registro vestibular OR evento OR aula inaugural OR semana"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "UNIVR Registro vestibular OR inscrições OR evento OR processo seletivo"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "Univesp polo Registro OR Iguape OR Cajati OR Pariquera vestibular"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "Etec OR Fatec Registro OR Iguape OR Cajati OR Jacupiranga OR Pariquera vestibulinho OR vestibular"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "\"transporte universitário\" Registro OR Iguape OR Cajati OR Pariquera-Açu OR Jacupiranga OR Eldorado"
+    },
+    {
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "consulta": "bolsa universitária OR \"rota universitária\" \"Vale do Ribeira\""
+    },
+    {
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "consulta": "Enem 2027 inscrições OR isenção OR edital"
+    },
+    {
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "consulta": "Sisu 2027 OR ProUni 2027 OR Fies 2027 cronograma"
+    },
+    {
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "consulta": "Encceja 2026 OR 2027 inscrições OR datas"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "INEP - ENEM",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem",
+      "follow_pattern": "gov\\.br/inep/.*(enem|edital|isenc)",
+      "max_follow": 15
+    },
+    {
+      "nome": "INEP - Encceja",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja"
+    },
+    {
+      "nome": "INEP - Notícias",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://www.gov.br/inep/pt-br/assuntos/noticias",
+      "follow_pattern": "noticias/(enem|encceja|inscric|isenc)",
+      "max_follow": 10
+    },
+    {
+      "nome": "MEC - Notícias",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://www.gov.br/mec/pt-br/assuntos/noticias",
+      "follow_pattern": "noticias/.*(enem|sisu|prouni|fies|inscric|isenc)",
+      "max_follow": 10
+    },
+    {
+      "nome": "Portal Único (Sisu/ProUni/Fies)",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://acessounico.mec.gov.br/"
+    },
+    {
+      "nome": "SISU",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://acessounico.mec.gov.br/sisu"
+    },
+    {
+      "nome": "ProUni",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://acessounico.mec.gov.br/prouni"
+    },
+    {
+      "nome": "FIES",
+      "escopo": "nacional",
+      "categoria": "educacao",
+      "url": "https://acessounico.mec.gov.br/fies"
+    },
+    {
+      "nome": "IFSP",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.ifsp.edu.br/",
+      "cidade": "Registro",
+      "follow_pattern": "ifsp\\.edu\\.br/.*(processo-seletivo|ingresso|edital|selecao)",
+      "max_follow": 12,
+      "_nota": "Processo seletivo do IFSP (o Campus Registro participa)"
+    },
+    {
+      "nome": "Unesp / Vunesp",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.vunesp.com.br/",
+      "cidade": "Registro",
+      "max_follow": 12,
+      "_nota": "Vestibular Unesp (Câmpus Registro participa)"
+    },
+    {
+      "nome": "Prefeitura de Registro",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.registro.sp.gov.br/",
+      "cidade": "Registro",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "registro\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Iguape",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.iguape.sp.gov.br/",
+      "cidade": "Iguape",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "iguape\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Cananéia",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.cananeia.sp.gov.br/",
+      "cidade": "Cananéia",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "cananeia\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Jacupiranga",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.jacupiranga.sp.gov.br/",
+      "cidade": "Jacupiranga",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "jacupiranga\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Eldorado",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.eldorado.sp.gov.br/",
+      "cidade": "Eldorado",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "eldorado\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Miracatu",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.miracatu.sp.gov.br/",
+      "cidade": "Miracatu",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "miracatu\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Sete Barras",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.setebarras.sp.gov.br/",
+      "cidade": "Sete Barras",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "setebarras\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Ilha Comprida",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.ilhacomprida.sp.gov.br/",
+      "cidade": "Ilha Comprida",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "ilhacomprida\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Cajati",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.cajati.sp.gov.br/",
+      "cidade": "Cajati",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "cajati\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Pariquera-Açu",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.pariqueraacu.sp.gov.br/",
+      "cidade": "Pariquera-Açu",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "pariqueraacu\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Juquiá",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.juquia.sp.gov.br/",
+      "cidade": "Juquiá",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "juquia\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Prefeitura de Pedro de Toledo",
+      "escopo": "regional",
+      "categoria": "educacao",
+      "url": "https://www.pedrodetoledo.sp.gov.br/",
+      "cidade": "Pedro de Toledo",
+      "seguir": false,
+      "exigir": "(universit|faculdade|vestibular|enem|bolsa de estudo|bolsa universit|ensino superior|isenc|transporte universit)",
+      "follow_pattern": "pedrodetoledo\\.sp\\.gov\\.br/.*(noticia|agenda|universit|bolsa|enem|vestibular)",
+      "max_follow": 8,
+      "_nota": "Só registra datas que citem faculdade/vestibular/ENEM/bolsa/transporte universitário"
+    },
+    {
+      "nome": "Fuvest (USP)",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://www.fuvest.br/",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "Unicamp (Comvest)",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://www.comvest.unicamp.br/",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "UFSCar",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://www.vestibular.ufscar.br/",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "Unifesp",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://www.unifesp.br/vestibular",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "Etec - Vestibulinho",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://vestibulinho.etec.sp.gov.br/",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "Fatec - Vestibular",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://www.vestibularfatec.com.br/",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "Univesp",
+      "escopo": "estadual",
+      "categoria": "educacao",
+      "url": "https://univesp.br/vestibular",
+      "ativo": false,
+      "_nota": "Fora do Vale do Ribeira: desativada. Ative se confirmar que atende a região"
+    },
+    {
+      "nome": "UNESP Campus Registro",
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "url": "https://www.registro.unesp.br/",
+      "cidade": "Registro",
+      "max_follow": 20,
+      "delay": 2.0,
+      "intervalo_coleta_horas": 12,
+      "prioridade": 10,
+      "confianca_padrao": "automatico",
+      "_nota": "Site usa XAJAX (hash fragments #!/). Requer headless browser ou engenharia reversa XAJAX. Hash fragments: #!/cursos, #!/vestibular, #!/noticias, #!/editais, #!/calendario, #!/eventos"
+    },
+    {
+      "nome": "Fatec Registro",
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "url": "https://fatecregistro.cps.sp.gov.br/",
+      "cidade": "Registro",
+      "max_follow": 20,
+      "delay": 1.0,
+      "intervalo_coleta_horas": 6,
+      "prioridade": 10,
+      "confianca_padrao": "automatico",
+      "_nota": "WordPress com WP REST API em /wp-json/wp/v2/. Pages: cursos(4446), vestibular(3465). Categories: destaque(4), eventos(6), fatec(10), manchete(5), noticias(7)"
+    },
+    {
+      "nome": "UNIVR - Centro Universitário do Vale do Ribeira",
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "url": "https://portal.unisepe.com.br/univr/",
+      "cidade": "Registro",
+      "max_follow": 25,
+      "delay": 1.0,
+      "intervalo_coleta_horas": 6,
+      "prioridade": 10,
+      "confianca_padrao": "automatico",
+      "dominios_extras": [
+        "portal.unisepe.com.br",
+        "unisepe.com.br"
+      ],
+      "_nota": "WordPress Multisite em /univr/. WP REST API em /univr/wp-json/wp/v2/. Pages: calendario(1147), editais(788), fies(664), estagios(5084), cpa_noticias(768). Link Eventos aponta para domínio externo /unisepe/fvr/cpex/ (não seguir)"
+    },
+    {
+      "nome": "IFSP Campus Registro",
+      "escopo": "regional",
+      "categoria": "faculdade",
+      "url": "https://rgt.ifsp.edu.br/portal/",
+      "cidade": "Registro",
+      "max_follow": 20,
+      "delay": 2.0,
+      "intervalo_coleta_horas": 6,
+      "prioridade": 10,
+      "confianca_padrao": "automatico",
+      "_nota": "Joomla com RSS em /ultimas-noticias?format=feed&type=rss. Pages: cursos(/grp-cursos), calendario(/calendario-academico), processos-seletivos(/processos-seletivos), portarias(/dados-abertos/397-portarias), assistencia(/assistência-estudantil). Robots.txt 404 = permitido. Categorias RSS: Comunicados, Avisos, Portarias, Publicações, Destacado"
+    }
+  ]
 }

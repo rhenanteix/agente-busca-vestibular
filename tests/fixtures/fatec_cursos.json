@@ -1,0 +1,7 @@
+{
+  "content": {
+    "rendered": "<div class=\"wp-block-columns\">\n  <div class=\"wp-block-column\">\n    <h2 class=\"wp-block-heading\">Gestão Empresarial</h2>\n    <p class=\"wp-block-paragraph\">Duração: 3 anos (6 semestres)</p>\n    <p class=\"wp-block-paragraph\">Vagas: 35 por vestibular</p>\n    <p class=\"wp-block-paragraph\">Turno: Integral</p>\n  </div>\n  <div class=\"wp-block-column\">\n    <h2 class=\"wp-block-heading\">Desenvolvimento de Software Multiplataforma</h2>\n    <p class=\"wp-block-paragraph\">Duração: 3 anos (6 semestres)</p>\n    <p class=\"wp-block-paragraph\">Vagas: 35 por vestibular</p>\n    <p class=\"wp-block-paragraph\">Turno: Integral</p>\n  </div>\n  <div class=\"wp-block-column\">\n    <h2 class=\"wp-block-heading\">Gestão Empresarial EaD</h2>\n    <p class=\"wp-block-paragraph\">Duração: 3 anos (6 semestres)</p>\n    <p class=\"wp-block-paragraph\">Vagas: 40 por vestibular</p>\n    <p class=\"wp-block-paragraph\">Modalidade: EaD</p>\n  </div>\n</div>"
+  },
+  "title": {"rendered": "Cursos"},
+  "link": "https://fatecregistro.cps.sp.gov.br/cursos/"
+}
