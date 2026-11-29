@@ -1,0 +1,34 @@
+import argparse, csv, datetime as dt, hashlib, io, json, os, re, sqlite3, time, unicodedata
+import urllib.robotparser
+from pathlib import Path
+from urllib.parse import urljoin, urlparse, quote_plus, unquote
+
+import requests
+from bs4 import BeautifulSoup
+
+BASE = Path(__file__).resolve().parent.parent
+SAIDA = BASE / "docs"
+DB_PATH = BASE / "agenda.db"
+UA = f"AgendaValeRibeiraBot/2.0 (+{os.getenv('CONTATO', 'uso educacional')})"
+DELAY = float(os.getenv("DELAY", "1.0"))
+MAX_PDF_MB = 25
+MUNICIPIOS = []      # preenchido em main() a partir do fontes.json
+CIDADE_FONTE = {}    # nome da fonte -> cidade fixa
+TIPO_PT = {"isencao": "Isenção da taxa", "inscricao": "Inscrições", "prova": "Prova", "resultado": "Resultado / chamada",
+           "matricula": "Matrícula", "edital": "Edital", "academico": "Calendário acadêmico", "evento": "Evento"}
+
+MESES = {"janeiro": 1, "fevereiro": 2, "marco": 3, "abril": 4, "maio": 5, "junho": 6, "julho": 7,
+         "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12,
+         "jan": 1, "fev": 2, "mar": 3, "abr": 4, "mai": 5, "jun": 6, "jul": 7, "ago": 8,
+         "set": 9, "out": 10, "nov": 11, "dez": 12}
+
+
+def sem_acento(s):
+    s = s.replace("ª", "a").replace("º", "o")
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", sem_acento(s).lower()).strip()
+
+
