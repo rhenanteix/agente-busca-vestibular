@@ -36,6 +36,13 @@ def setup(con):
       duracao REAL, status TEXT, eventos INTEGER, novidades INTEGER, links INTEGER,
       falhas INTEGER, erro TEXT);"""
     )
+    existing = {r[1] for r in con.execute("PRAGMA table_info(fontes_estado)")}
+    if "falha_maxima" not in existing:
+        con.execute("ALTER TABLE fontes_estado ADD COLUMN falha_maxima INTEGER DEFAULT 3")
+    if "estrategia" not in existing:
+        con.execute("ALTER TABLE fontes_estado ADD COLUMN estrategia TEXT")
+    if "ultimo_registro" not in existing:
+        con.execute("ALTER TABLE fontes_estado ADD COLUMN ultimo_registro INTEGER DEFAULT 0")
 
 
 def start(con):

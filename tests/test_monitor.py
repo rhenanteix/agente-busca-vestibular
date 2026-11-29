@@ -23,6 +23,18 @@ class TestMonitor(unittest.TestCase):
         self.assertIn("fontes_estado", tables)
         self.assertIn("fontes_execucoes", tables)
 
+    def test_setup_migra_fontes_estado_antigo(self):
+        self.con.execute(
+            "CREATE TABLE fontes_estado (url TEXT PRIMARY KEY, nome TEXT, status TEXT, "
+            "ultimo_sucesso TEXT, ultima_falha TEXT, falhas_consecutivas INTEGER DEFAULT 0, "
+            "erro TEXT, atualizado_em TEXT)"
+        )
+        setup(self.con)
+        cols = {r[1] for r in self.con.execute("PRAGMA table_info(fontes_estado)")}
+        self.assertIn("estrategia", cols)
+        self.assertIn("falha_maxima", cols)
+        self.assertIn("ultimo_registro", cols)
+
     def test_start_registra_inicio(self):
         setup(self.con)
         run = start(self.con)
