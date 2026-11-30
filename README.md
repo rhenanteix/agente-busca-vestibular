@@ -6,6 +6,10 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-MVP%20funcional-brightgreen)](https://github.com/rhenanteix/agente-busca-vestibular)
 
+<p align="center">
+  <img src="website/assets/images/agenda-universitaria-parceria.png" alt="Agenda Universitária — Parceria Rota Universitária" width="460">
+</p>
+
 Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de programas nacionais. O projeto mantém um crawler legado em SQLite e uma API moderna em PostgreSQL, com documentação interativa, jobs, cache e observabilidade.
 
 **Problema que resolve:** vestibulares, inscrições, editais, bolsas e calendários acadêmicos estão dispersos em sites de instituições, prefeituras e programas nacionais. O projeto centraliza essas informações em uma agenda pesquisável e exportável.
@@ -69,6 +73,10 @@ Deploy no GitHub Pages:
 - [OpenAPI](https://rhenanteix.github.io/agente-busca-vestibular/openapi.json)
 
 A demonstração usa snapshots estáticos reais dos artefatos publicáveis. A API FastAPI não está hospedada no GitHub Pages. Consulte `docs/landing-page.md` para a estratégia de publicação.
+
+<p align="center">
+  <img src="website/assets/images/agenda-universitaria-parceria.png" alt="Agenda Universitária — Parceria Rota Universitária" width="420">
+</p>
 
 ## Stack
 
