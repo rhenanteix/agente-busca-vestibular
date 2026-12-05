@@ -37,6 +37,16 @@ O snapshot estático de 29/11/2026 considera 78 fontes registradas em `docs/font
 
 Instagram institucional só é coletado com conta autorizada, aplicativo Meta aprovado, token e permissões. O provedor padrão é sintético e não acessa a rede.
 
+### Agente escolar — perfis validados em 2026-12-04
+
+| Perfil | Instituição | Município | Seguidores |
+|---|---|---|---|
+| [@unespregistro](https://www.instagram.com/unespregistro/) | UNESP Campus Registro | Registro | 2.304 |
+| [@fatecregistro](https://www.instagram.com/fatecregistro/) | Fatec Registro | 2.910 |
+| [@rgtifsp](https://www.instagram.com/rgtifsp/) | IFSP Campus Registro | Registro | 3.896 |
+
+Cadastro em `crawler/regional/social_profiles.py`, visível em `GET /api/v1/social/profiles`. Detalhes em `docs/agente-escolar.md`.
+
 ## Contato
 
 - Autor: Rhenan Silverio Teixeira

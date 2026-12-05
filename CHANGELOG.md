@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado — Agente Escolar
+
+- Agente escolar do Vale do Ribeira: classifica posts de Instagram em vestibular, ENEM, SISU, ProUni, FIES, edital, bolsa, curso, evento, palestra, feira, extensão, pesquisa, notícia e calendário, com extração de prazos/datas em pt-BR e revisão humana quando a confiança não é alta.
+- Provedores reais de Instagram via Graph API (`AuthorizedAccountProvider` e `MetaBusinessDiscoveryProvider`), só com `INSTAGRAM_ACCESS_TOKEN` e `INSTAGRAM_BUSINESS_ACCOUNT_ID`; sem token, o modo demo sintético continua.
+- Perfis validados @unespregistro, @fatecregistro e @rgtifsp cadastrados como `SocialProfile` (idempotente), visíveis em `GET /api/v1/social/profiles`.
+- Rotina `scripts/agente_escolar.py` (dry-run por padrão, `--persist` grava eventos, posts sociais e revisões) e documentação em `docs/agente-escolar.md`.
+- Deduplicação dentro da mesma rodada (repost/collab só entra uma vez), corrigida a partir de um teste que a expôs.
+
 ## 2.4.0 - Fase 6
 
 - Data Quality Engine determinística com estados de verificação, ciclo de vida, publicação, frescor e fonte.

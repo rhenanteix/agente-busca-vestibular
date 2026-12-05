@@ -1,4 +1,16 @@
 """Coletores sociais autorizados."""
-from .instagram import InstagramCollector, MockInstagramProvider
+from .instagram import (
+    AuthorizedAccountProvider,
+    InstagramCollector,
+    MetaBusinessDiscoveryProvider,
+    MockInstagramProvider,
+    create_provider,
+)
 
-__all__ = ["InstagramCollector", "MockInstagramProvider"]
+__all__ = [
+    "AuthorizedAccountProvider",
+    "InstagramCollector",
+    "MetaBusinessDiscoveryProvider",
+    "MockInstagramProvider",
+    "create_provider",
+]

@@ -58,6 +58,7 @@ Coleta, valida e organiza oportunidades educacionais do Vale do Ribeira e de pro
 - SDKs Python/TypeScript, CLI `rota`, MCP Server e landing page estática.
 - Inteligência regional do Vale do Ribeira: escopo por município, taxonomia educacional, deduplicação híbrida e agente regional.
 - Coleta autorizada de Instagram com checkpoint incremental, OCR/visão multimodal e perfis sociais.
+- Agente escolar: lê os Instagrams de UNESP, Fatec e IFSP Registro, classifica vestibulares, ENEM, SISU, ProUni, FIES, editais, bolsas e eventos, e publica prazos com revisão humana. Ver [docs/agente-escolar.md](docs/agente-escolar.md).
 - Endpoints regionais, feeds RSS, calendário ICS e ferramentas MCP para eventos, oportunidades e instituições.
 - Data Quality Engine determinística, proveniência por informação, snapshots e API de transparência.
 - Data Transparency Center estático com dados reais publicáveis e limitações explícitas.
@@ -262,6 +263,20 @@ print(response.json())
 
 A migração não apaga `agenda.db`.
 
+### Agente escolar (Instagram)
+
+```bash
+python scripts/agente_escolar.py --dry-run
+python scripts/agente_escolar.py --persist
+```
+
+Lê os perfis [@unespregistro](https://www.instagram.com/unespregistro/),
+[@fatecregistro](https://www.instagram.com/fatecregistro/) e
+[@rgtifsp](https://www.instagram.com/rgtifsp/), classifica vestibulares,
+ENEM, SISU, ProUni, FIES, editais, bolsas e eventos, e grava os itens
+como eventos da API. Sem token Meta, roda no modo sintético. Detalhes
+em [docs/agente-escolar.md](docs/agente-escolar.md).
+
 ## Estrutura de pastas
 
 ```text
@@ -303,6 +318,8 @@ agente-busca-vestibular/
 | `ALLOW_HTTP_WEBHOOK` | Não | Permite webhook HTTP local. |
 | `TELEGRAM_BOT_TOKEN` | Não | Telegram opcional. |
 | `TELEGRAM_CHAT_ID` | Não | Telegram opcional. |
+| `INSTAGRAM_ACCESS_TOKEN` | Agente escolar | Token da conta profissional autorizada (nunca versionar). |
+| `INSTAGRAM_BUSINESS_ACCOUNT_ID` | Agente escolar | ID da conta business do Instagram no app Meta. |
 | `DELAY` | Não | Delay entre requisições. |
 | `CONTATO` | Não | Contato no User-Agent. |
 
